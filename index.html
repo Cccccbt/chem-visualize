@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.75"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.76"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -733,11 +733,35 @@ body.side-off .app > .panel{display:none}
 #sSubs button i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
 .sbk{display:block;width:100%;height:170px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
 @media (max-width:760px){ #sViewer{height:62svh;min-height:380px} }
+/* ---------- osmosis ---------- */
+#oApp [hidden]{display:none!important}
+.ocol{display:flex;flex-direction:column;gap:22px}
+#oSol sup,#oLegend sup,.ocalc sup{font-size:.72em;vertical-align:.4em;line-height:0}
+#oSol sub,#oLegend sub,.ocalc sub{font-size:.72em;vertical-align:-.25em;line-height:0}
+#oLegend em{font-style:normal}
+.ocalc{font:500 12.5px/1.55 var(--f-mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;font-variant-numeric:tabular-nums}
+.ocalc .eq{padding-left:12px}
+.ocalc i{font-family:var(--f-body);font-style:italic}
+.ocalc b{color:var(--nucleus);font-weight:600}
+.ocalc small{font:400 11.5px/1.45 var(--f-body);color:var(--muted);margin:3px 0 2px}
+.ocalc .gap{margin-top:8px}
+.ocalc .err{color:var(--danger);font-family:var(--f-body)}
+.oform{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-bottom:10px}
+.oform label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.oin{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.oin:focus-within{border-color:var(--accent)}
+.oin:has(input[aria-invalid="true"]){border-color:var(--danger)}
+.oin input{flex:1;min-width:0;width:100%;border:0;background:none;padding:6px 8px;font:500 13px var(--f-mono);color:var(--fg);outline:none}
+.oin span{padding-right:8px;font:500 12px var(--f-mono);color:var(--muted)}
+.readout dd .okey{color:var(--nucleus)}
+.bulk button:disabled{opacity:.35;cursor:not-allowed}
+.bulk button:disabled:hover{border-color:var(--line)}
+@media (max-width:760px){ #oViewer{height:68svh;min-height:470px} #oViewer .hud-tr{top:auto;bottom:12px;left:12px;right:12px;justify-content:flex-end} }
 </style>
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.75 · updated 2026-11-23 · see the change history">v1.75</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.76 · updated 2026-12-01 · see the change history">v1.76</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
 </header>
 
@@ -748,7 +772,7 @@ body.side-off .app > .panel{display:none}
       <p>Interactive chemistry models that run in the browser. Pick a tool to start.</p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.75 · updated 2026-11-23 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.76 · updated 2026-12-01 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -1845,6 +1869,122 @@ body.side-off .app > .panel{display:none}
 
     <p class="note" id="sHow"></p>
     <p class="note"><b>Data.</b> Approximate values (g per 100 g H<sub>2</sub>O) as drawn on the standard textbook solubility chart, from CRC Handbook data; NH<sub>3</sub> is a gas at 1 atm. Curves above 150 g are cut off, as on the chart.</p>
+  </aside>
+</div>
+<div class="app" id="oApp" hidden>
+  <main class="viewer" id="oViewer">
+    <canvas id="oCanvas" role="img" aria-label="Osmosis: a U-tube split by a semipermeable membrane, with a close-up of water molecules crossing it"></canvas>
+    <div class="hud hud-tl">
+      <div class="qtitle"><div class="tprop" id="oTitle"></div><div class="qtuple" id="oSub"></div></div>
+      <div class="chip" id="oChip" role="status"></div>
+    </div>
+    <div class="hud hud-tr">
+      <button class="hbtn" id="oPlay" type="button">Pause</button>
+      <button class="hbtn" id="oReset" type="button">Reset</button>
+    </div>
+    <div class="hud hud-bl"><div class="legend" id="oLegend"></div></div>
+  </main>
+
+  <aside class="panel">
+    <header class="brand">
+      <h1>Osmosis</h1>
+      <p>Water crosses a semipermeable membrane toward the side with more dissolved particles. The pressure needed to stop it is the osmotic pressure, Π = iMRT.</p>
+    </header>
+
+    <section aria-label="Mode">
+      <div class="seg" role="radiogroup" aria-label="Mode" id="oMode">
+        <button type="button" role="radio" data-m="tube">U-tube</button>
+        <button type="button" role="radio" data-m="cell">Red blood cells</button>
+      </div>
+    </section>
+
+    <div class="ocol" id="oTubeP">
+      <section aria-label="Solute">
+        <h2 class="sec-h"><span>Solute</span><span class="mhint">the same on both sides</span></h2>
+        <div class="cfuel" role="radiogroup" aria-label="Solute" id="oSol"></div>
+      </section>
+
+      <section aria-label="Concentrations and temperature" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0">Concentrations</h2>
+        <div class="slider dsl" style="--c:#7FB2FF">
+          <label for="oCL"><span><i></i>Left side</span><output id="oCLOut"></output></label>
+          <input type="range" id="oCL" min="0" max="1" step="0.005">
+        </div>
+        <div class="slider dsl" style="--c:#F2A25C">
+          <label for="oCR"><span><i></i>Right side</span><output id="oCROut"></output></label>
+          <input type="range" id="oCR" min="0" max="1" step="0.005">
+        </div>
+        <div class="bulk" id="oPre"></div>
+        <div class="slider dsl" style="--c:#FF8A80">
+          <label for="oT"><span><i></i>Temperature</span><output id="oTOut"></output></label>
+          <input type="range" id="oT" min="0" max="100" step="1">
+        </div>
+      </section>
+
+      <section aria-label="Pressure on the right side" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0"><span>Push on the right side</span><span class="mhint">piston</span></h2>
+        <div class="slider dsl" style="--c:#FFD27A">
+          <label for="oP"><span><i></i>Applied pressure</span><output id="oPOut"></output></label>
+          <input type="range" id="oP" min="0" max="10" step="0.05">
+        </div>
+        <div class="bulk" id="oPGo">
+          <button type="button" data-p="0">None</button>
+          <button type="button" data-p="1">= ΔΠ · stop osmosis</button>
+          <button type="button" data-p="1.5">1.5 × ΔΠ · reverse osmosis</button>
+        </div>
+        <p class="ecap" id="oPHint" style="margin:0"></p>
+      </section>
+
+      <section aria-label="Osmotic pressure">
+        <h2 class="sec-h">Osmotic pressure</h2>
+        <dl class="readout" id="oRead"></dl>
+      </section>
+
+      <section aria-label="Work it out">
+        <h2 class="sec-h"><span>Work it out</span><span class="mhint">Π = iMRT</span></h2>
+        <div class="ocalc" id="oCalc"></div>
+      </section>
+
+      <section aria-label="Molar mass from osmotic pressure">
+        <h2 class="sec-h"><span>Use it backwards</span><span class="mhint">molar mass from Π</span></h2>
+        <div class="oform">
+          <label>Solute mass<span class="oin"><input type="number" id="oMg" min="0" step="0.01" inputmode="decimal"><span>g</span></span></label>
+          <label>Solution volume<span class="oin"><input type="number" id="oMv" min="0" step="1" inputmode="decimal"><span>mL</span></span></label>
+          <label>Measured Π<span class="oin"><input type="number" id="oMp" min="0" step="0.01" inputmode="decimal"><span>torr</span></span></label>
+          <label>Temperature<span class="oin"><input type="number" id="oMt" step="1" inputmode="decimal"><span>°C</span></span></label>
+        </div>
+        <div class="ocalc" id="oMCalc"></div>
+      </section>
+
+      <p class="note" id="oHowT"></p>
+      <p class="note"><b>The model.</b> Ideal van ’t Hoff factors (real 0.1 M NaCl acts more like i ≈ 1.9). Heights in the tube are not to scale — every atmosphere of ΔΠ holds up 10.3 m of water — and the slight dilution caused by the inflow is ignored. In the close-up the solute is exaggerated so the difference is easy to see: each solute particle takes the place of a few water molecules, and the number drawn grows more slowly than the concentration. Molecules move faster when it’s warmer.</p>
+    </div>
+
+    <div class="ocol" id="oCellP">
+      <section aria-label="Solution around the cells" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0">Solution around the cells</h2>
+        <div class="seg" role="radiogroup" aria-label="Solute outside the cells" id="oCSol">
+          <button type="button" role="radio" data-s="nacl">NaCl</button>
+          <button type="button" role="radio" data-s="glu">Glucose</button>
+        </div>
+        <div class="slider dsl" style="--c:#7FB2FF">
+          <label for="oCC"><span><i></i>Concentration</span><output id="oCCOut"></output></label>
+          <input type="range" id="oCC" min="0" max="0.6" step="0.001">
+        </div>
+        <div>
+          <h3 class="dh3">Try <span class="mhint">burst cells stay burst — use Fresh cells</span></h3>
+          <div class="bulk dex" id="oCPre"></div>
+        </div>
+      </section>
+
+      <section aria-label="Inside and outside the cells">
+        <h2 class="sec-h">Inside and outside</h2>
+        <dl class="readout" id="oCRead"></dl>
+      </section>
+
+      <p class="note" id="oHowC"></p>
+      <p class="note"><b>The model.</b> Cell volume follows the Boyle–van ’t Hoff law: about 40 % of a red cell (mostly hemoglobin) takes no part, and the rest swells or shrinks until the inside osmolarity matches the outside. A cell bursts at roughly 1.45–1.75 × its normal volume (cells differ), which happens below about 0.45 % NaCl. Osmotic pressures are at body temperature, 37 °C; NaCl counts as i = 2, glucose as i = 1.</p>
+    </div>
   </aside>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -9480,6 +9620,688 @@ window.initSolubility = function () {
 };
 })();
 </script>
+<script id="osmosis">
+/* ===== osmosis page: a U-tube split by a semipermeable membrane (with a close-up of the molecules), and red blood cells ===== */
+(() => {
+const $ = s => document.querySelector(s);
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const MINUS = '−';
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R = 0.08206, M_PER_ATM = 101325 / (1000 * 9.81);   // 1 atm holds up 10.33 m of water
+const COL = {w: '#7FB2FF', s: '#F2A25C', hot: '#FF8A80', key: '#FFD27A', ok: '#8FD6A8', fg: '#E3E6EB', muted: '#8A93A1'};
+const MONO = '"IBM Plex Mono",monospace';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const gauss = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185 * Math.random()); };
+
+/* ---------- solutes ---------- */
+// p: the particles one formula unit gives in water: [charge, radius in px, how to draw it]
+const SOL = [
+  {id: 'glu', name: 'glucose', f: 'Glucose', fm: 'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', i: 1, mm: 180.16, p: [[0, 8, 'ring']], gives: 'one molecule', unit: 'molecules'},
+  {id: 'suc', name: 'sucrose', f: 'Sucrose', fm: 'C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>', i: 1, mm: 342.30, p: [[0, 10, 'ring2']], gives: 'one molecule', unit: 'molecules'},
+  {id: 'nacl', name: 'NaCl', f: 'NaCl', fm: 'Na<sup>+</sup> + Cl<sup>−</sup>', i: 2, mm: 58.44, p: [[1, 6, 'ion'], [-1, 7.5, 'ion']], gives: 'two ions, Na⁺ and Cl⁻', unit: 'ions'},
+  {id: 'cacl2', name: 'CaCl₂', f: 'CaCl<sub>2</sub>', fm: 'Ca<sup>2+</sup> + 2 Cl<sup>−</sup>', i: 3, mm: 110.98, p: [[2, 6.4, 'ion'], [-1, 7.5, 'ion'], [-1, 7.5, 'ion']], gives: 'three ions, Ca²⁺ and 2 Cl⁻', unit: 'ions'}
+];
+const CMAX = {nacl: 0.6, glu: 1.2};   // slider range around the cells (M)
+const TPRE = [
+  {t: 'Water | solution', cL: 0, cR: 0.10},
+  {t: 'Two solutions', cL: 0.05, cR: 0.20},
+  {t: 'Same on both sides', cL: 0.10, cR: 0.10},
+  {t: 'Swap sides', swap: true}
+];
+const CPRE = [
+  {t: 'Pure water', s: 'nacl', c: 0},
+  {t: '0.45 % NaCl', s: 'nacl', c: 0.077},
+  {t: '0.9 % NaCl (saline)', s: 'nacl', c: 0.154},
+  {t: '5 % glucose', s: 'glu', c: 0.2775},
+  {t: '3 % NaCl', s: 'nacl', c: 0.513},
+  {t: 'Seawater', s: 'nacl', c: 0.55}
+];
+
+/* ---------- state ---------- */
+const DEF = {mode: 'tube', sol: 'nacl', cL: 0, cR: 0.10, T: 25, P: 0, cs: 'nacl', cc: 0.154, mg: 1.00, mv: 100, mp: 2.88, mt: 25};
+const S = Object.assign({}, DEF);
+try { Object.assign(S, JSON.parse(ls.get('aov.osmosis') || '{}')); } catch (e) {}
+const num = (v, lo, hi, d) => typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : d;
+if (S.mode !== 'tube' && S.mode !== 'cell') S.mode = 'tube';
+if (!SOL.some(s => s.id === S.sol)) S.sol = DEF.sol;
+if (!CMAX[S.cs]) S.cs = DEF.cs;
+S.cL = num(S.cL, 0, 1, DEF.cL); S.cR = num(S.cR, 0, 1, DEF.cR); S.T = Math.round(num(S.T, 0, 100, DEF.T)); S.P = num(S.P, 0, 1000, 0);
+S.cc = num(S.cc, 0, CMAX[S.cs], DEF.cc);
+S.mg = num(S.mg, 0, 1e9, DEF.mg); S.mv = num(S.mv, 0, 1e9, DEF.mv); S.mp = num(S.mp, 0, 1e9, DEF.mp); S.mt = num(S.mt, -273, 1000, DEF.mt);
+const save = () => ls.set('aov.osmosis', JSON.stringify(S));
+const sol = () => SOL.find(s => s.id === S.sol);
+const csol = () => SOL.find(s => s.id === S.cs);
+
+/* ---------- physics ---------- */
+const TK = () => S.T + 273.15;
+const osmL = () => sol().i * S.cL, osmR = () => sol().i * S.cR;
+const PiOf = o => o * R * TK();
+const dPi = () => PiOf(osmR() - osmL());                    // atm; > 0 pulls water to the right
+const hEqOf = () => (dPi() - S.P) * M_PER_ATM;               // m; > 0 means the right level ends up higher
+let h = 0, hs = 1e-9, hsT = 1e-9;                            // level difference (m), and the height the drawing scales to
+function setScale() { hsT = Math.max(Math.abs(hEqOf()), Math.abs(h), Math.abs(dPi()) * M_PER_ATM, 1e-9); }
+const TAU = 4;   // s, how fast the levels settle (sped up for the demo)
+function tubeStep(dt) { h += (hEqOf() - h) * (1 - Math.exp(-dt / TAU)); }
+const moving = () => Math.abs(hEqOf() - h) > Math.max(1e-9, hs * 0.006);
+
+/* ---------- formatting ---------- */
+const fx = (x, d) => x.toFixed(d).replace(/^-(?=.*[1-9])/, MINUS).replace(/^-/, '');
+function fP(p) { const a = Math.abs(p); return fx(p, a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3); }
+function fH(m) { const a = Math.abs(m); if (a < 1e-6) return '0 m'; if (a < 1) return `${fx(m * 100, a < 0.1 ? 2 : 1)} cm`; return `${fx(m, a >= 100 ? 0 : 1)} m`; }
+const fC = c => c.toFixed(3);
+function sci(x, d = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  let e = Math.floor(Math.log10(Math.abs(x)));
+  if (e >= -2 && e < 4) return fx(x, Math.max(0, d - 1 - e));
+  let m = x / Math.pow(10, e);
+  if (Math.abs(+m.toFixed(d - 1)) >= 10) { m /= 10; e++; }
+  return `${fx(m, d - 1)} × 10<sup>${String(e).replace('-', MINUS)}</sup>`;
+}
+const pctOf = (c, s) => c * s.mm / 10;   // % (w/v) = g per 100 mL
+
+/* ---------- close-up of the membrane: a small particle simulation ---------- */
+const RW = 3.6, GAP = 10, DISP = 2.5, VW = 95, VS = 34, GAM = 4, KAP = 1.2, PITCH = 20;
+const MIC = {parts: [], bw: 0, bh: 0, nP: 8, nLR: 0, nRL: 0, wl: 0, wr: 0, hold: 0};   // hold: settle time after a change, before counting crossings
+const slots = () => Math.max(30, Math.round(MIC.bw / 2 * MIC.bh / 300));
+const drawnN = o => o <= 0 ? 0 : slots() * 0.16 * o / (o + 0.2);   // solute particles drawn for osmolarity o (exaggerated, not to scale)
+function want(c) {
+  const s = sol(), o = s.i * c, list = [];
+  if (o > 0) { const u = Math.max(1, Math.round(drawnN(o) / s.i)); for (let n = 0; n < u; n++) for (const q of s.p) list.push(q); }
+  return {list, nw: Math.max(8, Math.round(slots() - list.length * DISP))};
+}
+function place(side, far) {
+  // best of a few random spots: the one furthest from its neighbours
+  const half = MIC.bw / 2, m = 8, x0 = side < 0 ? m : half + m, x1 = side < 0 ? half - m : MIC.bw - m;
+  const lo = far ? (side < 0 ? x0 : x1 - (x1 - x0) * 0.35) : x0, hi = far ? (side < 0 ? x0 + (x1 - x0) * 0.35 : x1) : x1;
+  let best = null, bd = -1;
+  for (let k = 0; k < 10; k++) {
+    const x = lo + Math.random() * (hi - lo), y = m + Math.random() * (MIC.bh - 2 * m);
+    let d = 1e9;
+    for (const p of MIC.parts) if (p.side === side && !p.dead) { const dd = (p.x - x) ** 2 + (p.y - y) ** 2 - p.r * p.r; if (dd < d) d = dd; }
+    if (d > bd) { bd = d; best = [x, y]; }
+  }
+  return best;
+}
+function spawn(side, q, instant) {
+  const [x, y] = place(side, false);
+  const p = {w: !q, q: q ? q[0] : 0, r: q ? q[1] : RW, shape: q ? q[2] : 'w', key: q ? q.join() : 'w',
+    m: q ? (q[2] === 'ring2' ? 8 : q[2] === 'ring' ? 5 : 2.5) : 1, side, x, y, vx: 0, vy: 0,
+    th: Math.random() * 6.283, om: (Math.random() - 0.5) * 1.6, a: instant ? 1 : 0, fade: instant ? 0 : 1, flash: 0, try: null, move: 0, dead: false};
+  MIC.parts.push(p);
+}
+function kill(p, instant) { p.dead = true; p.move = 0; if (instant) p.a = 0; else p.fade = -1; }
+// make the particles on each side match the concentrations (fading particles in and out)
+function sync(instant) {
+  for (const side of [-1, 1]) {
+    const w = want(side < 0 ? S.cL : S.cR);
+    if (side < 0) MIC.wl = w.nw; else MIC.wr = w.nw;
+    const pool = {};
+    for (const p of MIC.parts) if (!p.w && !p.dead && p.side === side) (pool[p.key] = pool[p.key] || []).push(p);
+    for (const q of w.list) { const arr = pool[q.join()]; if (arr && arr.length) arr.pop(); else spawn(side, q, instant); }
+    for (const k in pool) for (const p of pool[k]) kill(p, instant);
+    // water: count molecules on their way to this side too
+    const ws = MIC.parts.filter(p => p.w && !p.dead && (p.move ? p.move === side : p.side === side));
+    if (ws.length < w.nw) for (let n = ws.length; n < w.nw; n++) spawn(side, null, instant);
+    else if (ws.length > w.nw) {
+      const mx = MIC.bw / 2;
+      ws.filter(p => !p.move).sort((a, b) => Math.abs(b.x - mx) - Math.abs(a.x - mx)).slice(0, ws.length - w.nw).forEach(p => kill(p, instant));
+    }
+  }
+  if (instant) MIC.parts = MIC.parts.filter(p => !p.dead);
+}
+function micReset() { MIC.parts = []; MIC.nLR = MIC.nRL = 0; sync(true); }
+function cross(p, from) {
+  p.side = -from; p.flash = 0.7;
+  if (MIC.hold <= 0) { if (from < 0) MIC.nLR++; else MIC.nRL++; }
+  // keep each side's make-up steady: a water molecule far from the membrane on the receiving side
+  // moves on up the tube, and one comes down on the side that lost one
+  const mx = MIC.bw / 2, c = MIC.parts.filter(q => q.w && !q.dead && !q.move && !q.fade && q !== p && q.side === -from);
+  if (!c.length) return;
+  c.sort((a, b) => Math.abs(b.x - mx) - Math.abs(a.x - mx));
+  const q = c[Math.floor(Math.random() * Math.min(c.length, 12))];
+  q.move = from; q.fade = -1;
+}
+// Crossing odds at a pore. The side with more water molecules at the membrane sends more across, and the
+// odds are set so the two one-way rates follow the driving force, ΔΠ − (ρgh + P): their ratio is
+// exp(KAP·u), with u that force scaled to the drawing (exaggerated, like the rest of the close-up).
+// When the force is zero — the moment the levels stop — the two rates are equal.
+function bias() {
+  const u = clamp((hEqOf() - h) / hs, -1, 1);
+  const f = (MIC.wl / MIC.wr) * Math.exp(-KAP * u);   // pR / pL
+  let pR = 0.9 * Math.sqrt(f), pL = 0.9 / Math.sqrt(f);
+  if (pR > 1) { pL /= pR; pR = 1; }
+  if (pL > 1) { pR /= pL; pL = 1; }
+  return {pL, pR};
+}
+function micSub(dt, pL, pR) {
+  const P = MIC.parts, bw = MIC.bw, bh = MIC.bh, mx = bw / 2, tf = Math.sqrt(TK() / 298.15);
+  const e1 = Math.exp(-GAM * dt), e2 = Math.sqrt(1 - e1 * e1);
+  for (const p of P) {   // Brownian motion
+    const s0 = (p.w ? VW : VS) * tf;
+    p.vx = p.vx * e1 + s0 * e2 * gauss(); p.vy = p.vy * e1 + s0 * e2 * gauss();
+    p.x += p.vx * dt; p.y += p.vy * dt; p.th += p.om * dt;
+    p.re = p.fade ? p.r * p.a : p.r;   // particles fading in or out push less, so swapping solutes doesn't squeeze water through
+  }
+  for (let i = 0; i < P.length; i++) {   // bumping into each other (only on the same side of the membrane)
+    const p = P[i];
+    for (let j = i + 1; j < P.length; j++) {
+      const q = P[j];
+      if (p.side !== q.side) continue;
+      const rr = p.re + q.re, dx = q.x - p.x;
+      if (dx > rr || dx < -rr) continue;
+      const dy = q.y - p.y;
+      if (dy > rr || dy < -rr) continue;
+      const d2 = dx * dx + dy * dy;
+      if (d2 >= rr * rr) continue;
+      const d = Math.sqrt(d2) || 0.01, nx = dx / d, ny = dy / d, ov = rr - d, tot = p.m + q.m;
+      p.x -= nx * ov * q.m / tot; p.y -= ny * ov * q.m / tot; q.x += nx * ov * p.m / tot; q.y += ny * ov * p.m / tot;
+      const rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+      if (rv < 0) { const imp = 2 * rv / tot; p.vx += imp * q.m * nx; p.vy += imp * q.m * ny; q.vx -= imp * p.m * nx; q.vy -= imp * p.m * ny; }
+    }
+  }
+  const pitch = bh / MIC.nP;
+  for (const p of P) {   // walls, membrane and pores
+    if (p.x < p.r) { p.x = p.r; p.vx = Math.abs(p.vx); } else if (p.x > bw - p.r) { p.x = bw - p.r; p.vx = -Math.abs(p.vx); }
+    if (p.y < p.r) { p.y = p.r; p.vy = Math.abs(p.vy); } else if (p.y > bh - p.r) { p.y = bh - p.r; p.vy = -Math.abs(p.vy); }
+    const s = p.side, d = (p.x - mx) * s;
+    if (p.w) {
+      const pore = Math.abs((p.y % pitch) - pitch / 2) <= GAP / 2 - 1.2 && !p.fade && !p.dead && !p.move;
+      if (!pore) { if (d < RW + 2) { p.x = mx + s * (RW + 2); if (p.vx * s < 0) p.vx = -p.vx; } p.try = null; }
+      else if (d < 0) {
+        if (p.try === null) p.try = Math.random() < (s < 0 ? pL : pR);
+        if (p.try) { cross(p, s); p.try = null; }
+        else { p.x = mx + s * 0.5; p.vx = s * Math.abs(p.vx); }
+      } else if (d > RW + 4) p.try = null;
+    } else if (d < p.r + 2) { p.x = mx + s * (p.r + 2); if (p.vx * s < 0) p.vx = -p.vx; }
+  }
+}
+function micStep(dt) {
+  const n = dt > 0.022 ? 2 : 1, {pL, pR} = bias();
+  if (MIC.hold > 0) MIC.hold -= dt;
+  for (let k = 0; k < n; k++) micSub(dt / n, pL, pR);
+  for (const p of MIC.parts) {
+    if (p.fade > 0) { p.a = Math.min(1, p.a + dt / 0.5); if (p.a >= 1) p.fade = 0; }
+    else if (p.fade < 0) {
+      p.a -= dt / 0.45;
+      if (p.a <= 0) {
+        if (p.move) { const [x, y] = place(p.move, true); p.x = x; p.y = y; p.side = p.move; p.move = 0; p.fade = 1; p.a = 0; p.vx = p.vy = 0; p.try = null; }
+        else p.a = 0;
+      }
+    }
+    if (p.flash > 0) p.flash -= dt;
+  }
+  MIC.parts = MIC.parts.filter(p => !(p.dead && p.a <= 0));
+}
+
+/* ---------- red blood cells ---------- */
+const O_IN = 0.29, BV = 0.4, KW = 1.8;                       // inside osmolarity, osmotically inactive fraction, water permeability (sped up)
+const THR = [1.62, 1.47, 1.70, 1.55, 1.75, 1.44, 1.66];     // volume (× normal) at which each cell bursts
+const CELL = {cells: [], R0: 30};
+const oOut = () => csol().i * S.cc;
+const oIn = V => O_IN * (1 - BV) / Math.max(0.02, V - BV);
+function cellsReset() { CELL.cells = THR.map((thr, n) => ({thr, V: 1, burst: -1, rB: 0, ph: hash(n + 3) * 6.283, dV: 0, x: 0, y: 0})); cellGeo(); }
+function cellStep(dt) {
+  const oo = oOut();
+  for (const c of CELL.cells) {
+    if (c.burst >= 0) { c.burst += dt; c.dV = 0; continue; }
+    let q = 0;
+    for (let k = 0; k < 4; k++) { q = KW * (oIn(c.V) - oo); c.V = Math.max(BV + 0.05, c.V + q * dt / 4); }
+    c.dV = q;
+    if (c.V >= c.thr) { c.burst = 0; c.rB = cellR(c.V); }
+  }
+}
+const cellR = V => CELL.R0 * (V >= 1 ? 1 + 0.36 * (V - 1) : Math.pow(V, 0.6));
+function repCell() { const c = CELL.cells; return c[0] && c[0].burst < 0 ? c[0] : c.find(q => q.burst < 0) || null; }
+function tonicity(o) {
+  const d = o - O_IN;
+  if (Math.abs(d) <= 0.025) return {k: 'iso', t: 'Isotonic', c: COL.ok, why: 'about the same osmolarity as inside the cell'};
+  return d < 0 ? {k: 'hypo', t: 'Hypotonic', c: COL.w, why: 'fewer dissolved particles outside than inside'}
+               : {k: 'hyper', t: 'Hypertonic', c: COL.hot, why: 'more dissolved particles outside than inside'};
+}
+
+/* ---------- canvas & layout ---------- */
+let inited = false, cv, g, W = 0, H = 0, dpr = 1, raf = 0, last = 0, clock = 0, playing = !calm, uiT = 0, Gm = null;
+function area() { const top = W < 760 ? 108 : 112, bot = W < 760 ? 56 : 54; return {x: 16, y: top, w: Math.max(80, W - 32), h: Math.max(80, H - top - bot)}; }
+function tubeGeo() {
+  const k = area(), land = k.w >= k.h * 1.15;
+  let T, B;
+  if (land) {
+    const tw = Math.min(k.w * 0.47, k.h * 1.1);
+    T = {x: k.x, y: k.y, w: tw, h: k.h};
+    const rest = k.w - tw - 30, bw = Math.min(rest, 540), bh = Math.min(k.h - 60, bw * 0.8, 430);
+    B = {x: k.x + tw + 30 + (rest - bw) / 2, y: 0, w: bw, h: bh};
+  } else {
+    const th = Math.max(210, k.h * 0.56);
+    T = {x: k.x, y: k.y, w: k.w, h: th};
+    const bw = Math.min(k.w, 520), bh = Math.max(100, Math.min(k.h - th - 46, bw * 0.62));
+    B = {x: k.x + (k.w - bw) / 2, y: k.y + th + 30, w: bw, h: bh};
+  }
+  const aw = clamp(T.w * 0.12, 24, 56);
+  const Rb = clamp(Math.min(T.w * 0.23, T.h * (land ? 0.2 : 0.23)), 44, 130);
+  const cx = T.x + T.w * (land ? 0.45 : 0.5);
+  const yTop = T.y + 54, yb = T.y + T.h - Rb - aw / 2 - (land ? 26 : 8), memY = yb + Rb;
+  if (land) B.y = clamp(memY - B.h * 0.62, k.y + 24, k.y + k.h - B.h - 26);
+  const lev0 = yTop + (yb - yTop) * 0.52;
+  const room = Math.max(8, Math.min(lev0 - yTop - 12, yb - lev0 - 4));
+  return {k, land, T, B, aw, Rb, cx, cxL: cx - Rb, cxR: cx + Rb, yTop, yb, memY, lev0, room};
+}
+function cellGeo() {
+  const k = area(), R0 = clamp(Math.min(k.w, k.h) * 0.095, 18, 62), cx = k.x + k.w / 2, cy = k.y + k.h / 2 + 4, D = R0 * 2.9;
+  CELL.R0 = R0;
+  CELL.cells.forEach((c, n) => {
+    if (!n) { c.x = cx; c.y = cy; return; }
+    const a = (n - 1) * Math.PI / 3 + Math.PI / 6, f = 1 + (hash(n + 7) - 0.5) * 0.12;
+    c.x = cx + Math.cos(a) * D * f; c.y = cy + Math.sin(a) * D * f * 0.94;
+  });
+}
+function resize() {
+  const r = $('#oViewer').getBoundingClientRect();
+  dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  Gm = tubeGeo();
+  const bw = Math.round(Gm.B.w), bh = Math.round(Gm.B.h);
+  if (bw !== MIC.bw || bh !== MIC.bh) {
+    if (MIC.bw) for (const p of MIC.parts) { p.x *= bw / MIC.bw; p.y *= bh / MIC.bh; }
+    MIC.bw = bw; MIC.bh = bh; MIC.nP = Math.max(4, Math.round(bh / PITCH));
+    sync(true);
+  }
+  cellGeo();
+  draw();
+}
+
+/* ---------- drawing helpers ---------- */
+function txt(s, x, y, col, size = 12, w = 500, align = 'center', base = 'middle', font = '"IBM Plex Sans",sans-serif') { g.font = `${w} ${size}px ${font}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function arrow(x1, y1, x2, y2, col, w = 2, head = 7) {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - Math.cos(a) * head * 0.6, y2 - Math.sin(a) * head * 0.6); g.stroke();
+  g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - 0.45) * head, y2 - Math.sin(a - 0.45) * head); g.lineTo(x2 - Math.cos(a + 0.45) * head, y2 - Math.sin(a + 0.45) * head); g.closePath(); g.fill();
+}
+function liquid(o, a = 0.34) { const t = 0.75 * o / (o + 0.5); return `rgba(${127 + 115 * t | 0},${178 - 16 * t | 0},${255 - 163 * t | 0},${a})`; }
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+function rrect(x, y, w, hh, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+/* ---------- U-tube ---------- */
+function drawTube() {
+  const s = sol(), {aw, Rb, cx, cxL, cxR, yTop, yb, memY, lev0, room, land} = Gm;
+  const u = clamp(h / hs, -1, 1), levR = lev0 - room * u, levL = lev0 + room * u;
+  const rate = clamp((hEqOf() - h) / hs, -1, 1), PI = Math.PI;
+  // glass
+  g.lineCap = 'butt'; g.lineWidth = aw; g.strokeStyle = 'rgba(227,230,235,.035)';
+  g.beginPath(); g.moveTo(cxL, yTop); g.lineTo(cxL, yb); g.arc(cx, yb, Rb, PI, 0, true); g.lineTo(cxR, yTop); g.stroke();
+  // the two liquids, meeting at the membrane
+  g.strokeStyle = liquid(osmL()); g.beginPath(); g.moveTo(cxL, levL); g.lineTo(cxL, yb); g.arc(cx, yb, Rb, PI, PI / 2, true); g.stroke();
+  g.strokeStyle = liquid(osmR()); g.beginPath(); g.moveTo(cx, memY); g.arc(cx, yb, Rb, PI / 2, 0, true); g.lineTo(cxR, levR); g.stroke();
+  for (const [x, y, o] of [[cxL, levL, osmL()], [cxR, levR, osmR()]]) { g.strokeStyle = liquid(o, 0.95); g.lineWidth = 2; g.beginPath(); g.moveTo(x - aw / 2 + 1, y); g.lineTo(x + aw / 2 - 1, y); g.stroke(); }
+  // walls
+  g.lineWidth = 2; g.strokeStyle = '#5b6577'; g.lineCap = 'round';
+  for (const r of [Rb + aw / 2, Rb - aw / 2]) { g.beginPath(); g.moveTo(cx - r, yTop); g.lineTo(cx - r, yb); g.arc(cx, yb, r, PI, 0, true); g.lineTo(cx + r, yTop); g.stroke(); }
+  // membrane
+  g.save(); g.setLineDash([3.5, 2.5]); g.lineWidth = 3; g.strokeStyle = COL.fg; g.lineCap = 'butt';
+  g.beginPath(); g.moveTo(cx, memY - aw / 2 + 1); g.lineTo(cx, memY + aw / 2 - 1); g.stroke(); g.restore();
+  if (land) txt('semipermeable membrane', cx, memY + aw / 2 + 15, COL.muted, 11.5);
+  // net flow through the membrane, and the levels moving
+  if (Math.abs(rate) > 0.004 && hs > 1e-8) {
+    const L = 10 + Math.min(1, Math.abs(rate) * 1.5) * aw * 0.85, d = Math.sign(rate);
+    g.globalAlpha = clamp(Math.abs(rate) * 6, 0.4, 1);
+    arrow(cx - d * L / 2, memY, cx + d * L / 2, memY, '#FFFFFF', 3, 9);
+    if (Math.abs(rate) > 0.01) {
+      const up = d > 0;
+      arrow(cxR, levR + (up ? 28 : 9), cxR, levR + (up ? 9 : 28), COL.fg, 2, 7);
+      arrow(cxL, levL + (up ? 9 : 28), cxL, levL + (up ? 28 : 9), COL.fg, 2, 7);
+    }
+    g.globalAlpha = 1;
+  }
+  // height difference
+  if (Math.abs(levL - levR) > 6) {
+    const yA = Math.min(levL, levR), yB = Math.max(levL, levR), mid = (yA + yB) / 2;
+    g.save(); g.setLineDash([3, 3]); g.strokeStyle = 'rgba(227,230,235,.4)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(cxL + aw / 2 + 3, levL); g.lineTo(cx + 10, levL); g.moveTo(cxR - aw / 2 - 3, levR); g.lineTo(cx - 10, levR); g.stroke(); g.restore();
+    if (yB - yA > 14) { arrow(cx, mid, cx, yA, COL.key, 1.5, 6); arrow(cx, mid, cx, yB, COL.key, 1.5, 6); }
+    if (yB - yA > 22) {
+      g.font = `italic 600 14px "IBM Plex Sans",sans-serif`; g.fillStyle = COL.key; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('h', cx + 7, mid);
+      if (2 * Rb - aw > 110) txt(`= ${fH(Math.abs(h))}`, cx + 7 + g.measureText('h ').width, mid, COL.key, 12, 600, 'left', 'middle', MONO);
+    }
+  }
+  // piston
+  let rightLabY = yTop - 38;
+  if (S.P > 1e-4) {
+    const pw = aw - 5, hy = levR - 9 - 34;
+    g.fillStyle = '#7a8496'; g.fillRect(cxR - pw / 2, levR - 9, pw, 9);
+    g.strokeStyle = '#7a8496'; g.lineWidth = 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cxR, levR - 9); g.lineTo(cxR, hy); g.moveTo(cxR - aw * 0.32, hy); g.lineTo(cxR + aw * 0.32, hy); g.stroke();
+    const ax = cxR + aw / 2 + 14;
+    arrow(ax, levR - 48, ax, levR - 14, COL.key, 2.2, 8);
+    txt('P', ax + 8, levR - 38, COL.key, 13, 700, 'left');
+    txt(`${fP(S.P)} atm`, ax + 8, levR - 22, COL.key, 11.5, 500, 'left', 'middle', MONO);
+    rightLabY = Math.min(rightLabY, hy - 26);
+  }
+  // what is in each arm
+  const narrow = 2 * Rb < 160;
+  const lab = (x, y, c, o) => {
+    if (narrow) { txt(c > 0 ? `${fC(c)} M` : 'Pure', x, y, COL.fg, 12, 600); txt(c > 0 ? s.name : 'water', x, y + 14, COL.muted, 11); }
+    else { txt(c > 0 ? `${fC(c)} M ${s.name}` : 'Pure water', x, y, COL.fg, 12.5, 600); txt(`Π = ${fP(PiOf(o))} atm`, x, y + 15, COL.muted, 11, 500, 'center', 'middle', MONO); }
+  };
+  lab(cxL, yTop - 38, S.cL, osmL()); lab(cxR, rightLabY, S.cR, osmR());
+  // magnifier
+  const B = Gm.B, rc = aw * 0.72;
+  g.strokeStyle = 'rgba(227,230,235,.5)'; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, memY, rc, 0, 7); g.stroke();
+  g.save(); g.setLineDash([2, 4]); g.strokeStyle = 'rgba(227,230,235,.28)'; g.beginPath();
+  if (land) { g.moveTo(cx + rc * 0.71, memY - rc * 0.71); g.lineTo(B.x, B.y); g.moveTo(cx + rc * 0.71, memY + rc * 0.71); g.lineTo(B.x, B.y + B.h); }
+  else { g.moveTo(cx - rc * 0.71, memY + rc * 0.71); g.lineTo(B.x, B.y); g.moveTo(cx + rc * 0.71, memY + rc * 0.71); g.lineTo(B.x + B.w, B.y); }
+  g.stroke(); g.restore();
+}
+function hex(x, y, r, th) { g.beginPath(); for (let k = 0; k < 6; k++) { const a = th + k * Math.PI / 3, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; k ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }
+function drawPart(p, x, y) {
+  g.globalAlpha = p.a;
+  if (p.w) { g.fillStyle = COL.w; g.beginPath(); g.arc(x, y, RW, 0, 7); g.fill(); }
+  else if (p.shape === 'ion') {
+    const gr = g.createRadialGradient(x - p.r * 0.35, y - p.r * 0.35, p.r * 0.1, x, y, p.r);
+    gr.addColorStop(0, '#FFD3A8'); gr.addColorStop(1, COL.s);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, p.r, 0, 7); g.fill();
+    g.strokeStyle = '#0A0D12'; g.lineWidth = 1.6; g.lineCap = 'round';
+    const k = p.r * 0.42, ox = p.q === 2 ? -p.r * 0.22 : 0;
+    g.beginPath(); g.moveTo(x + ox - k, y); g.lineTo(x + ox + k, y);
+    if (p.q > 0) { g.moveTo(x + ox, y - k); g.lineTo(x + ox, y + k); }
+    g.stroke();
+    if (p.q === 2) { g.font = `700 ${p.r * 0.9}px "IBM Plex Sans",sans-serif`; g.fillStyle = '#0A0D12'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('2', x + p.r * 0.45, y - p.r * 0.3); }
+  } else {
+    const two = p.shape === 'ring2', rr = two ? p.r * 0.52 : p.r * 0.9;
+    for (const m of two ? [-1, 1] : [0]) {
+      const ox = x + Math.cos(p.th) * rr * 0.92 * m, oy = y + Math.sin(p.th) * rr * 0.92 * m;
+      hex(ox, oy, rr, p.th + Math.PI / 6); g.fillStyle = 'rgba(242,162,92,.45)'; g.fill(); g.strokeStyle = COL.s; g.lineWidth = 2; g.stroke();
+    }
+  }
+  if (p.flash > 0) { g.globalAlpha = Math.min(1, p.flash / 0.7) * p.a; g.strokeStyle = COL.key; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, p.r + 3, 0, 7); g.stroke(); }
+  g.globalAlpha = 1;
+}
+function drawBox() {
+  const B = Gm.B, bw = MIC.bw, bh = MIC.bh, mx = B.x + bw / 2;
+  rrect(B.x, B.y, bw, bh, 10); g.fillStyle = '#0B0F15'; g.fill();
+  g.save(); rrect(B.x, B.y, bw, bh, 10); g.clip();
+  g.fillStyle = liquid(osmL(), 0.07); g.fillRect(B.x, B.y, bw / 2, bh);
+  g.fillStyle = liquid(osmR(), 0.07); g.fillRect(mx, B.y, bw / 2, bh);
+  for (const p of MIC.parts) drawPart(p, B.x + p.x, B.y + p.y);
+  const pitch = bh / MIC.nP;
+  g.strokeStyle = 'rgba(227,230,235,.88)'; g.lineWidth = 4; g.lineCap = 'butt'; g.beginPath();
+  for (let j = 0; j < MIC.nP; j++) { const c = B.y + (j + 0.5) * pitch; g.moveTo(mx, B.y + j * pitch); g.lineTo(mx, c - GAP / 2); g.moveTo(mx, c + GAP / 2); g.lineTo(mx, B.y + (j + 1) * pitch); }
+  g.stroke(); g.restore();
+  g.strokeStyle = '#2A313D'; g.lineWidth = 1; rrect(B.x + 0.5, B.y + 0.5, bw - 1, bh - 1, 10); g.stroke();
+  // header: crossings counted since the last change
+  txt(Gm.land ? 'Close-up at the membrane' : 'At the membrane', B.x + 2, B.y - 12, COL.muted, 12, 500, 'left');
+  g.font = `600 12.5px ${MONO}`; g.textBaseline = 'middle'; g.textAlign = 'right';
+  let x = B.x + bw - 2;
+  const put = (t, c) => { g.fillStyle = c; g.fillText(t, x, B.y - 12); x -= g.measureText(t).width; };
+  const net = MIC.nLR - MIC.nRL;
+  put(`← ${MIC.nRL}`, COL.w); put('   ', COL.w); put(`→ ${MIC.nLR}`, COL.w);
+  g.font = `500 12px "IBM Plex Sans",sans-serif`; put('water crossed  ', COL.muted);
+  // what's on each side
+  const cnt = side => { let w = 0, s = 0; for (const p of MIC.parts) if (!p.dead && !p.move && p.side === side && !(p.fade < 0)) p.w ? w++ : s++; return [w, s]; };
+  const [wl, sl] = cnt(-1), [wr, sr] = cnt(1), unit = sol().unit;
+  const line = (w, s) => `${w} H₂O${s ? ` + ${s} ${unit}` : ''}`;
+  txt(line(wl, sl), B.x + 4, B.y + bh + 14, COL.muted, 11.5, 500, 'left', 'middle', MONO);
+  txt(line(wr, sr), B.x + bw - 4, B.y + bh + 14, COL.muted, 11.5, 500, 'right', 'middle', MONO);
+  if (Math.abs(net) > 0 && MIC.nLR + MIC.nRL > 8) txt(`net ${Math.abs(net)} ${net > 0 ? '→' : '←'}`, mx, B.y + bh + 14, COL.fg, 11.5, 600, 'center', 'middle', MONO);
+}
+
+/* ---------- cells ---------- */
+function drawRBC(c, x, y) {
+  const V = c.V, r = cellR(V), sp = V < 0.97 ? Math.min(0.2, (0.97 - V) * 0.55) : 0;
+  const pal = V >= 1 ? clamp(1 - (V - 1) / 0.4, 0, 1) : clamp(1 - (1 - V) / 0.25, 0, 1);
+  const t = clamp((V - 1) / 0.7, -1, 1), body = mix([224, 96, 90], t > 0 ? [240, 152, 142] : [160, 48, 50], Math.abs(t));
+  g.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const a = i / 120 * 6.2832, rr = r * (1 + sp * (Math.pow(0.5 + 0.5 * Math.cos(13 * a + c.ph), 6) * 1.6 - 0.25));
+    const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+    i ? g.lineTo(px, py) : g.moveTo(px, py);
+  }
+  g.closePath();
+  const pc = mix(body, [252, 206, 198], 0.7 * pal), gr = g.createRadialGradient(x - r * 0.08, y - r * 0.1, 0, x, y, r * (1 + sp));
+  gr.addColorStop(0, rgb(pc)); gr.addColorStop(0.32, rgb(mix(pc, body, 0.35))); gr.addColorStop(0.6, rgb(body)); gr.addColorStop(0.86, rgb(mix(body, [130, 34, 36], 0.3))); gr.addColorStop(1, rgb(mix(body, [255, 190, 180], 0.25)));
+  g.fillStyle = gr; g.fill();
+  g.strokeStyle = rgb(mix(body, [255, 220, 215], 0.4), 0.55); g.lineWidth = 1; g.stroke();
+}
+function drawFlow(c, x, y) {
+  const r = cellR(c.V), q = c.dV, a0 = clamp(Math.abs(q) / 0.1, 0, 1), L = CELL.R0 * 0.36;
+  for (let j = 0; j < 6; j++) {
+    const a = j / 6 * 6.2832 + c.ph * 0.5, ca = Math.cos(a), sa = Math.sin(a), r1 = r + 5 + L, r2 = r - L * 0.35;
+    if (a0 > 0.06) {
+      g.globalAlpha = 0.35 + 0.65 * a0;
+      if (q > 0) arrow(x + ca * r1, y + sa * r1, x + ca * r2, y + sa * r2, '#B9D3FF', 2.4, 8);
+      else arrow(x + ca * r2, y + sa * r2, x + ca * r1, y + sa * r1, '#B9D3FF', 2.4, 8);
+    } else {   // dynamic equilibrium: in and out at the same rate
+      g.globalAlpha = 0.45;
+      const px = -sa * 2.6, py = ca * 2.6;
+      arrow(x + ca * r1 + px, y + sa * r1 + py, x + ca * r2 + px, y + sa * r2 + py, '#B9D3FF', 1.3, 5.5);
+      arrow(x + ca * r2 - px, y + sa * r2 - py, x + ca * r1 - px, y + sa * r1 - py, '#B9D3FF', 1.3, 5.5);
+    }
+  }
+  g.globalAlpha = 1;
+}
+function drawGhost(c, x, y) {
+  const t = c.burst, r = c.rB, e = Math.min(1, t / 2.5);
+  if (e < 1) {   // hemoglobin spreading out
+    const rr = r * (1 + 2.2 * e), gr = g.createRadialGradient(x, y, r * 0.3, x, y, rr);
+    gr.addColorStop(0, `rgba(224,96,90,${0.55 * (1 - e)})`); gr.addColorStop(1, 'rgba(224,96,90,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill();
+  }
+  if (t < 0.5) { g.strokeStyle = `rgba(255,214,205,${1 - t / 0.5})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r * (1 + t * 1.2), 0, 7); g.stroke(); }
+  g.fillStyle = 'rgba(255,150,140,.05)'; g.beginPath(); g.arc(x, y, r * 1.02, 0, 7); g.fill();
+  g.save(); g.setLineDash([4, 3]); g.strokeStyle = 'rgba(255,170,160,.5)'; g.lineWidth = 1.2; g.stroke(); g.restore();
+  // the torn spot
+  const a = c.ph; g.strokeStyle = '#0A0D12'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r * 1.02, a - 0.18, a + 0.18); g.stroke();
+}
+function drawCells() {
+  const k = area(), R0 = CELL.R0;
+  let haze = 0; for (const c of CELL.cells) if (c.burst >= 0) haze += Math.min(1, c.burst / 2.5);
+  if (haze) { g.fillStyle = `rgba(224,96,90,${0.12 * haze / CELL.cells.length})`; g.fillRect(0, 0, W, H); }
+  for (const c of CELL.cells) {
+    const x = c.x + Math.sin(clock * 0.37 + c.ph) * R0 * 0.07, y = c.y + Math.cos(clock * 0.29 + c.ph * 1.3) * R0 * 0.07;
+    if (c.burst >= 0) { drawGhost(c, x, y); continue; }
+    drawRBC(c, x, y); drawFlow(c, x, y);
+  }
+  // scale bar: a normal red cell is about 7.8 μm across
+  const len = 2 * R0 * 5 / 7.8, x1 = k.x + k.w - 8, y1 = k.y + k.h - 4;
+  g.strokeStyle = COL.muted; g.lineWidth = 2; g.lineCap = 'butt';
+  g.beginPath(); g.moveTo(x1 - len, y1); g.lineTo(x1, y1); g.moveTo(x1 - len, y1 - 4); g.lineTo(x1 - len, y1 + 4); g.moveTo(x1, y1 - 4); g.lineTo(x1, y1 + 4); g.stroke();
+  txt('5 μm', x1 - len / 2, y1 - 12, COL.muted, 11.5, 500, 'center', 'middle', MONO);
+}
+
+function draw() {
+  if (!g) return;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (S.mode === 'tube') { drawTube(); drawBox(); } else drawCells();
+}
+
+/* ---------- panel ---------- */
+const setHTML = (el, s) => { if (el.innerHTML !== s) el.innerHTML = s; };
+function niceCeil(x) { const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }
+function renderMode() {
+  document.querySelectorAll('#oMode button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.m === S.mode)));
+  $('#oTubeP').hidden = S.mode !== 'tube'; $('#oCellP').hidden = S.mode !== 'cell';
+  $('#oReset').textContent = S.mode === 'tube' ? 'Reset' : 'Fresh cells';
+  $('#oCanvas').setAttribute('aria-label', S.mode === 'tube'
+    ? 'Osmosis: a U-tube split by a semipermeable membrane, with a close-up of water molecules crossing it'
+    : 'Red blood cells in a solution, swelling or shrinking as water crosses their membranes');
+  renderLegend(); renderPlay(); renderInfo(true);
+}
+function renderLegend() {
+  const dot = (c, t) => `<span><i style="background:${c};border-radius:50%"></i><em>${t}</em></span>`;
+  const ln = (c, t, dash) => `<span><i style="width:14px;height:3px;border-radius:2px;background:${dash ? `repeating-linear-gradient(90deg,${c} 0 3px,transparent 3px 5px)` : c}"></i><em>${t}</em></span>`;
+  const s = sol();
+  setHTML($('#oLegend'), S.mode === 'tube'
+    ? dot(COL.w, 'water molecule') + dot(COL.s, s.i > 1 ? `${s.fm} ions` : `${s.name} molecule`) + ln(COL.fg, 'membrane (pores let only water through)', true) + `<span><em style="color:${COL.key}">○</em><em>just crossed</em></span>`
+    : dot('#E0605A', 'red blood cell') + `<span><i style="background:none;border:1.5px dashed rgba(255,170,160,.7);border-radius:50%"></i><em>burst cell (ghost)</em></span>` + ln(COL.w, 'water in / out'));
+}
+function renderPlay() { $('#oPlay').textContent = playing ? 'Pause' : 'Play'; }
+function renderTubeCtl() {
+  const s = sol(), dp = dPi();
+  $('#oSol').innerHTML = SOL.map(q => `<button type="button" role="radio" aria-checked="${q.id === S.sol}" data-s="${q.id}">${q.f}<small>i = ${q.i} · ${q.fm}</small></button>`).join('');
+  $('#oCL').value = S.cL; $('#oCR').value = S.cR; $('#oT').value = S.T;
+  $('#oCLOut').textContent = S.cL > 0 ? `${fC(S.cL)} M · ${fC(s.i * S.cL)} osmol/L` : 'pure water';
+  $('#oCROut').textContent = S.cR > 0 ? `${fC(S.cR)} M · ${fC(s.i * S.cR)} osmol/L` : 'pure water';
+  $('#oTOut').textContent = `${S.T} °C · ${TK().toFixed(2)} K`;
+  $('#oPre').innerHTML = TPRE.map((p, n) => `<button type="button" data-n="${n}">${p.t}</button>`).join('');
+  const pm = niceCeil(Math.max(2 * Math.abs(dp), S.P, 1));
+  $('#oP').max = pm; $('#oP').step = pm / 400; $('#oP').value = S.P;
+  $('#oPOut').textContent = S.P > 0 ? `${fP(S.P)} atm` : 'none';
+  document.querySelectorAll('#oPGo button').forEach(b => { b.disabled = +b.dataset.p > 0 && dp <= 1e-9; });
+  $('#oPHint').innerHTML = dp > 1e-9
+    ? `The piston pushes on the right-hand liquid. At P = ΔΠ = ${fP(dp)} atm the levels stay equal — that pressure <i>is</i> the osmotic pressure. Push harder and water is squeezed out of the solution: reverse osmosis.`
+    : dp < -1e-9 ? 'The left side is the more concentrated one here, so pushing on the right only drives water to the left faster. Make the right side more concentrated to try stopping osmosis.'
+    : 'Both sides have the same osmolarity, so there is no osmotic pressure difference to balance. Any push on the right just forces water to the left.';
+  renderCalc();
+}
+function renderCalc() {
+  const s = sol(), Tk = TK(), dp = dPi(), both = S.cL > 0;
+  let o = `<div><i>Π</i> = <i>i M R T</i></div>`;
+  if (both) o += `<div class="eq">Δ<i>Π</i> = <i>i</i>(<i>M</i><sub>right</sub> ${MINUS} <i>M</i><sub>left</sub>)<i>RT</i></div>`;
+  o += `<div class="eq">= ${s.i} × ${both ? `(${fC(S.cR)} ${MINUS} ${fC(S.cL)})` : fC(S.cR)} mol/L × 0.08206 L·atm/(mol·K) × ${Tk.toFixed(2)} K</div>`;
+  o += `<div class="eq">= <b>${fP(dp)} atm</b> = ${fx(dp * 760, 0)} mmHg</div>`;
+  o += `<small>i = ${s.i}: each formula unit of ${s.name} gives ${s.gives}.${dp < -1e-9 ? ' Negative: the left side has more particles, so water flows to the left.' : ''}</small>`;
+  const col = Math.abs(dp) * M_PER_ATM;
+  o += `<div class="gap"><i>h</i> = Δ<i>Π</i> / <i>ρg</i></div>`;
+  o += `<div class="eq">= ${fP(Math.abs(dp))} × 101 325 Pa ÷ (1000 kg/m³ × 9.81 m/s²) = <b>${fH(col)}</b></div>`;
+  o += `<small>${col < 1e-6 ? 'No difference in osmolarity, so no column of liquid builds up.'
+    : `The height of solution this pressure difference can hold up${col > 6 ? ` — about as tall as a ${Math.round(col / 3)}-storey building` : ''}. Real U-tube demonstrations use very dilute solutions, or measure Π with a pressure gauge.`}</small>`;
+  $('#oCalc').innerHTML = o;
+}
+function renderMM() {
+  const g_ = S.mg, V = S.mv / 1000, torr = S.mp, Tk = S.mt + 273.15;
+  ['#oMg', '#oMv', '#oMp', '#oMt'].forEach(id => $(id).setAttribute('aria-invalid', 'false'));
+  const bad = [[g_ > 0, '#oMg'], [V > 0, '#oMv'], [torr > 0, '#oMp'], [Tk > 0, '#oMt']].filter(b => !b[0]);
+  if (bad.length) { bad.forEach(b => $(b[1]).setAttribute('aria-invalid', 'true')); $('#oMCalc').innerHTML = '<div class="err">Enter a positive mass, volume and osmotic pressure, and a temperature above absolute zero.</div>'; return; }
+  const atm = torr / 760, M = atm / (R * Tk), mol = M * V, mm = g_ / mol;
+  let o = `<div><i>Π</i> = ${torr} torr ÷ 760 = ${sci(atm)} atm</div>`;
+  o += `<div class="gap"><i>M</i> = <i>Π</i> / <i>RT</i></div><div class="eq">= ${sci(atm)} ÷ (0.08206 × ${Tk.toFixed(2)})</div><div class="eq">= ${sci(M)} mol/L</div>`;
+  o += `<div class="gap">mol = <i>M</i> × <i>V</i> = ${sci(M)} × ${sci(V)} L</div><div class="eq">= ${sci(mol)} mol</div>`;
+  o += `<div class="gap">molar mass = ${g_} g ÷ ${sci(mol)} mol</div><div class="eq">= <b>${sci(mm)} g/mol</b></div>`;
+  o += `<small>Assumes a non-electrolyte (i = 1) in a dilute water solution. The same solution would freeze only ${sci(1.86 * M, 2)} °C below pure water (ΔT<sub>f</sub> = K<sub>f</sub>m, molality ≈ molarity), yet its Π holds up ${fH(atm * M_PER_ATM)} of water — which is why osmotic pressure is used to find the molar mass of proteins and polymers.</small>`;
+  $('#oMCalc').innerHTML = o;
+}
+function renderCellCtl() {
+  const s = csol();
+  document.querySelectorAll('#oCSol button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.s === S.cs)));
+  $('#oCC').max = CMAX[S.cs]; $('#oCC').value = S.cc;
+  $('#oCCOut').textContent = S.cc > 0 ? `${fC(S.cc)} M · ${pctOf(S.cc, s).toFixed(2)} %` : 'pure water';
+  $('#oCPre').innerHTML = CPRE.map((p, n) => `<button type="button" data-n="${n}" aria-pressed="${p.c === 0 ? S.cc === 0 : p.s === S.cs && Math.abs(p.c - S.cc) < 5e-4}">${p.t}</button>`).join('');
+}
+function renderInfo(force) {
+  const now = performance.now();
+  if (!force && now - uiT < 120) return;
+  uiT = now;
+  if (S.mode === 'tube') {
+    const s = sol(), oL = osmL(), oR = osmR(), dp = dPi(), he = hEqOf(), net = he - h, mv = moving(), back = S.P + h / M_PER_ATM;
+    let title, chip, cc;
+    if (!mv) {
+      if (Math.abs(dp) < 1e-9 && Math.abs(h) < 1e-6 && S.P < 1e-9) { title = 'No net osmosis'; chip = 'Same osmolarity on both sides'; cc = COL.muted; }
+      else { title = 'Equilibrium'; chip = Math.abs(dp) < 1e-9 ? 'No net flow' : S.P > 1e-9 && Math.abs(h) * 1e3 < hs ? 'Piston balances ΔΠ · no net flow' : 'Pressure balances ΔΠ · no net flow'; cc = COL.ok; }
+    } else {
+      const toConc = (net > 0 && oR > oL) || (net < 0 && oL > oR);
+      title = toConc ? 'Osmosis' : Math.abs(oR - oL) < 1e-12 ? 'Pressure-driven flow' : 'Reverse osmosis';
+      chip = net > 0 ? 'Water flowing → into the right side' : 'Water flowing ← into the left side'; cc = toConc ? COL.w : COL.key;
+    }
+    $('#oTitle').textContent = title;
+    setHTML($('#oSub'), `Δ<i>Π</i> = <b>${fP(dp)} atm</b> · h = <b>${fH(Math.abs(h))}</b>${S.P > 1e-9 ? ` · P = <b>${fP(S.P)} atm</b>` : ''}`);
+    $('#oChip').textContent = chip; $('#oChip').style.color = cc;
+    const side = (c, o) => `${c > 0 ? `${fC(c)} M ${s.name}` : 'Pure water'}<small>${fC(o)} osmol/L · Π = ${fP(PiOf(o))} atm</small>`;
+    const flow = !mv ? `<span style="color:${COL.ok}">None</span><small>${Math.abs(dp) > 1e-9 ? 'water molecules cross both ways at the same rate' : 'same osmolarity on both sides'}</small>`
+      : `<span style="color:${cc}">${net > 0 ? 'Left → right' : 'Right → left'}</span><small>${title === 'Osmosis' ? 'toward the side with more dissolved particles' : title === 'Reverse osmosis' ? 'forced out of the more concentrated side by the pressure' : 'pushed by the pressure difference'}</small>`;
+    const rows = [
+      ['Left side', side(S.cL, oL)],
+      ['Right side', side(S.cR, oR)],
+      ['ΔΠ', `<span class="okey">${fP(Math.abs(dp))} atm</span><small>${dp > 1e-9 ? 'pulls water to the right' : dp < -1e-9 ? 'pulls water to the left' : 'no osmotic pressure difference'}</small>`],
+      ['Pressure on the right', `${fP(back)} atm<small>ρgh ${fP(h / M_PER_ATM)} + piston ${fP(S.P)} — water moves right while this is less than ${dp >= 0 ? 'ΔΠ' : `${MINUS}ΔΠ`}</small>`],
+      ['Net flow', flow],
+      ['Level difference', `${fH(Math.abs(h))}${Math.abs(h) > 1e-6 ? (h > 0 ? ' · right higher' : ' · left higher') : ''}<small>${mv ? `heading for ${fH(Math.abs(he))}${he > 1e-6 ? ' (right higher)' : he < -1e-6 ? ' (left higher)' : ' (level)'}` : 'steady'}</small>`]
+    ];
+    setHTML($('#oRead'), rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+  } else {
+    const s = csol(), oo = oOut(), tn = tonicity(oo), c = repCell(), nb = CELL.cells.filter(q => q.burst >= 0).length, N = CELL.cells.length;
+    const pct = pctOf(S.cc, s);
+    let chip;
+    if (!c) chip = `${tn.t} · every cell has burst`;
+    else if (c.dV > 0.01) chip = `${tn.t} · water flowing in`;
+    else if (c.dV < -0.01) chip = `${tn.t} · water flowing out`;
+    else chip = tn.k === 'iso' ? 'Isotonic · no net flow' : `${tn.t} · ${c.V > 1 ? 'swollen' : 'shrunken'}, no net flow now`;
+    $('#oTitle').textContent = 'Red blood cells';
+    setHTML($('#oSub'), S.cc > 0 ? `in <b>${pct.toFixed(2)} % ${s.name}</b> (${fC(S.cc)} M) · <b>${fC(oo)}</b> osmol/L` : 'in <b>pure water</b> · 0 osmol/L');
+    $('#oChip').textContent = chip; $('#oChip').style.color = tn.c;
+    const oi = c ? oIn(c.V) : null, T37 = 310.15;
+    const rows = [
+      ['Outside', `${S.cc > 0 ? `${fC(S.cc)} M ${s.name}` : 'Pure water'}<small>${S.cc > 0 ? `${pct.toFixed(2)} % (w/v) · ${fC(oo)} osmol/L (i = ${s.i})` : 'no dissolved particles · 0 osmol/L'}</small>`],
+      ['Inside a cell', c ? `${fC(oi)} osmol/L<small>ions, proteins and sugars that can’t cross the membrane; ${fC(O_IN)} osmol/L in a normal cell</small>` : '—<small>no intact cells left</small>'],
+      ['Tonicity', `<span style="color:${tn.c}">${tn.t}</span><small>${tn.why} (normal: ${fC(O_IN)} osmol/L)</small>`],
+      ['Π at 37 °C', `outside ${fP(oo * R * T37)} atm${c ? ` · inside ${fP(oi * R * T37)} atm` : ''}<small>Π = (osmolarity) × RT; blood is about ${fP(O_IN * R * T37)} atm</small>`],
+      ['Cell volume', c ? `${Math.round(c.V * 100)} % of normal<small>${c.V > 1.03 ? 'swollen and rounded' : c.V < 0.97 ? 'shrunken and spiky (crenated)' : 'normal biconcave disc'}</small>` : '—'],
+      ['Burst cells', `${nb} of ${N}<small>${nb ? 'hemolysis: the membrane tears and hemoglobin leaks out' : 'none burst'}</small>`]
+    ];
+    setHTML($('#oCRead'), rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+  }
+}
+function renderNotes() {
+  $('#oHowT').innerHTML = '<b>How it works.</b> The membrane’s pores let water molecules through but not the solute. Water molecules hit the pores from both sides, but on the solution side part of the space is taken up by solute particles, so fewer water molecules arrive at the pores and fewer cross. The difference is a net flow of water into the more concentrated side: <b>osmosis</b>. That side’s level rises until the weight of the extra liquid (ρgh) pushes water back through as fast as it arrives. The pressure that exactly stops the flow is the <b>osmotic pressure</b>, Π = iMRT. Like the other colligative properties it depends only on how many particles are dissolved, not what they are: 0.10 M glucose and 0.10 M sucrose give the same Π, 0.10 M NaCl twice as much. Push harder than Π and water is squeezed out of the solution through the membrane — <b>reverse osmosis</b>, which is how drinking water is made from seawater.';
+  $('#oHowC').innerHTML = '<b>How it works.</b> A red blood cell holds dissolved ions, proteins and sugars (about 0.29 osmol/L) that can’t cross its membrane, but water can. In a <b>hypotonic</b> solution (fewer particles outside) water flows in: the cell swells into a sphere and can burst, spilling its hemoglobin (<b>hemolysis</b>). In a <b>hypertonic</b> solution water flows out and the cell shrivels and turns spiky (<b>crenation</b>). In an <b>isotonic</b> solution water crosses both ways at the same rate and the cell keeps its shape — which is why IV drips are 0.9 % NaCl or 5 % glucose, and why drinking seawater dehydrates you.';
+}
+function changed() {
+  save(); MIC.nLR = MIC.nRL = 0; MIC.hold = 0.8; sync(false); setScale(); renderTubeCtl(); renderLegend(); renderInfo(true);
+}
+
+/* ---------- loop & events ---------- */
+function frame(now) {
+  raf = 0;
+  if ($('#oApp').hidden) return;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0)); last = now;
+  if (playing) {
+    clock += dt;
+    if (S.mode === 'tube') { tubeStep(dt); micStep(dt); } else cellStep(dt);
+  }
+  hs += (hsT - hs) * (1 - Math.exp(-dt / 0.35));
+  draw(); renderInfo(false);
+  raf = requestAnimationFrame(frame);
+}
+function resetTube() { h = 0; micReset(); setScale(); hs = hsT; }
+function bind() {
+  cv = $('#oCanvas'); g = cv.getContext('2d');
+  $('#oMode').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (!b) return; S.mode = b.dataset.m; save(); renderMode(); draw(); });
+  $('#oSol').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; S.sol = b.dataset.s; changed(); });
+  [['#oCL', 'cL'], ['#oCR', 'cR'], ['#oT', 'T'], ['#oP', 'P']].forEach(([id, k]) => $(id).addEventListener('input', e => { S[k] = +e.target.value; changed(); }));
+  $('#oPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const p = TPRE[+b.dataset.n];
+    if (p.swap) { [S.cL, S.cR] = [S.cR, S.cL]; h = -h; } else { S.cL = p.cL; S.cR = p.cR; }
+    changed();
+  });
+  $('#oPGo').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; S.P = Math.max(0, Math.round(+b.dataset.p * dPi() * 1e4) / 1e4); changed(); });
+  [['#oMg', 'mg'], ['#oMv', 'mv'], ['#oMp', 'mp'], ['#oMt', 'mt']].forEach(([id, k]) => {
+    $(id).value = S[k];
+    $(id).addEventListener('input', e => { const v = parseFloat(e.target.value); S[k] = isFinite(v) ? v : NaN; if (isFinite(v)) save(); renderMM(); });
+  });
+  $('#oCSol').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; S.cs = b.dataset.s; S.cc = Math.min(S.cc, CMAX[S.cs]); save(); renderCellCtl(); renderInfo(true); });
+  $('#oCC').addEventListener('input', e => { S.cc = +e.target.value; save(); renderCellCtl(); renderInfo(true); });
+  $('#oCPre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = CPRE[+b.dataset.n]; S.cs = p.s; S.cc = p.c; save(); renderCellCtl(); renderInfo(true); });
+  $('#oPlay').addEventListener('click', () => { playing = !playing; renderPlay(); });
+  $('#oReset').addEventListener('click', () => {
+    if (S.mode === 'tube') resetTube(); else cellsReset();
+    playing = true; renderPlay(); renderInfo(true); draw();
+  });
+  new ResizeObserver(resize).observe($('#oViewer'));
+}
+window.initOsmosis = function () {
+  if (!inited) {
+    inited = true; bind(); cellsReset(); renderNotes(); renderTubeCtl(); renderCellCtl(); renderMM();
+    const r = $('#oViewer').getBoundingClientRect(); W = r.width; H = r.height; Gm = tubeGeo();
+    MIC.bw = Math.round(Gm.B.w); MIC.bh = Math.round(Gm.B.h); MIC.nP = Math.max(4, Math.round(MIC.bh / PITCH));
+    resetTube(); renderMode();
+  }
+  resize();
+  if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+};
+})();
+</script>
 <script>
 /* ---------- site map + router ----------
    One registry drives the header nav, the home page and routing.
@@ -9524,13 +10346,16 @@ window.initSolubility = function () {
        desc: 'Pressure–temperature phase diagrams of water and CO₂: drag a point to see which phase is stable, and follow heating, compression and sublimation paths across the lines.',
        tags: ['Triple point', 'Critical point', 'Supercritical fluid']}
     ]},
-    {name: 'Solutions', blurb: 'Why a solute dissolves — or doesn’t', pages: [
+    {name: 'Solutions', blurb: 'Why a solute dissolves, how much does, and how water moves between solutions', pages: [
       {id: 'dissolve', app: '#dApp', nav: 'Dissolving', title: 'Dissolving', init: () => window.initDissolve(),
        desc: 'Watch dissolving as three steps — separate the solute, separate the solvent, mix — with the enthalpy of each. Set the solute–solute, solvent–solvent and solute–solvent attractions yourself or pick NaCl, NH₄NO₃, CaCl₂, ethanol, I₂ or oil.',
        tags: ['Three steps', 'Enthalpy of solution', 'Like dissolves like']},
       {id: 'solubility', app: '#sApp', nav: 'Solubility curves', title: 'Solubility Curves', init: () => window.initSolubility(),
        desc: 'Solubility against temperature for KNO₃, NaCl, KClO₃, Ce₂(SO₄)₃, NH₃ and more. Drag a point to see unsaturated, saturated and supersaturated, watch a beaker, and cool a solution to see how much crystallizes.',
-       tags: ['Saturated', 'Supersaturated', 'Crystallization']}
+       tags: ['Saturated', 'Supersaturated', 'Crystallization']},
+      {id: 'osmosis', app: '#oApp', nav: 'Osmosis', title: 'Osmosis', init: () => window.initOsmosis(),
+       desc: 'Water crosses a semipermeable membrane toward the more concentrated side. Watch a U-tube’s levels change and the molecules crossing the membrane, push back with a piston to find Π = iMRT or force reverse osmosis, and put red blood cells in hypotonic, isotonic and hypertonic solutions.',
+       tags: ['Π = iMRT', 'Reverse osmosis', 'Hypotonic · isotonic · hypertonic']}
     ]},
     {name: 'Thermochemistry', blurb: 'Measuring the heat of a reaction', pages: [
       {id: 'calorimeter', app: '#cApp', nav: 'Bomb calorimeter', title: 'Bomb Calorimeter', init: () => window.initCalorimeter(),
