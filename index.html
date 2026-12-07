@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.79"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.80"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -850,6 +850,55 @@ body.side-off .app > .panel{display:none}
   #abSub{max-width:none}
   #abTitle{font-size:16px}
 }
+/* ---------- buffers ---------- */
+#bfApp [hidden]{display:none!important}
+#bfCanvas{touch-action:pan-y}
+#bfTitle{font-size:19px;line-height:1.3}
+#bfSub{white-space:normal;max-width:min(560px,calc(100vw - 480px))}
+#bfApp sub,#bfApp sup{line-height:0}
+#bfApp sub{font-size:.75em;vertical-align:-.25em}
+#bfApp sup{font-size:.72em;vertical-align:.42em}
+#bfLegend em{font-style:normal}
+#bfLegend i.dot{border-radius:50%}
+#bfLegend i.hh{border-radius:50%;box-shadow:inset -4px -4px 0 0 #FFD27A}
+.bfseg button{font-size:12.5px;padding:8px 3px;line-height:1.2}
+.bfpairs{margin-top:8px}
+.bfpairs button b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bfpairs button{position:relative}
+.bfpairs button.fit::after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#8FD6A8}
+.bfpairs button.far{opacity:.55}
+.bfpairs button.far[aria-checked="true"]{opacity:1}
+.dsl label small{color:var(--muted);font-size:11px;margin-left:4px}
+#bfCaL,#bfCbL,#bfTvL{display:inline}
+.bfbca{width:100%;border-collapse:collapse;margin:4px 0 2px;font:500 12px/1.35 var(--f-mono);font-variant-numeric:tabular-nums}
+.bfbca th,.bfbca td{padding:3px 0 3px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.bfbca th:first-child,.bfbca td:first-child{text-align:left;padding-left:0;color:var(--muted);font-family:var(--f-body);font-weight:400}
+.bfbca th{color:var(--muted);font-weight:500}
+.bfbca tr:last-child td{border-bottom:0;color:var(--fg)}
+.bfbca tr:last-child td:first-child{color:var(--fg);font-weight:500}
+.bfbca td.z{color:var(--muted)}
+.bfwrap{overflow-x:auto}
+.ocalc .warn{color:var(--nucleus);font-family:var(--f-body)}
+.ocalc .hint{color:var(--muted);font:400 11.5px/1.45 var(--f-body);min-height:0}
+.bfrec{display:flex;flex-direction:column;gap:8px}
+.bfrec > div{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px 10px;font-size:12.5px;line-height:1.5}
+.bfrec h3{margin:0 0 4px;font:600 12.5px var(--f-body);display:flex;justify-content:space-between;gap:8px}
+.bfrec h3 small{font:400 11px var(--f-body);color:var(--muted)}
+.bfrec ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.bfrec li::marker{color:var(--muted);font:500 11.5px var(--f-mono)}
+.bfrec b{font:600 12.5px var(--f-mono);color:var(--nucleus)}
+.bfrec .no{color:var(--muted)}
+.bfrec .warn{color:var(--nucleus)}
+#bfTest{font-weight:500}
+.dsteps button .h.on{color:var(--nucleus)}
+@media (max-width:760px){
+  #bfViewer{height:80svh;min-height:600px}
+  #bfApp[data-v="tit"] #bfViewer{height:88svh;min-height:660px}
+  #bfViewer .hud-tr{top:auto;bottom:12px;left:12px;right:12px;justify-content:flex-end;flex-wrap:wrap}
+  #bfApp .qtitle{max-width:calc(100vw - 32px)}
+  #bfSub{max-width:none}
+  #bfTitle{font-size:16px}
+}
 /* ---------- scientific calculator: a page (#calculator) and a floating window over any tool ---------- */
 .site-calc{flex:none;align-self:center;margin-left:auto;display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:var(--raise);color:var(--fg);font:500 12.5px var(--f-body);white-space:nowrap}
 .site-calc svg{width:15px;height:15px;color:var(--accent);flex:none}
@@ -1052,7 +1101,7 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.79 · updated 2026-12-07 · see the change history">v1.79</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.80 · updated 2026-12-07 · see the change history">v1.80</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1064,7 +1113,7 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
       <p>Interactive chemistry models that run in the browser. Pick a tool to start.</p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.79 · updated 2026-12-07 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.80 · updated 2026-12-07 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -2662,6 +2711,180 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
     </section>
 
     <p class="note"><b>The model.</b> Molecules are drawn as flat Lewis structures, so 3D shapes are squashed into the page (bonds at right angles stand for tetrahedral ones). Lone pairs are the dot pairs; the small ⊕ and ⊖ are formal charges. Green curved arrows show where an electron pair goes, as in organic chemistry. In the water views only a few particles are drawn and the solvent is a faint background; a weak acid is really about 1 % ionized at 0.10 M, not one molecule in eight. <b>Data.</b> Kₐ values are the ones in the exam appendix (25 °C). For reactions in water, [H<sub>2</sub>O] is left out of K, so Kₐ(H<sub>3</sub>O<sup>+</sup>) = 1 and Kₐ(H<sub>2</sub>O) = K<sub>w</sub> = 1.0 × 10<sup>−14</sup>; HCl and HNO<sub>3</sub> are strong, so their Kₐ is only an order of magnitude.</p>
+  </aside>
+</div>
+<div class="app" id="bfApp" data-v="add" hidden>
+  <main class="viewer" id="bfViewer">
+    <canvas id="bfCanvas" role="img" aria-label="A buffer and plain water, side by side, with strong acid or base being added"></canvas>
+    <div class="hud hud-tl">
+      <div class="qtitle"><div class="tprop" id="bfTitle"></div><div class="qtuple" id="bfSub"></div></div>
+      <div class="chip" id="bfChip" role="status"></div>
+    </div>
+    <div class="hud hud-tr" id="bfHud"></div>
+    <div class="hud hud-bl"><div class="legend" id="bfLegend"></div></div>
+  </main>
+
+  <aside class="panel">
+    <header class="brand">
+      <h1>Buffers</h1>
+      <p>A weak acid together with its conjugate base — or a weak base with its conjugate acid. One partner eats added H<sub>3</sub>O<sup>+</sup>, the other eats added OH<sup>−</sup>, so the pH hardly moves.</p>
+    </header>
+
+    <section aria-label="View">
+      <div class="seg three bfseg" role="radiogroup" aria-label="View" id="bfMode">
+        <button type="button" role="radio" data-v="add">Add acid or base</button>
+        <button type="button" role="radio" data-v="tit">Titration curve</button>
+        <button type="button" role="radio" data-v="make">Make a buffer</button>
+      </div>
+    </section>
+
+    <section aria-label="Conjugate pair">
+      <h2 class="sec-h"><span>Conjugate pair</span><span class="mhint" id="bfPairHint"></span></h2>
+      <div class="seg" role="radiogroup" aria-label="Kind of buffer" id="bfType">
+        <button type="button" role="radio" data-t="a">Weak acid + its salt</button>
+        <button type="button" role="radio" data-t="b">Weak base + its salt</button>
+      </div>
+      <div class="cfuel gfuel bfpairs" role="radiogroup" aria-label="Conjugate pair" id="bfPairs"></div>
+      <dl class="readout" id="bfPairRead" style="margin-top:12px"></dl>
+      <p class="ecap" id="bfPairNote" style="margin:10px 0 0"></p>
+    </section>
+
+    <!-- ===== add acid or base ===== -->
+    <div class="ocol" id="bfAddP">
+      <section aria-label="What is in the buffer" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0"><span>In the buffer beaker</span><span class="mhint">100.0 mL</span></h2>
+        <div class="slider dsl" style="--c:#F2A25C">
+          <label for="bfCa"><span><i></i><span id="bfCaL"></span></span><output id="bfCaOut"></output></label>
+          <input type="range" id="bfCa" min="0" max="1" step="0.01">
+        </div>
+        <div class="slider dsl" style="--c:#6EC8F0">
+          <label for="bfCb"><span><i></i><span id="bfCbL"></span></span><output id="bfCbOut"></output></label>
+          <input type="range" id="bfCb" min="0" max="1" step="0.01">
+        </div>
+        <div class="bulk" id="bfCPre"></div>
+      </section>
+
+      <section aria-label="Add strong acid or base" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0"><span>Add to both beakers</span><span class="mhint">1.00 M solutions</span></h2>
+        <div class="slider dsl" style="--c:#FFD27A">
+          <label for="bfVa"><span><i></i>HCl added</span><output id="bfVaOut"></output></label>
+          <input type="range" id="bfVa" min="0" max="20" step="0.1">
+        </div>
+        <div class="slider dsl" style="--c:#B794F6">
+          <label for="bfVb"><span><i></i>NaOH added</span><output id="bfVbOut"></output></label>
+          <input type="range" id="bfVb" min="0" max="20" step="0.1">
+        </div>
+        <div class="bulk" id="bfVPre">
+          <button type="button" data-a="0.1">+0.1 mL HCl</button>
+          <button type="button" data-a="1">+1 mL HCl</button>
+          <button type="button" data-b="0.1">+0.1 mL NaOH</button>
+          <button type="button" data-b="1">+1 mL NaOH</button>
+          <button type="button" data-z="1">Start over</button>
+        </div>
+      </section>
+
+      <section aria-label="pH now">
+        <h2 class="sec-h">pH now</h2>
+        <dl class="readout" id="bfAddRead"></dl>
+      </section>
+
+      <section aria-label="Work it out">
+        <h2 class="sec-h"><span>Work it out</span><span class="mhint">react first, then Henderson–Hasselbalch</span></h2>
+        <div class="ocalc" id="bfAddCalc"></div>
+      </section>
+
+      <section aria-label="Buffer capacity">
+        <h2 class="sec-h"><span>Buffer capacity</span><span class="mhint">of the starting buffer</span></h2>
+        <dl class="readout" id="bfCap"></dl>
+      </section>
+
+      <p class="note"><b>The model.</b> Both beakers start at 100.0 mL and get the same drops of 1.00 M HCl or NaOH; the pH is solved exactly (charge and mass balance with K<sub>w</sub>, dilution included), and the working shows the usual shortcut. In the beakers one particle stands for a fixed number of millimoles, the water is a faint background, and Na<sup>+</sup> and Cl<sup>−</sup> are spectators and are not drawn. The weak acid’s own ionization (well under 1 % in a buffer) is too small to show. The yellow dot is the proton that moves.</p>
+    </div>
+
+    <!-- ===== titration curve ===== -->
+    <div class="ocol" id="bfTitP">
+      <section aria-label="Titration" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0"><span id="bfTitH"></span><span class="mhint">25.00 mL in the flask</span></h2>
+        <div class="seg three" role="radiogroup" aria-label="Concentration of both solutions" id="bfTc">
+          <button type="button" role="radio" data-c="0.01">0.0100 M</button>
+          <button type="button" role="radio" data-c="0.1">0.100 M</button>
+          <button type="button" role="radio" data-c="1">1.00 M</button>
+        </div>
+        <div class="slider dsl" id="bfTvRow">
+          <label for="bfTv"><span><i></i><span id="bfTvL"></span></span><output id="bfTvOut"></output></label>
+          <input type="range" id="bfTv" min="0" max="50" step="0.05">
+        </div>
+        <label class="sw"><input type="checkbox" id="bfCmp"> <span id="bfCmpL"></span></label>
+      </section>
+
+      <section aria-label="Along the curve">
+        <h2 class="sec-h"><span>Along the curve</span><span class="mhint">click to jump there</span></h2>
+        <div class="dsteps" id="bfTSteps"></div>
+      </section>
+
+      <section aria-label="In the flask now">
+        <h2 class="sec-h">In the flask now</h2>
+        <dl class="readout" id="bfTitRead"></dl>
+      </section>
+
+      <section aria-label="Work it out">
+        <h2 class="sec-h"><span>Work it out</span><span class="mhint" id="bfTitHow"></span></h2>
+        <div class="ocalc" id="bfTitCalc"></div>
+      </section>
+
+      <section aria-label="Indicator">
+        <h2 class="sec-h"><span>Indicator</span><span class="mhint">colours the flask</span></h2>
+        <div class="cfuel gfuel" role="radiogroup" aria-label="Indicator" id="bfInd"></div>
+        <p class="ecap" id="bfIndNote" style="margin:10px 0 0"></p>
+      </section>
+
+      <p class="note"><b>The model.</b> 25.00 mL of the weak acid (or base) is titrated with a strong base (or acid) of the same concentration, so the equivalence point is always at 25.00 mL. Every point on the curve is solved exactly with dilution; the working uses the standard approximations for each region. The dashed curve is a strong acid (or base) of the same concentration. Indicator ranges are typical textbook values.</p>
+    </div>
+
+    <!-- ===== make a buffer ===== -->
+    <div class="ocol" id="bfMakeP">
+      <section aria-label="What you want" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0">What you want</h2>
+        <div class="slider dsl" style="--c:#FFD27A">
+          <label for="bfPh"><span><i></i>Target pH</span><output id="bfPhOut"></output></label>
+          <input type="range" id="bfPh" min="2" max="12" step="0.05">
+        </div>
+        <div class="bulk" id="bfPhPre"></div>
+        <div class="slider dsl" style="--c:#A9C1FF">
+          <label for="bfMc"><span><i></i>Total concentration <small>[acid form] + [base form]</small></span><output id="bfMcOut"></output></label>
+          <input type="range" id="bfMc" min="0.05" max="1" step="0.01">
+        </div>
+        <div class="seg four" role="radiogroup" aria-label="Volume to make" id="bfMv">
+          <button type="button" role="radio" data-v="100">100 mL</button>
+          <button type="button" role="radio" data-v="250">250 mL</button>
+          <button type="button" role="radio" data-v="500">500 mL</button>
+          <button type="button" role="radio" data-v="1000">1.00 L</button>
+        </div>
+      </section>
+
+      <section aria-label="Which pair">
+        <h2 class="sec-h"><span>Which pair?</span><span class="mhint">pKₐ within 1 of the target</span></h2>
+        <dl class="readout" id="bfFit"></dl>
+      </section>
+
+      <section aria-label="Work it out">
+        <h2 class="sec-h"><span>Work it out</span><span class="mhint">the ratio, then the amounts</span></h2>
+        <div class="ocalc" id="bfMakeCalc"></div>
+      </section>
+
+      <section aria-label="Recipe">
+        <h2 class="sec-h"><span>Recipe</span><span class="mhint">two ways to make it</span></h2>
+        <div class="bfrec" id="bfRecipe"></div>
+      </section>
+
+      <section aria-label="How much it can take">
+        <h2 class="sec-h"><span>How much it can take</span><span class="mhint">buffer capacity</span></h2>
+        <dl class="readout" id="bfMakeCap"></dl>
+        <div class="bulk" style="margin-top:12px"><button type="button" id="bfTest">Try it in the beaker →</button></div>
+      </section>
+
+      <p class="note"><b>The model.</b> Amounts come from Henderson–Hasselbalch with the total concentration you set; the capacity numbers and the curve are solved exactly. β is the buffer capacity, the moles of strong base per litre that raise the pH by one unit: it peaks at pH = pKₐ, where the two forms are equal, and falls to about a third of that peak at pKₐ ± 1. Each pair is treated as a single proton transfer (the other steps of phosphoric and carbonic acid are ignored). Molar masses are for the anhydrous salts.</p>
+    </div>
   </aside>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -13206,6 +13429,1379 @@ window.initAcidBase = function () {
 })();
 </script>
 
+<script id="buffer">
+/* ===== buffers: a weak acid with its conjugate base, or a weak base with its conjugate acid =====
+   View "add":  the same drops of HCl or NaOH go into a buffer and into plain water, molecule by molecule, with the pH curve.
+   View "tit":  the titration curve of the weak acid (or base): buffer region, pH = pKₐ half-way, the equivalence point.
+   View "make": a target pH → which pair, what ratio, a recipe, and how much it can take (buffer capacity).
+   Every pH is solved exactly from the mass and charge balances; the panel shows the usual textbook shortcuts. */
+(() => {
+const $ = s => document.querySelector(s);
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const MINUS = '−', KW = 1e-14, V0 = 100, VT0 = 25, VMAX = 20, TMAX = 50;
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {acid: '#F2A25C', base: '#6EC8F0', prot: '#FFD27A', oh: '#B794F6', w: '#7FB2FF', ok: '#8FD6A8', bad: '#FF8A80',
+  acc: '#A9C1FF', key: '#FFD27A', fg: '#E3E6EB', mut: '#8A93A1', grid: '#1c222c', axis: '#5b6577', bg: '#0A0D12'};
+const MONO = '"IBM Plex Mono",monospace', SANS = '"IBM Plex Sans",sans-serif';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const gauss = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185 * Math.random()); };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- formulas: "NH4^+" → NH₄⁺ (canvas) or NH<sub>4</sub><sup>+</sup> (panel) ---------- */
+const SUBD = '₀₁₂₃₄₅₆₇₈₉', SUPC = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻'};
+function parseF(f) {
+  const out = [], push = (t, k) => { const l = out[out.length - 1]; if (l && l.k === k) l.t += t; else out.push({t, k}); };
+  let i = 0, sub = false;
+  while (i < f.length) {
+    const c = f[i];
+    if (c === '^') { i++; let s = ''; while (i < f.length && /[0-9+\-]/.test(f[i])) s += f[i++]; push(s, 'p'); sub = false; continue; }
+    if (/[0-9]/.test(c) && sub) { push(c, 'b'); i++; continue; }
+    push(c, 'n'); sub = /[A-Za-z)\]]/.test(c); i++;
+  }
+  return out;
+}
+const fh = f => parseF(f).map(p => p.k === 'n' ? esc(p.t) : p.k === 'b' ? `<sub>${p.t}</sub>` : `<sup>${p.t.replace('-', MINUS)}</sup>`).join('');
+const fu = f => parseF(f).map(p => p.k === 'n' ? p.t : p.k === 'b' ? [...p.t].map(d => SUBD[+d]).join('') : [...p.t].map(d => SUPC[d]).join('')).join('');
+const qOf = f => { const m = f.match(/\^(\d*)([+-])$/); return m ? (m[2] === '+' ? 1 : -1) * (m[1] ? +m[1] : 1) : 0; };
+
+/* ---------- numbers ---------- */
+const neg = s => String(s).replace(/-/g, MINUS);
+function fx(x, d) { const s = x.toFixed(d); return /^-0(\.0*)?$/.test(s) ? s.slice(1) : neg(s); }
+function sg(x, d) { const s = fx(x, d); return s[0] === MINUS || /^0(\.0*)?$/.test(s) ? s : '+' + s; }
+function plain(x, sig) { if (x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); return neg(x.toFixed(clamp(sig - 1 - e, 0, 12))); }
+function sciParts(x, sig) {
+  let e = Math.floor(Math.log10(Math.abs(x))), m = +(x / Math.pow(10, e)).toPrecision(sig);
+  if (Math.abs(m) >= 10) { m /= 10; e++; }
+  return [neg(m.toFixed(Math.max(0, sig - 1))), e];
+}
+function sciH(x, sig = 3, lo = 0.01) {   // plain between lo and 10⁴, else "m × 10ⁿ" (HTML)
+  if (!isFinite(x)) return '∞';
+  if (x === 0) return '0';
+  if (Math.abs(x) >= lo && Math.abs(x) < 1e4) return plain(x, sig);
+  const [m, e] = sciParts(x, sig);
+  return `${m} × 10<sup>${neg(e)}</sup>`;
+}
+function sciU(x, sig = 2) {
+  if (x === 0) return '0';
+  if (Math.abs(x) >= 0.01 && Math.abs(x) < 1e4) return plain(x, sig);
+  const [m, e] = sciParts(x, sig);
+  return `${m} × 10${[...String(e)].map(c => c === '-' ? '⁻' : SUPC[c]).join('')}`;
+}
+const fmm = x => Math.abs(x) < 1e-9 ? '0' : sciH(x, 3, 0.001);     // millimoles
+const fpH = x => fx(x, 2);
+const fmL = x => x.toFixed(2);
+
+/* ---------- conjugate pairs: ha = acid form, b = base form. Kₐ from the exam appendix; K_b of methylamine and pyridine are textbook values ---------- */
+const PAIRS = [
+  {id: 'hf', t: 'a', ha: 'HF', b: 'F^-', nha: 'hydrofluoric acid', nb: 'fluoride ion', Ka: 7.2e-4, rA: {f: 'HF'}, rB: {f: 'NaF', M: 41.99}},
+  {id: 'hno2', t: 'a', ha: 'HNO2', b: 'NO2^-', nha: 'nitrous acid', nb: 'nitrite ion', Ka: 4.0e-4, rA: null, rB: {f: 'NaNO2', M: 69.00},
+   note: 'HNO₂ decomposes on standing, so it isn’t kept in a bottle — make it in the flask from NaNO₂ and HCl.', noA: 'HNO₂ isn’t stable enough to keep as a solution.'},
+  {id: 'ac', t: 'a', ha: 'CH3COOH', b: 'CH3COO^-', nha: 'acetic acid', nb: 'acetate ion', Ka: 1.8e-5, rA: {f: 'CH3COOH'}, rB: {f: 'NaCH3COO', M: 82.03}},
+  {id: 'h2co3', t: 'a', ha: 'H2CO3', b: 'HCO3^-', nha: 'carbonic acid', nb: 'hydrogen carbonate ion', Ka: 4.3e-7, rA: null, rB: {f: 'NaHCO3', M: 84.01},
+   note: 'The main buffer in blood. There the acid is really dissolved CO₂ (CO₂ + H₂O ⇌ H₂CO₃) and, at 37 °C, the effective pKₐ is 6.1: blood at pH 7.4 has about 20 HCO₃⁻ for every CO₂ — outside the ±1 range, which works because the lungs keep removing CO₂.',
+   noA: 'H₂CO₃ isn’t sold — it falls apart into CO₂ and water.'},
+  {id: 'h2po4', t: 'a', ha: 'H2PO4^-', b: 'HPO4^2-', nha: 'dihydrogen phosphate ion', nb: 'hydrogen phosphate ion', Ka: 6.2e-8, rA: {f: 'NaH2PO4', M: 119.98}, rB: {f: 'Na2HPO4', M: 141.96},
+   note: 'Kₐ₂ of phosphoric acid. The main buffer inside cells, and the standard “phosphate buffer” of biology labs.'},
+  {id: 'hocl', t: 'a', ha: 'HOCl', b: 'OCl^-', nha: 'hypochlorous acid', nb: 'hypochlorite ion', Ka: 3.5e-8, rA: {f: 'HOCl'}, rB: {f: 'NaOCl', M: 74.44}},
+  {id: 'hcn', t: 'a', ha: 'HCN', b: 'CN^-', nha: 'hydrocyanic acid', nb: 'cyanide ion', Ka: 6.2e-10, rA: {f: 'HCN'}, rB: {f: 'NaCN', M: 49.01},
+   note: 'HCN and NaCN are highly toxic — a buffer for paper problems only.'},
+  {id: 'py', t: 'b', ha: 'C5H5NH^+', b: 'C5H5N', nha: 'pyridinium ion', nb: 'pyridine', Kb: 1.7e-9, rA: {f: 'C5H5NHCl', M: 115.56}, rB: {f: 'C5H5N'}, tb: true},
+  {id: 'nh3', t: 'b', ha: 'NH4^+', b: 'NH3', nha: 'ammonium ion', nb: 'ammonia', Ka: 5.6e-10, rA: {f: 'NH4Cl', M: 53.49}, rB: {f: 'NH3'}},
+  {id: 'mea', t: 'b', ha: 'CH3NH3^+', b: 'CH3NH2', nha: 'methylammonium ion', nb: 'methylamine', Kb: 4.4e-4, rA: {f: 'CH3NH3Cl', M: 67.52}, rB: {f: 'CH3NH2'}, tb: true}
+];
+for (const P of PAIRS) {
+  if (P.Kb) P.Ka = KW / P.Kb; else P.Kb = KW / P.Ka;
+  P.pKa = -Math.log10(P.Ka); P.pKb = -Math.log10(P.Kb); P.qa = qOf(P.ha); P.qb = qOf(P.b);
+  P.pKaR = Math.round(P.pKa * 100) / 100; P.pKbR = Math.round(P.pKb * 100) / 100;   // as written in the working (14 − pK_bR = pK_aR for these pairs)
+}
+const PAIRi = Object.fromEntries(PAIRS.map(p => [p.id, p]));
+const BYPKA = PAIRS.slice().sort((a, b) => a.pKa - b.pKa);
+const isA = P => P.t === 'a';
+const nameP = (P, h = fh) => isA(P) ? `${h(P.ha)} / ${h(P.b)}` : `${h(P.b)} / ${h(P.ha)}`;   // weak partner first
+
+/* ---------- indicators ---------- */
+const PHC = [[0, '#E0303A'], [2, '#F05A28'], [4, '#F7A21B'], [6, '#EEDC32'], [7, '#8CC63F'], [8, '#3BB273'], [10, '#2E86C1'], [12, '#3A4FA3'], [14, '#6B3FA0']]
+  .map(([v, c]) => [v, [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))]);
+function univ(pH) {
+  pH = clamp(pH, 0, 14);
+  for (let i = 1; i < PHC.length; i++) if (pH <= PHC[i][0]) { const [v0, c0] = PHC[i - 1], [v1, c1] = PHC[i], t = (pH - v0) / (v1 - v0); return c0.map((x, k) => x + (c1[k] - x) * t); }
+  return PHC[PHC.length - 1][1];
+}
+const IND = [
+  {id: 'phph', n: 'Phenolphthalein', lo: 8.2, hi: 10.0, c0: null, c1: [255, 79, 163], d: 'colourless → pink'},
+  {id: 'btb', n: 'Bromothymol blue', lo: 6.0, hi: 7.6, c0: [232, 212, 77], c1: [46, 111, 216], d: 'yellow → blue'},
+  {id: 'mr', n: 'Methyl red', lo: 4.4, hi: 6.2, c0: [224, 48, 58], c1: [238, 220, 50], d: 'red → yellow'},
+  {id: 'mo', n: 'Methyl orange', lo: 3.1, hi: 4.4, c0: [224, 48, 58], c1: [247, 170, 40], d: 'red → yellow-orange'},
+  {id: 'univ', n: 'Universal', univ: true, d: 'a colour for every pH'}
+];
+const INDi = Object.fromEntries(IND.map(i => [i.id, i]));
+function indColor(id, pH) {   // [r, g, b, strength 0–1]
+  const I = INDi[id];
+  if (I.univ) return [...univ(pH), 1];
+  const t = clamp((pH - I.lo) / (I.hi - I.lo), 0, 1);
+  if (!I.c0) return [...I.c1, t];
+  return [...I.c0.map((x, k) => x + (I.c1[k] - x) * t), 1];
+}
+
+/* ---------- chemistry ----------
+   A pair with acid form "ha" and base form "b" (either charge), plus strong acid / base:
+   charge balance and mass balance together give  [b] = D + [H⁺] − [OH⁻],  D = (n_b + n_OH − n_H) / V,
+   with [b] = C_T·Kₐ / (Kₐ + [H⁺]). One equation in [H⁺], monotonic, solved by bisection on log[H⁺]. */
+function hOf(CT, Ka, D) {
+  let lo = -16, hi = 2;
+  for (let i = 0; i < 54; i++) {
+    const m = (lo + hi) / 2, h = Math.pow(10, m), f = CT * Ka / (Ka + h) - D - h + KW / h;
+    if (f > 0) lo = m; else hi = m;
+  }
+  return Math.pow(10, (lo + hi) / 2);
+}
+const pHx = (P, a0, b0, nH, nOH, V) => -Math.log10(hOf((a0 + b0) / V, P.Ka, (b0 + nOH - nH) / V));
+function pHw(nH, nOH, V) {   // strong acid / base in water only
+  const D = (nOH - nH) / V, s = Math.sqrt(D * D + 4 * KW);
+  return -Math.log10(D > 0 ? 2 * KW / (D + s) : (s - D) / 2);
+}
+function react(a0, b0, nH, nOH) {   // strong acid or base reacts completely with the pair (after neutralizing each other)
+  let a = a0, b = b0, exH = 0, exOH = 0, used = 0;
+  const net = nOH - nH;
+  if (net > 0) { used = Math.min(net, a); a -= used; b += used; exOH = net - used; }
+  else if (net < 0) { used = Math.min(-net, b); b -= used; a += used; exH = -net - used; }
+  const z = v => Math.abs(v) < 1e-9 ? 0 : v;
+  return {a: z(a), b: z(b), exH: z(exH), exOH: z(exOH), used, net};
+}
+function capacity(P, a0, b0, V, dir) {   // mmol of 1.00 M strong acid (dir −1) or base (+1) that moves the pH by 1
+  const p0 = pHx(P, a0, b0, 0, 0, V), f = x => pHx(P, a0, b0, dir < 0 ? x : 0, dir > 0 ? x : 0, V + x) - (p0 + dir);
+  let hi = 1e-7;
+  while (dir * f(hi) < 0 && hi < 1e7) hi *= 2;
+  let lo = 0;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (dir * f(m) < 0) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+const beta = (Ct, Ka, h) => 2.303 * (Ct * Ka * h / ((Ka + h) * (Ka + h)));   // buffer capacity of the pair, M per pH unit
+const betaW = h => 2.303 * (h + KW / h);
+
+/* ---------- state ---------- */
+const DEF = {v: 'add', t: 'a', pa: 'ac', pb: 'nh3', ca: 0.10, cb: 0.10, va: 0, vb: 0, tc: 0.1, tv: 0, cmp: true, ind: 'auto', ph: 5.00, mc: 0.20, mv: 500};
+const S = Object.assign({}, DEF);
+try { Object.assign(S, JSON.parse(ls.get('aov.buffer') || '{}')); } catch (e) {}
+const num = (v, lo, hi, d) => typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : d;
+if (!['add', 'tit', 'make'].includes(S.v)) S.v = DEF.v;
+if (S.t !== 'b') S.t = 'a';
+if (!PAIRi[S.pa] || PAIRi[S.pa].t !== 'a') S.pa = DEF.pa;
+if (!PAIRi[S.pb] || PAIRi[S.pb].t !== 'b') S.pb = DEF.pb;
+S.ca = num(S.ca, 0, 1, DEF.ca); S.cb = num(S.cb, 0, 1, DEF.cb); S.va = num(S.va, 0, VMAX, 0); S.vb = num(S.vb, 0, VMAX, 0);
+if (![0.01, 0.1, 1].includes(S.tc)) S.tc = DEF.tc;
+S.tv = num(S.tv, 0, TMAX, 0); S.cmp = S.cmp !== false;
+if (S.ind !== 'auto' && !INDi[S.ind]) S.ind = 'auto';
+S.ph = num(S.ph, 2, 12, DEF.ph); S.mc = num(S.mc, 0.05, 1, DEF.mc);
+if (![100, 250, 500, 1000].includes(S.mv)) S.mv = DEF.mv;
+const save = () => ls.set('aov.buffer', JSON.stringify(S));
+const PP = () => PAIRi[S.t === 'a' ? S.pa : S.pb];
+const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100;
+
+/* ---------- the three views' chemistry ---------- */
+function addState(eff) {   // eff: {h, o} millimoles still on their way (drops not yet in) — for the live pH readouts
+  const P = PP(), a0 = S.ca * V0, b0 = S.cb * V0;
+  const nH = Math.max(0, S.va - (eff ? eff.h : 0)), nOH = Math.max(0, S.vb - (eff ? eff.o : 0)), V = V0 + nH + nOH;
+  return {P, a0, b0, nH, nOH, V, pH0: pHx(P, a0, b0, 0, 0, V0), pH: pHx(P, a0, b0, nH, nOH, V), w: pHw(nH, nOH, V), r: react(a0, b0, nH, nOH)};
+}
+function titState(v) {
+  const P = PP(), c = S.tc, n0 = c * VT0, nT = c * v, V = VT0 + v, acidT = isA(P);
+  const a0 = acidT ? n0 : 0, b0 = acidT ? 0 : n0, nH = acidT ? 0 : nT, nOH = acidT ? nT : 0;
+  return {P, c, n0, nT, V, v, acidT, a0, b0, nH, nOH, pH: pHx(P, a0, b0, nH, nOH, V), r: react(a0, b0, nH, nOH)};
+}
+function phT(v) { const p = titState(v).pH, P = PP(); return region(v) === 'half' && Math.abs(p - P.pKa) < 0.01 ? P.pKa : p; }   // shown pH: pKₐ at half-way unless the exact value really differs
+const strongPH = (v, acidT) => { const n0 = S.tc * VT0, nT = S.tc * v, V = VT0 + v; return acidT ? pHw(n0, nT, V) : pHw(nT, n0, V); };
+const TOL = 0.026;
+function region(v) { return v < TOL ? 'start' : Math.abs(v - VT0 / 2) < TOL ? 'half' : Math.abs(v - VT0) < TOL ? 'eq' : v < VT0 ? 'buf' : 'past'; }
+function makeState() {
+  const P = PP(), r = Math.pow(10, S.ph - P.pKaR), nT = S.mc * S.mv, na = nT / (1 + r), nb = nT - na;
+  return {P, r, nT, na, nb, V: S.mv, pH: pHx(P, na, nb, 0, 0, S.mv)};
+}
+const autoInd = P => isA(P) ? 'phph' : 'mr';
+const curInd = () => S.ind === 'auto' ? autoInd(PP()) : S.ind;
+
+/* ---------- particles ----------
+   Species: 'ha' acid form, 'b' base form, 'h3o' H₃O⁺, 'oh' OH⁻, 'w' a water molecule fading away.
+   Added H₃O⁺ / OH⁻ fall in as drops and find a partner — H₃O⁺: OH⁻ first, else the base form; OH⁻: H₃O⁺ first, else
+   the acid form — and the proton (yellow) moves from donor to acceptor. The counts always end at the stoichiometric result. */
+const SPEC = ['ha', 'b', 'h3o', 'oh'];
+let uid = 0;
+const mkBk = () => ({parts: [], q: [], qT: 0, drops: [], xf: [], spl: [], c: null, L: null, tips: null, quiet: 0, unit: 1});
+const BK = {buf: mkBk(), wat: mkBk(), tit: mkBk(), mk: mkBk()};
+function mkP(sp, u, v, a) {
+  const an = Math.random() * 6.283, s = 8 + Math.random() * 12;
+  return {id: ++uid, sp, u, v, vx: Math.cos(an) * s, vy: Math.sin(an) * s, th: Math.random() * 6.283, vth: (Math.random() - 0.5) * 1.2,
+    a, out: false, dead: false, tgt: null, res: null, busy: false, give: false, prev: null, pt: 0, fl: 0, seekT: 0.1 + Math.random() * 0.2};
+}
+function spot(bk) {   // best of a few random spots: the one furthest from the others
+  const w = bk.L ? bk.L.w : 200, h = bk.L ? bk.L.h : 200;
+  let best = null, bd = -1;
+  for (let k = 0; k < 12; k++) {
+    const u = 0.06 + Math.random() * 0.88, v = 0.07 + Math.random() * 0.86;
+    let d = 1e12;
+    for (const p of bk.parts) if (!p.out && p.sp !== 'w') { const dd = ((p.u - u) * w) ** 2 + ((p.v - v) * h) ** 2; if (dd < d) d = dd; }
+    if (d > bd) { bd = d; best = [u, v]; }
+  }
+  return best;
+}
+function expectC(c) { const r = react(c.a0, c.b0, c.hu, c.ou); return {ha: r.a, b: r.b, h3o: r.exH, oh: r.exOH}; }
+function rebuild(bk, want, fade) {
+  bk.parts = []; bk.q = []; bk.drops = []; bk.xf = []; bk.spl = []; bk.quiet = 0;
+  for (const sp of SPEC) for (let i = 0; i < (want[sp] || 0); i++) { const [u, v] = spot(bk); bk.parts.push(mkP(sp, u, v, fade ? 0 : 1)); }
+}
+function conv(p, sp) { if (p.sp === sp) return; p.prev = p.sp; p.pt = 1; p.sp = sp; p.fl = 0.7; }
+function settle(bk) {   // finish everything in flight at once (drops still in the air are simply dropped: morph() fills in)
+  for (const x of bk.xf) finish(bk, x);
+  bk.xf = []; bk.q = []; bk.drops = [];
+  for (const p of bk.parts) { p.tgt = null; p.res = null; p.busy = false; p.give = false; }
+}
+function morph(bk, want) {   // nudge the beaker to new counts: swap forms first, then fade particles in or out
+  const live = sp => bk.parts.filter(p => p.sp === sp && !p.out);
+  const ha = shuffle(live('ha')), b = shuffle(live('b'));
+  let dA = (want.ha || 0) - ha.length, dB = (want.b || 0) - b.length;
+  while (dB > 0 && dA < 0 && ha.length) { conv(ha.pop(), 'b'); dB--; dA++; }
+  while (dA > 0 && dB < 0 && b.length) { conv(b.pop(), 'ha'); dA--; dB++; }
+  for (const sp of SPEC) {
+    const cur = live(sp), d = (want[sp] || 0) - cur.length;
+    if (d > 0) for (let i = 0; i < d; i++) { const [u, v] = spot(bk); bk.parts.push(mkP(sp, u, v, 0)); }
+    else if (d < 0) for (const p of shuffle(cur).slice(0, -d)) p.out = true;
+  }
+}
+function sync(bk, c, how) {   // how: 'fade' | 'cut' rebuild; otherwise animate drops when only more was added
+  const p = bk.c; bk.c = c;
+  if (how || !p) { rebuild(bk, expectC(c), how !== 'cut'); return; }
+  const same = p.key === c.key && p.a0 === c.a0 && p.b0 === c.b0;
+  if (same && c.hu === p.hu && c.ou === p.ou) return;
+  if (!calm && same && c.hu >= p.hu && c.ou >= p.ou && bk.tips) {
+    const add = [];
+    for (let i = p.hu; i < c.hu; i++) add.push('h3o');
+    for (let i = p.ou; i < c.ou; i++) add.push('oh');
+    bk.q.push(...add); bk.quiet = 0;
+    return;
+  }
+  settle(bk); morph(bk, expectC(c));
+}
+const pend = (bk, sp) => bk.q.reduce((n, s) => n + (s === sp), 0) + bk.drops.reduce((n, d) => n + (d.sp === sp), 0);
+function partner(bk, p) {
+  const order = p.sp === 'h3o' ? ['oh', 'b'] : ['h3o', 'ha'], L = bk.L;
+  for (const sp of order) {
+    let best = null, bd = 1e18;
+    for (const q of bk.parts) {
+      if (q === p || q.sp !== sp || q.out || q.tgt || q.res || q.busy || q.a < 0.5) continue;
+      const d = ((q.u - p.u) * L.w) ** 2 + ((q.v - p.v) * L.h) ** 2;
+      if (d < bd) { bd = d; best = q; }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+const XF = 0.42;   // s for the proton to hop
+function start(bk, s, t) {
+  const don = s.sp === 'h3o' || s.sp === 'ha' ? s : t, acc = don === s ? t : s, L = bk.L;
+  for (const p of [s, t]) { p.busy = true; p.vx = p.vy = 0; }
+  don.give = true; don.th = Math.atan2((acc.v - don.v) * L.h, (acc.u - don.u) * L.w);
+  bk.xf.push({don, acc, t: 0});
+}
+function finish(bk, x) {
+  const {don, acc} = x, L = bk.L || {w: 1, h: 1};
+  x.t = 1;
+  conv(don, don.sp === 'h3o' ? 'w' : 'b');
+  conv(acc, acc.sp === 'oh' ? 'w' : 'ha');
+  acc.th = Math.atan2((don.v - acc.v) * L.h, (don.u - acc.u) * L.w);
+  for (const p of [don, acc]) { p.busy = false; p.give = false; p.tgt = null; p.res = null; if (p.sp === 'w') p.out = true; }
+}
+function pRt(bk) { const L = bk.L; let n = 0; for (const p of bk.parts) if (!p.out && p.sp !== 'w') n++; return clamp(Math.min(L.w / 24, 0.33 * Math.sqrt(L.w * L.h / Math.max(n, 10))), 4, 10); }
+const pR = bk => bk.R || pRt(bk);
+function stepBk(bk, dt) {
+  const L = bk.L; if (!L || L.w < 10 || L.h < 10) return;
+  const Rt = pRt(bk); bk.R = bk.R ? bk.R + (Rt - bk.R) * Math.min(1, dt * 3) : Rt;
+  const R = bk.R;
+  // drops: leave the tip one after another, fall, and become particles at the surface
+  if (bk.q.length && bk.tips) {
+    bk.qT -= dt;
+    while (bk.q.length && bk.qT <= 0) {
+      const sp = bk.q.shift(), tip = bk.tips[sp] || bk.tips.h3o || bk.tips.oh;
+      bk.drops.push({sp, x: tip[0] + (Math.random() - 0.5) * 1.5, y: tip[1], vy: 20});
+      bk.qT += clamp(0.9 / (bk.q.length + 4), 0.03, 0.14);
+    }
+  } else bk.qT = 0;
+  for (const d of bk.drops) { d.vy += 1300 * dt; d.y += d.vy * dt; }
+  bk.drops = bk.drops.filter(d => {
+    if (d.y < L.y) return true;
+    const p = mkP(d.sp, clamp((d.x - L.x) / L.w, 0.05, 0.95), (R + 3) / L.h, 1);
+    p.vy = 70; p.vx = (Math.random() - 0.5) * 30; p.fl = 0.6; p.seekT = 0.12;
+    bk.parts.push(p); bk.spl.push({x: d.x, y: L.y, t: 0, c: d.sp === 'oh' ? C.oh : C.prot});
+    return false;
+  });
+  for (const s of bk.spl) s.t += dt * 2.2;
+  bk.spl = bk.spl.filter(s => s.t < 1);
+  // free H₃O⁺ / OH⁻ look for a partner
+  for (const p of bk.parts) {
+    if ((p.sp !== 'h3o' && p.sp !== 'oh') || p.out || p.tgt || p.res || p.busy || p.a < 0.6) continue;
+    p.seekT -= dt; if (p.seekT > 0) continue;
+    p.seekT = 0.3;
+    const t = partner(bk, p); if (t) { p.tgt = t; t.res = p; t.vx *= 0.3; t.vy *= 0.3; }
+  }
+  // motion
+  for (const p of bk.parts) {
+    if (p.out || p.sp === 'w') p.a = Math.max(0, p.a - dt * 1.5); else if (p.a < 1) p.a = Math.min(1, p.a + dt * 2.2);
+    if (p.pt > 0) p.pt = Math.max(0, p.pt - dt * 2.6);
+    if (p.fl > 0) p.fl = Math.max(0, p.fl - dt * 1.4);
+    if (p.busy) continue;
+    p.th += p.vth * dt;
+    if (p.tgt) {
+      const t = p.tgt;
+      if (t.dead || t.out) { t.res = null; p.tgt = null; continue; }
+      const dx = (t.u - p.u) * L.w, dy = (t.v - p.v) * L.h, d = Math.hypot(dx, dy);
+      if (d <= R * 1.95) { start(bk, p, t); continue; }
+      const sp = Math.min(260, 70 + d * 2.6);
+      p.vx = dx / d * sp; p.vy = dy / d * sp;
+    } else {
+      p.vx += -1.6 * p.vx * dt + 34 * Math.sqrt(dt) * gauss();
+      p.vy += -1.6 * p.vy * dt + 34 * Math.sqrt(dt) * gauss();
+    }
+    p.u += p.vx * dt / L.w; p.v += p.vy * dt / L.h;
+    const mu = (R + 2) / L.w, mv = (R + 2) / L.h;
+    if (p.u < mu) { p.u = mu; p.vx = Math.abs(p.vx); } else if (p.u > 1 - mu) { p.u = 1 - mu; p.vx = -Math.abs(p.vx); }
+    if (p.v < mv) { p.v = mv; p.vy = Math.abs(p.vy); } else if (p.v > 1 - mv) { p.v = 1 - mv; p.vy = -Math.abs(p.vy); }
+  }
+  // gentle push apart, so particles don't pile up
+  const ps = bk.parts, md = R * 2.1;
+  for (let i = 0; i < ps.length; i++) {
+    const p = ps[i]; if (p.busy || p.tgt || p.sp === 'w') continue;
+    for (let j = i + 1; j < ps.length; j++) {
+      const q = ps[j]; if (q.busy || q.tgt || q.sp === 'w') continue;
+      const dx = (q.u - p.u) * L.w, dy = (q.v - p.v) * L.h, d2 = dx * dx + dy * dy;
+      if (d2 > md * md || d2 < 1e-6) continue;
+      const d = Math.sqrt(d2), f = (md - d) * 0.5 * Math.min(1, dt * 8) / d;
+      if (!q.res) { q.u += dx * f / L.w; q.v += dy * f / L.h; }
+      if (!p.res) { p.u -= dx * f / L.w; p.v -= dy * f / L.h; }
+    }
+  }
+  // proton hops
+  for (const x of bk.xf) { x.t += dt / XF; if (x.t >= 1) finish(bk, x); }
+  bk.xf = bk.xf.filter(x => x.t < 1);
+  bk.parts = bk.parts.filter(p => { const keep = !(p.out || p.sp === 'w') || p.a > 0; if (!keep) p.dead = true; return keep; });
+  // when everything is still, make sure the counts are the stoichiometric ones
+  const busy = bk.q.length || bk.drops.length || bk.xf.length || bk.parts.some(p => p.tgt);
+  bk.quiet = busy ? 0 : bk.quiet + dt;
+  if (bk.c && bk.quiet > 0.8) {
+    bk.quiet = -1e9;
+    const want = expectC(bk.c), have = {ha: 0, b: 0, h3o: 0, oh: 0};
+    for (const p of bk.parts) if (!p.out && have[p.sp] != null) have[p.sp]++;
+    if (SPEC.some(s => have[s] !== (want[s] || 0))) { settle(bk); morph(bk, want); }
+  }
+}
+
+/* ---------- canvas ---------- */
+let inited = false, cv, g, W = 0, H = 0, dpr = 1, raf = 0, last = 0, uiT = 0, LY = null, hudB = 112, drag = null, playing = false, hold = 0, dirty = false;
+const disp = {buf: null, wat: null, tit: null, mk: null};
+const mob = () => W < 760;
+function measureHud() {
+  const v = $('#bfViewer').getBoundingClientRect(), h = $('#bfViewer .hud-tl').getBoundingClientRect();
+  if (v.height) hudB = Math.max(92, h.bottom - v.top + 14);
+}
+function area() { const m = mob(), top = Math.max(m ? 92 : 104, hudB), bot = m ? 62 : 52; return {x: 16, y: top, w: Math.max(80, W - 32), h: Math.max(80, H - top - bot)}; }
+function beakerGeo(cell, kind, lev, wide) {   // kind: 'drops' (two droppers), 'bur' (burette) or ''; wide: allow a squat glass
+  const m = mob(), head = m ? 34 : 42, top = kind === 'drops' ? (m ? 42 : 60) : kind === 'bur' ? clamp(cell.h * (wide ? 0.3 : 0.34), 64, 240) : 0, cap = kind === 'bur' ? (m ? 14 : 22) : (m ? 34 : 50);
+  let gh = cell.h - head - top - cap, gw = Math.min(cell.w * (wide ? 0.62 : 0.9), Math.max(60, gh * (wide ? 2.2 : 1.05)));
+  gh = Math.max(50, Math.min(gh, gw * (kind === 'bur' ? 0.95 : kind === 'drops' ? 1.5 : 1.25)));
+  const slack = Math.max(0, cell.h - head - top - cap - gh) * 0.4, y0 = cell.y + slack;
+  const G = {x: cell.x + (cell.w - gw) / 2, y: y0 + head + top, w: gw, h: gh};
+  const inner = {x: G.x + 4, y: G.y + 8, w: G.w - 8, h: G.h - 12};
+  const ly = inner.y + inner.h * (1 - lev);
+  const L = {x: inner.x + 1, y: ly, w: inner.w - 2, h: inner.y + inner.h - ly - 1};
+  return {cell, y0, head, top, G, inner, L, capY: G.y + G.h};
+}
+function layout() {
+  const k = area(), land = k.w >= k.h * 1.05 && k.w >= 600;
+  if (S.v === 'add') {
+    let box, gr;
+    if (land) {
+      const bw = clamp(k.w * 0.5, 320, Math.min(k.w - 320, k.h * 1.3));
+      box = {x: k.x, y: k.y, w: bw, h: k.h};
+      const gx = k.x + bw + 64; gr = {x: gx, y: k.y + 30, w: k.x + k.w - gx - 10, h: k.h - 30 - 50};
+    } else {
+      const bh = clamp(k.h * 0.53, 200, 440);
+      box = {x: k.x, y: k.y, w: k.w, h: bh};
+      const gy = k.y + bh + 30; gr = {x: k.x + 38, y: gy, w: k.w - 44, h: Math.max(60, k.y + k.h - gy - 44)};
+    }
+    const gap = 16, cw = (box.w - gap) / 2, lev = 0.6 + 0.3 * (S.va + S.vb) / (2 * VMAX);
+    const A = beakerGeo({x: box.x, y: box.y, w: cw, h: box.h}, 'drops', lev), B = beakerGeo({x: box.x + cw + gap, y: box.y, w: cw, h: box.h}, 'drops', lev);
+    for (const [bk, g0] of [[BK.buf, A], [BK.wat, B]]) { bk.L = g0.L; bk.tips = {h3o: [g0.G.x + g0.G.w * 0.32, g0.G.y - 4], oh: [g0.G.x + g0.G.w * 0.68, g0.G.y - 4]}; }
+    return {mode: 'add', land, k, gr, A, B};
+  }
+  if (S.v === 'tit') {
+    let cell, gr;
+    const sh = 62;   // room for the species strip
+    if (land) {
+      const fw = clamp(k.w * 0.3, 220, 340); cell = {x: k.x, y: k.y, w: fw, h: k.h};
+      const gx = k.x + fw + 64; gr = {x: gx, y: k.y + 30, w: k.x + k.w - gx - 10, h: k.h - 30 - 50 - sh};
+    } else {
+      const ch = clamp(k.h * 0.42, 210, 400); cell = {x: k.x, y: k.y, w: k.w, h: ch};
+      const gy = k.y + ch + 26; gr = {x: k.x + 38, y: gy, w: k.w - 44, h: Math.max(60, k.y + k.h - gy - 44 - sh)};
+    }
+    const F = beakerGeo(cell, 'bur', 0.48 + 0.46 * S.tv / TMAX, !land);
+    const bx = F.G.x + F.G.w / 2;
+    BK.tit.L = F.L; BK.tit.tips = {[isA(PP()) ? 'oh' : 'h3o']: [bx, F.G.y - 6]};
+    return {mode: 'tit', land, k, gr, F, strip: {x: gr.x, y: gr.y + gr.h + 60, w: gr.w, h: 14}};
+  }
+  const m = mob(), lw = m ? 108 : 150, wide = land && k.w >= 760;
+  let cell = null, rx = k.x, rw = k.w;
+  if (wide) { const bw = clamp(k.w * 0.27, 200, 300); cell = {x: k.x, y: k.y, w: bw, h: k.h}; rx = k.x + bw + 26; rw = k.w - bw - 26; }
+  const ax = rx + lw, aw = Math.max(60, rx + rw - ax - 14), lh = clamp(k.h * 0.54, 170, 460);
+  const lad = {x: ax, y: k.y + 26, w: aw, h: lh - 26};
+  const by = lad.y + lad.h + 64, beta = {x: ax, y: by, w: aw, h: Math.max(50, k.y + k.h - by - 40)};
+  const F = cell ? beakerGeo(cell, '', 0.72) : null;
+  BK.mk.L = F ? F.L : null; BK.mk.tips = null;
+  return {mode: 'make', land, k, lad, beta, lw, rx, F};
+}
+
+/* ---------- drawing helpers ---------- */
+function txt(s, x, y, col, size = 12, w = 500, align = 'center', base = 'middle', font = SANS) { g.font = `${w} ${size}px ${font}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function seg(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+function rrect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function pill(s, x, y, col, align = 'center', size = 11.5) {
+  g.font = `600 ${size}px ${MONO}`;
+  const pw = g.measureText(s).width + 12, ph = size + 8;
+  let bx = align === 'left' ? x : align === 'right' ? x - pw : x - pw / 2;
+  bx = clamp(bx, 4, W - pw - 4);
+  rrect(bx, y - ph / 2, pw, ph, 5); g.fillStyle = 'rgba(10,13,18,.88)'; g.fill();
+  g.strokeStyle = col; g.globalAlpha = 0.55; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1;
+  txt(s, bx + pw / 2, y + 0.5, col, size, 600, 'center', 'middle', MONO);
+  return {x: bx, w: pw};
+}
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+function axes(k, x0, x1, y0, y1, xs, ys, fX, fY) {
+  const X = x => k.x + (x - x0) / (x1 - x0) * k.w, Y = y => k.y + (y1 - y) / (y1 - y0) * k.h;
+  g.lineWidth = 1;
+  for (let i = Math.ceil(y0 / ys - 1e-9); i * ys <= y1 + 1e-9; i++) { const v = i * ys, y = Y(v); g.strokeStyle = C.grid; seg(k.x, y, k.x + k.w, y); txt(fY ? fY(v) : String(+v.toFixed(6)), k.x - 7, y, C.mut, 11, 500, 'right', 'middle', MONO); }
+  for (let i = Math.ceil(x0 / xs - 1e-9); i * xs <= x1 + 1e-9; i++) { const v = i * xs, x = X(v); g.strokeStyle = C.grid; seg(x, k.y, x, k.y + k.h); txt(fX ? fX(v) : String(+v.toFixed(6)), x, k.y + k.h + 13, C.mut, 11, 500, 'center', 'middle', MONO); }
+  g.strokeStyle = C.axis; seg(k.x, k.y, k.x, k.y + k.h); seg(k.x, k.y + k.h, k.x + k.w, k.y + k.h);
+  return {X, Y, ix: px => x0 + (px - k.x) / k.w * (x1 - x0), iy: py => y1 - (py - k.y) / k.h * (y1 - y0)};
+}
+function curve(pts, X, Y, col, w, dash) {
+  g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; if (dash) g.setLineDash(dash);
+  g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.stroke(); g.restore();
+}
+function dot(x, y, r, fill, ring) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = fill; g.fill(); if (ring) { g.strokeStyle = ring; g.lineWidth = 2; g.stroke(); } }
+
+/* ---------- the molecules ---------- */
+function disc(x, y, r, col) {
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = col; g.fill();
+  g.strokeStyle = 'rgba(10,13,18,.75)'; g.lineWidth = 1; g.stroke();
+  g.beginPath(); g.arc(x - r * 0.32, y - r * 0.34, r * 0.34, 0, 7); g.fillStyle = 'rgba(255,255,255,.22)'; g.fill();
+}
+function chargeMark(x, y, r, q) {
+  if (!q) return;
+  g.strokeStyle = '#0A0D12'; g.fillStyle = '#0A0D12'; g.lineWidth = Math.max(1.3, r * 0.22); g.lineCap = 'round';
+  const k = r * 0.42, ox = Math.abs(q) > 1 ? r * 0.22 : 0;
+  g.beginPath(); g.moveTo(x + ox - k, y); g.lineTo(x + ox + k, y); if (q > 0) { g.moveTo(x + ox, y - k); g.lineTo(x + ox, y + k); } g.stroke();
+  if (Math.abs(q) > 1) { g.font = `700 ${r * 0.95}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(Math.abs(q)), x - r * 0.42, y + 0.5); }
+}
+function glyph(sp, x, y, R, th, a, P, hideH) {
+  if (a <= 0.01) return;
+  g.globalAlpha = a;
+  if (sp === 'w') { disc(x, y, R * 0.7, 'rgba(127,178,255,.75)'); g.globalAlpha = 1; return; }
+  const big = sp === 'ha' || sp === 'b', r = big ? R : R * 0.78;
+  const col = sp === 'ha' ? C.acid : sp === 'b' ? C.base : sp === 'oh' ? C.oh : C.w;
+  disc(x, y, r, col);
+  chargeMark(x, y, r, sp === 'ha' ? P.qa : sp === 'b' ? P.qb : sp === 'h3o' ? 1 : -1);
+  if ((sp === 'ha' || sp === 'h3o') && !hideH) disc(x + Math.cos(th) * r * 1.02, y + Math.sin(th) * r * 1.02, R * 0.44, C.prot);
+  g.globalAlpha = 1;
+}
+function drawParts(bk, P) {
+  const L = bk.L; if (!L) return;
+  const R = pR(bk);
+  g.save(); g.beginPath(); g.rect(L.x - 2, L.y - R - 4, L.w + 4, L.h + R + 6); g.clip();
+  for (const p of bk.parts) {
+    const x = L.x + p.u * L.w, y = L.y + p.v * L.h;
+    if (p.fl > 0) { g.beginPath(); g.arc(x, y, R * 1.6 + (1 - p.fl) * 4, 0, 7); g.strokeStyle = `rgba(255,210,122,${(0.7 * p.fl).toFixed(3)})`; g.lineWidth = 1.5; g.stroke(); }
+    if (p.pt > 0 && p.prev) { glyph(p.prev, x, y, R, p.th, p.a * p.pt, P, false); glyph(p.sp, x, y, R, p.th, p.a * (1 - p.pt), P, p.give); }
+    else glyph(p.sp, x, y, R, p.th, p.a, P, p.give);
+  }
+  // protons in flight
+  for (const xf of bk.xf) {
+    const d = xf.don, a = xf.acc, dx = L.x + d.u * L.w, dy = L.y + d.v * L.h, ax = L.x + a.u * L.w, ay = L.y + a.v * L.h;
+    const rd = d.sp === 'ha' ? R : R * 0.78, ra = a.sp === 'b' ? R : R * 0.78, an = Math.atan2(ay - dy, ax - dx);
+    const x0 = dx + Math.cos(an) * rd, y0 = dy + Math.sin(an) * rd, x1 = ax - Math.cos(an) * ra, y1 = ay - Math.sin(an) * ra;
+    const t = ease(clamp(xf.t, 0, 1)), cx = (x0 + x1) / 2 - Math.sin(an) * R * 1.4, cy = (y0 + y1) / 2 + Math.cos(an) * R * 1.4;
+    const px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+    g.beginPath(); g.arc(px, py, R * 1.1, 0, 7); g.fillStyle = 'rgba(255,210,122,.22)'; g.fill();
+    disc(px, py, R * 0.44, C.prot);
+  }
+  g.restore();
+  // drops and splashes (outside the liquid clip)
+  for (const d of bk.drops) {
+    const c = d.sp === 'oh' ? C.oh : C.prot;
+    g.fillStyle = c; g.beginPath(); g.moveTo(d.x, d.y - 6); g.quadraticCurveTo(d.x + 3.6, d.y + 1, d.x, d.y + 3.2); g.quadraticCurveTo(d.x - 3.6, d.y + 1, d.x, d.y - 6); g.fill();
+  }
+  for (const s of bk.spl) { g.strokeStyle = s.c; g.globalAlpha = 1 - s.t; g.lineWidth = 1.2; g.beginPath(); g.ellipse(s.x, s.y, 3 + s.t * 12, 1 + s.t * 3, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
+}
+function drawGlass(B, tint, strength) {
+  const G = B.G, I = B.inner, L = B.L, r = Math.min(12, G.w * 0.07);
+  // inside
+  g.save();
+  g.beginPath(); g.moveTo(I.x, I.y - 6); g.lineTo(I.x, I.y + I.h - r); g.quadraticCurveTo(I.x, I.y + I.h, I.x + r, I.y + I.h); g.lineTo(I.x + I.w - r, I.y + I.h); g.quadraticCurveTo(I.x + I.w, I.y + I.h, I.x + I.w, I.y + I.h - r); g.lineTo(I.x + I.w, I.y - 6); g.closePath();
+  g.fillStyle = '#0c1017'; g.fill(); g.clip();
+  g.fillStyle = 'rgba(127,178,255,.07)'; g.fillRect(L.x - 2, L.y, L.w + 4, L.h + 4);
+  if (tint && strength > 0.01) { g.fillStyle = rgba(tint, (0.26 * strength).toFixed(3)); g.fillRect(L.x - 2, L.y, L.w + 4, L.h + 4); }
+  g.strokeStyle = tint && strength > 0.05 ? rgba(tint, 0.75) : 'rgba(127,178,255,.5)'; g.lineWidth = 1.5; seg(L.x - 2, L.y, L.x + L.w + 2, L.y);
+  g.restore();
+  // walls with a lip
+  g.strokeStyle = '#6b7588'; g.lineWidth = 2; g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(G.x - 5, G.y); g.lineTo(G.x, G.y + 6); g.lineTo(G.x, G.y + G.h - r); g.quadraticCurveTo(G.x, G.y + G.h, G.x + r, G.y + G.h);
+  g.lineTo(G.x + G.w - r, G.y + G.h); g.quadraticCurveTo(G.x + G.w, G.y + G.h, G.x + G.w, G.y + G.h - r); g.lineTo(G.x + G.w, G.y + 6); g.lineTo(G.x + G.w + 5, G.y); g.stroke();
+  // graduations
+  g.strokeStyle = 'rgba(227,230,235,.22)'; g.lineWidth = 1;
+  for (let i = 1; i <= 4; i++) { const y = I.y + I.h * (1 - i / 5); seg(G.x + G.w - 3, y, G.x + G.w - (i % 2 ? 9 : 14), y); }
+}
+function drawHead(B, name, sub, pH, d, col) {
+  const m = mob(), x0 = B.G.x - 4, x1 = B.G.x + B.G.w + 4, y = B.y0 + (m ? 9 : 11);
+  txt(name, x0, y, C.fg, m ? 12 : 13, 600, 'left');
+  txt(`pH ${fpH(pH)}`, x1, y, col || C.fg, m ? 13.5 : 16, 600, 'right', 'middle', MONO);
+  const y2 = y + (m ? 16 : 19);
+  if (sub && !m && x1 - x0 > 170) txt(sub, x0, y2, C.mut, 11, 500, 'left');
+  if (d != null) {
+    const a = Math.abs(d), c = a < 0.005 ? C.mut : a < 0.3 ? C.ok : a < 1 ? C.key : C.bad;
+    txt(a < 0.005 ? 'no change' : `Δ ${sg(d, 2)}`, x1, y2, c, m ? 11 : 11.5, 600, 'right', 'middle', MONO);
+  }
+}
+function drawDropper(x, tipY, len, col, label, left) {
+  const bw = 7;
+  g.fillStyle = 'rgba(227,230,235,.06)'; g.strokeStyle = '#6b7588'; g.lineWidth = 1.3;
+  g.beginPath(); g.moveTo(x - 1.6, tipY); g.lineTo(x - bw / 2, tipY - 10); g.lineTo(x - bw / 2, tipY - len + 14); g.lineTo(x + bw / 2, tipY - len + 14); g.lineTo(x + bw / 2, tipY - 10); g.lineTo(x + 1.6, tipY); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = col; g.globalAlpha = 0.55; g.fillRect(x - bw / 2 + 1.5, tipY - len * 0.52, bw - 3, len * 0.52 - 12); g.globalAlpha = 1;
+  g.beginPath(); g.ellipse(x, tipY - len + 8, 6.5, 8, 0, 0, 7); g.fillStyle = '#3a4352'; g.fill(); g.strokeStyle = '#6b7588'; g.stroke();
+  if (label) txt(label, left ? x - 11 : x + 11, tipY - len + 9, col, 11, 600, left ? 'right' : 'left', 'middle', MONO);
+}
+function ratioBar(x, y, w, na, nb, P, room) {
+  const tot = na + nb, h = 7;
+  rrect(x, y, w, h, 3.5); g.fillStyle = '#141A24'; g.fill();
+  if (tot > 1e-12) {
+    const fa = na / tot;
+    g.save(); rrect(x, y, w, h, 3.5); g.clip();
+    g.fillStyle = C.acid; g.fillRect(x, y, w * fa, h); g.fillStyle = C.base; g.fillRect(x + w * fa, y, w * (1 - fa), h);
+    g.restore();
+  }
+  if (!room) return;
+  const s = mob() || w < 190;
+  txt(s ? fmm(na) : `${fu(P.ha)} ${fmm(na)}`, x, y + h + 12, C.acid, 11, 500, 'left', 'middle', MONO);
+  txt(s ? fmm(nb) : `${fmm(nb)} ${fu(P.b)}`, x + w, y + h + 12, C.base, 11, 500, 'right', 'middle', MONO);
+}
+
+/* ---------- view: add acid or base ---------- */
+let cacheAdd = null;
+function addCurves(P) {
+  const key = `${P.id}|${S.ca}|${S.cb}`;
+  if (cacheAdd && cacheAdd.key === key) return cacheAdd;
+  const a0 = S.ca * V0, b0 = S.cb * V0, xs = new Set();
+  for (let i = -320; i <= 320; i++) xs.add(i / 16);
+  for (const e of [1e-4, 3e-4, 1e-3, 3e-3, 0.01, 0.02, 0.04]) { xs.add(e); xs.add(-e); }
+  const X = [...xs].sort((a, b) => a - b), buf = [], wat = [];
+  for (const x of X) {
+    const nH = x < 0 ? -x : 0, nOH = x > 0 ? x : 0, V = V0 + Math.abs(x);
+    buf.push([x, pHx(P, a0, b0, nH, nOH, V)]); wat.push([x, pHw(nH, nOH, V)]);
+  }
+  return (cacheAdd = {key, buf, wat});
+}
+function effAdd() {   // millimoles of HCl / NaOH still falling (not in the beaker yet)
+  const u = BK.buf.unit;
+  return {h: Math.min(S.va, pend(BK.buf, 'h3o') * u), o: Math.min(S.vb, pend(BK.buf, 'oh') * u)};
+}
+function drawAdd() {
+  const L = LY, P = PP(), eff = effAdd(), st = addState(eff), m = mob();
+  // the two beakers
+  for (const [B, bk, key] of [[L.A, BK.buf, 'buf'], [L.B, BK.wat, 'wat']]) {
+    const pH = disp[key] ?? (key === 'buf' ? st.pH : st.w);
+    drawGlass(B, univ(pH), 1);
+    const len = B.top - 4;
+    drawDropper(B.G.x + B.G.w * 0.32, B.G.y - 4, len, C.prot, B.G.w > 110 ? 'HCl' : '', true);
+    drawDropper(B.G.x + B.G.w * 0.68, B.G.y - 4, len, C.oh, B.G.w > 110 ? 'NaOH' : '', false);
+    drawParts(bk, P);
+    if (key === 'buf') drawHead(B, 'Buffer', `${fx(S.ca, 2)} M + ${fx(S.cb, 2)} M`, pH, pH - st.pH0, C.acc);
+    else drawHead(B, m ? 'Water' : 'Plain water', 'no buffer', pH, pH - 7, C.bad);
+  }
+  // under the beakers: what is in them
+  const A = L.A, y = A.capY + (m ? 10 : 14);
+  ratioBar(A.G.x, y, A.G.w, st.r.a, st.r.b, P, true);
+  const ex = st.r.exH ? `+ ${fmm(st.r.exH)} mmol H₃O⁺ left over` : st.r.exOH ? `+ ${fmm(st.r.exOH)} mmol OH⁻ left over` : '';
+  if (ex && !m) txt(ex, A.G.x + A.G.w / 2, y + 34, st.r.exH ? C.prot : C.oh, 11, 600, 'center', 'middle', MONO);
+  const B = L.B, wnet = st.nOH - st.nH;
+  txt(Math.abs(wnet) < 1e-9 ? (st.nH ? 'HCl and NaOH cancelled' : 'nothing added yet') : wnet < 0 ? `${fmm(-wnet)} mmol H₃O⁺` : `${fmm(wnet)} mmol OH⁻`,
+    B.G.x + B.G.w / 2, y + 4, Math.abs(wnet) < 1e-9 ? C.mut : wnet < 0 ? C.prot : C.oh, 11.5, 600, 'center', 'middle', MONO);
+  if (!m) txt(`each dot ≈ ${plain(BK.buf.unit, 2)} mmol`, B.G.x + B.G.w / 2, y + 20, C.mut, 10.5, 500, 'center', 'middle', MONO);
+  drawAddGraph(L.gr, P, addState(null));
+}
+function drawAddGraph(k, P, st) {
+  const cv2 = addCurves(P), m = mob();
+  const {X, Y} = axes(k, -VMAX, VMAX, 0, 14, m || k.w < 360 ? 10 : 5, 2, v => fx(Math.abs(v), 0));
+  txt('pH', k.x - 7, k.y - 14, C.mut, 11.5, 600, 'right', 'middle', MONO);
+  const ty = k.y + k.h + 31;
+  txt('← HCl added (mmol)', k.x + k.w * 0.25, ty, C.prot, 11.5, 500);
+  txt('NaOH added (mmol) →', k.x + k.w * 0.75, ty, C.oh, 11.5, 500);
+  // buffer range
+  g.save(); g.beginPath(); g.rect(k.x, k.y, k.w, k.h); g.clip();
+  const yA = Y(Math.min(14, P.pKa + 1)), yB = Y(Math.max(0, P.pKa - 1));
+  g.fillStyle = 'rgba(169,193,255,.07)'; g.fillRect(k.x, yA, k.w, yB - yA);
+  g.setLineDash([2, 4]); g.strokeStyle = 'rgba(169,193,255,.35)'; seg(k.x, Y(P.pKa), k.x + k.w, Y(P.pKa)); g.setLineDash([]);
+  const lr = X(st.nOH - st.nH) > k.x + k.w / 2;
+  if (!m) txt(`pKₐ ± 1 · buffer range`, lr ? k.x + 6 : k.x + k.w - 6, yA + 10, 'rgba(169,193,255,.7)', 10.5, 500, lr ? 'left' : 'right', 'middle', MONO);
+  // where one partner runs out
+  for (const [x, s] of [[-st.b0, `${fu(P.b)} used up`], [st.a0, `${fu(P.ha)} used up`]]) {
+    if (Math.abs(x) < 0.05 || Math.abs(x) > VMAX) continue;
+    g.setLineDash([3, 4]); g.strokeStyle = 'rgba(227,230,235,.35)'; seg(X(x), k.y, X(x), k.y + k.h); g.setLineDash([]);
+    g.font = `500 10.5px ${MONO}`; const tw = g.measureText(s).width;
+    if (x < 0 ? X(x) - 4 - tw >= k.x + 2 : X(x) + 4 + tw <= k.x + k.w - 2) txt(s, X(x) + (x < 0 ? -4 : 4), k.y + 10, C.mut, 10.5, 500, x < 0 ? 'right' : 'left', 'middle', MONO);
+  }
+  curve(cv2.wat, X, Y, C.bad, 2);
+  curve(cv2.buf, X, Y, C.acc, 3);
+  g.restore();
+  // start and now
+  dot(X(0), Y(st.pH0), 4, C.bg, C.acc); dot(X(0), Y(7), 4, C.bg, C.bad);
+  const net = st.nOH - st.nH, xN = X(clamp(net, -VMAX, VMAX)), yb = Y(st.pH), yw = Y(st.w);
+  g.setLineDash([3, 4]); g.strokeStyle = 'rgba(227,230,235,.3)'; seg(xN, k.y, xN, k.y + k.h); g.setLineDash([]);
+  dot(xN, yw, 6, C.bad, C.bg); dot(xN, yb, 7, C.acc, C.bg);
+  const right = xN < k.x + k.w * 0.6, gap = Math.abs(yb - yw);
+  const ybL = gap < 22 ? (yb < yw ? yb - 11 : yb + 11) : yb, ywL = gap < 22 ? (yw < yb ? yw - 11 : yw + 11) : yw;
+  pill(`buffer ${fpH(st.pH)}`, right ? xN + 12 : xN - 12, ybL, C.acc, right ? 'left' : 'right');
+  pill(`water ${fpH(st.w)}`, right ? xN + 12 : xN - 12, ywL, C.bad, right ? 'left' : 'right');
+}
+
+/* ---------- view: titration curve ---------- */
+let cacheTit = null;
+function titCurves(P) {
+  const key = `${P.id}|${S.tc}`;
+  if (cacheTit && cacheTit.key === key) return cacheTit;
+  const vs = new Set();
+  for (let i = 0; i <= 1000; i++) vs.add(i * TMAX / 1000);
+  for (let i = -60; i <= 60; i++) vs.add(VT0 + i * 0.01);
+  const V = [...vs].filter(v => v >= 0 && v <= TMAX).sort((a, b) => a - b), weak = [], strong = [], frac = [];
+  for (const v of V) {
+    const s = titState(v); weak.push([v, s.pH]); strong.push([v, strongPH(v, s.acidT)]);
+    const h = Math.pow(10, -s.pH); frac.push([v, P.Ka / (P.Ka + h)]);
+  }
+  const half = titState(VT0 / 2).pH, eq = titState(VT0).pH;
+  return (cacheTit = {key, weak, strong, frac, half, eq});
+}
+function volAt(pH, P, lo = 0, hi = TMAX) {   // titrant volume where the curve reaches pH (curve is monotonic)
+  const up = isA(P), f = v => titState(v).pH - pH;
+  if ((up ? f(lo) : -f(lo)) > 0 || (up ? f(hi) : -f(hi)) < 0) return null;
+  for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if ((up ? f(m) : -f(m)) < 0) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+function drawTit() {
+  const L = LY, P = PP(), acidT = isA(P), F = L.F, m = mob();
+  const pend0 = pend(BK.tit, acidT ? 'oh' : 'h3o') * BK.tit.unit / S.tc, st = titState(Math.max(0, S.tv - pend0));
+  const pH = disp.tit ?? st.pH, ind = curInd(), ic = indColor(ind, pH);
+  drawGlass(F, ic.slice(0, 3), ic[3]);
+  // burette
+  const bx = F.G.x + F.G.w / 2, top = F.y0 + F.head + 6, tip = F.G.y - 6, bw = m ? 11 : 13, tube = tip - 22 - top;
+  const col = acidT ? C.oh : C.prot, lvl = top + 6 + (S.tv / TMAX) * (tube - 10);
+  g.fillStyle = 'rgba(227,230,235,.05)'; g.fillRect(bx - bw / 2, top, bw, tube);
+  g.fillStyle = col; g.globalAlpha = 0.38; g.fillRect(bx - bw / 2 + 2, lvl, bw - 4, top + tube - lvl); g.globalAlpha = 1;
+  g.strokeStyle = '#6b7588'; g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(bx - bw / 2, top); g.lineTo(bx - bw / 2, top + tube); g.lineTo(bx - 1.5, tip - 4); g.lineTo(bx - 1.2, tip); g.moveTo(bx + bw / 2, top); g.lineTo(bx + bw / 2, top + tube); g.lineTo(bx + 1.5, tip - 4); g.lineTo(bx + 1.2, tip); g.stroke();
+  g.fillStyle = '#3a4352'; g.fillRect(bx - 9, top + tube + 4, 18, 5); g.strokeRect(bx - 9, top + tube + 4, 18, 5);
+  g.strokeStyle = 'rgba(227,230,235,.3)'; g.lineWidth = 1;
+  for (let v = 0; v <= TMAX; v += 5) {
+    const y = top + 6 + v / TMAX * (tube - 10); seg(bx + bw / 2, y, bx + bw / 2 - (v % 10 ? 3 : 6), y);
+    if (v % 10 === 0 && tube > 120) txt(String(v), bx + bw / 2 + 4, y, C.mut, 9.5, 500, 'left', 'middle', MONO);
+  }
+  g.strokeStyle = col; g.lineWidth = 1.5; seg(bx - bw / 2 - 4, lvl, bx + bw / 2 + 4, lvl);
+  const tn = `${plain(S.tc, 3)} M ${acidT ? 'NaOH' : 'HCl'}`;
+  txt(tn, bx - bw / 2 - 8, top + 10, col, 11.5, 600, 'right', 'middle', MONO);
+  if (!m || F.G.w > 150) txt(`${fmL(S.tv)} mL`, bx - bw / 2 - 8, top + 26, C.fg, 11.5, 600, 'right', 'middle', MONO);
+  drawParts(BK.tit, P);
+  drawHead(F, 'Flask', '', pH, null, C.acc);
+  // y: flask label second line
+  if (!m) txt(`${fmL(VT0)} mL ${plain(S.tc, 3)} M ${fu(acidT ? P.ha : P.b)}`, F.G.x - 4, F.y0 + 30, C.mut, 11, 500, 'left');
+  drawTitGraph(L.gr, L.strip, P, titState(S.tv));
+}
+function drawTitGraph(k, sp, P, st) {
+  const tc = titCurves(P), m = mob(), acidT = st.acidT, Ve = VT0;
+  const {X, Y} = axes(k, 0, TMAX, 0, 14, k.w < 380 ? 10 : 5, 2);
+  txt('pH', k.x - 7, k.y - 14, C.mut, 11.5, 600, 'right', 'middle', MONO);
+  txt(`${acidT ? 'NaOH' : 'HCl'} added (mL)`, k.x + k.w / 2, k.y + k.h + 31, C.mut, 11.5, 500);
+  g.save(); g.beginPath(); g.rect(k.x, k.y, k.w, k.h); g.clip();
+  // buffer region: ratio between 1/10 and 10
+  const x0 = X(Ve / 11), x1 = X(Ve * 10 / 11);
+  g.fillStyle = 'rgba(169,193,255,.07)'; g.fillRect(x0, k.y, x1 - x0, k.h);
+  txt('buffer region', (x0 + x1) / 2, k.y + 11, 'rgba(169,193,255,.75)', 11, 600);
+  // indicator range
+  const I = INDi[curInd()];
+  if (!I.univ) {
+    const ya = Y(I.hi), yb = Y(I.lo), gr = g.createLinearGradient(0, yb, 0, ya);
+    const c0 = indColor(I.id, I.lo), c1 = indColor(I.id, I.hi);
+    gr.addColorStop(0, rgba(c0, (0.2 * c0[3]).toFixed(3))); gr.addColorStop(1, rgba(c1, (0.2 * c1[3]).toFixed(3)));
+    g.fillStyle = gr; g.fillRect(k.x, ya, k.w, yb - ya);
+    g.strokeStyle = rgba(c1, 0.45); g.lineWidth = 1; seg(k.x, ya, k.x + k.w, ya); seg(k.x, yb, k.x + k.w, yb);
+    const lft = X(st.v) > k.x + k.w * 0.55;
+    if (k.w > 300) txt(I.n.toLowerCase(), lft ? k.x + 6 : k.x + k.w - 6, (ya + yb) / 2, rgba(c1, 0.95), 10.5, 600, lft ? 'left' : 'right', 'middle', MONO);
+  }
+  if (S.cmp) curve(tc.strong, X, Y, 'rgba(138,147,161,.75)', 1.8, [6, 5]);
+  curve(tc.weak, X, Y, C.acc, 3);
+  g.restore();
+  // half-equivalence and equivalence
+  const xh = X(Ve / 2), yh = Y(tc.half), xe = X(Ve), ye = Y(tc.eq);
+  g.setLineDash([2, 3]); g.strokeStyle = 'rgba(255,210,122,.5)'; g.lineWidth = 1; seg(k.x, yh, xh, yh); seg(xh, yh, xh, k.y + k.h); g.setLineDash([]);
+  dot(xh, yh, 5, C.bg, C.key); dot(xe, ye, 5, C.bg, C.fg);
+  const here = region(st.v);
+  if (here !== 'half') pill(m ? `pKₐ ${fpH(P.pKa)}` : `½ way · pH = pKₐ = ${fpH(P.pKa)}`, xh + (acidT ? -10 : 10), yh + (acidT ? -18 : 18), C.key, acidT ? 'right' : 'left', 11);
+  if (here !== 'eq') pill(m ? `eq ${fpH(tc.eq)}` : `equivalence · pH ${fpH(tc.eq)}`, xe + 10, ye, C.fg, 'left', 11);
+  if (S.cmp && k.w > 340) {
+    const sv = Ve * 1.6, sy = Y(strongPH(sv, acidT));
+    txt(acidT ? 'HCl' : 'NaOH', X(sv) + 4, sy + (acidT ? 14 : -14), C.mut, 10.5, 600, 'left', 'middle', MONO);
+  }
+  // now
+  const xn = X(st.v), yn = Y(st.pH), rc = here === 'start' ? C.fg : here === 'eq' ? C.fg : here === 'past' ? C.bad : C.acc;
+  g.setLineDash([3, 4]); g.strokeStyle = 'rgba(227,230,235,.35)'; seg(xn, k.y, xn, k.y + k.h); g.setLineDash([]);
+  dot(xn, yn, 7.5, here === 'half' ? C.key : rc, C.bg);
+  const right = xn < k.x + k.w * 0.62;
+  pill(`${fmL(st.v)} mL · pH ${fpH(phT(st.v))}`, right ? xn + 13 : xn - 13, yn + (acidT ? 16 : -16), here === 'half' ? C.key : C.fg, right ? 'left' : 'right');
+  // species strip: how much is still the acid form
+  const f = tc.frac, y = sp.y;
+  if (sp.y + sp.h < H - 4) {
+    for (let i = 1; i < f.length; i++) {
+      const xa = X(f[i - 1][0]), xb = X(f[i][0]) + 0.6, fb = f[i][1];
+      g.fillStyle = C.acid; g.fillRect(xa, y, xb - xa, sp.h * (1 - fb));
+      g.fillStyle = C.base; g.fillRect(xa, y + sp.h * (1 - fb), xb - xa, sp.h * fb);
+    }
+    g.strokeStyle = C.fg; g.lineWidth = 2; seg(xn, y - 3, xn, y + sp.h + 3);
+    txt(`fraction as ${fu(P.ha)}`, k.x, y - 8, C.acid, 10.5, 600, 'left', 'middle', MONO);
+    txt(`as ${fu(P.b)}`, k.x + k.w, y - 8, C.base, 10.5, 600, 'right', 'middle', MONO);
+  }
+}
+
+/* ---------- view: make a buffer ---------- */
+function drawMake() {
+  const L = LY, P = PP(), ms = makeState(), m = mob(), lad = L.lad, n = BYPKA.length, rh = lad.h / n;
+  const X = v => lad.x + v / 14 * lad.w;
+  // ladder of pairs: pKₐ ± 1
+  txt(m ? 'Range of each pair (pKₐ ± 1)' : 'Buffer range of each pair: pKₐ ± 1', L.rx, lad.y - 14, C.mut, 11.5, 600, 'left');
+  g.lineWidth = 1;
+  for (let v = 0; v <= 14; v++) { g.strokeStyle = C.grid; seg(X(v), lad.y, X(v), lad.y + lad.h); }
+  BYPKA.forEach((Q, i) => {
+    const y = lad.y + (i + 0.5) * rh, sel = Q === P, fit = Math.abs(Q.pKa - S.ph) <= 1, col = isA(Q) ? C.acid : C.base;
+    if (sel) { g.fillStyle = 'rgba(169,193,255,.09)'; g.fillRect(L.rx, y - rh / 2 + 1, lad.x + lad.w - L.rx, rh - 2); }
+    txt(nameP(Q, fu), lad.x - 10, y, sel ? C.fg : fit ? '#C9CED6' : C.mut, m ? 10.5 : 11.5, sel ? 700 : 500, 'right', 'middle', SANS);
+    const bh = Math.min(10, rh * 0.5), xa = X(Q.pKa - 1), xb = X(Q.pKa + 1);
+    rrect(xa, y - bh / 2, xb - xa, bh, bh / 2);
+    g.fillStyle = rgba(col === C.acid ? [242, 162, 92] : [110, 200, 240], fit ? 0.55 : 0.2); g.fill();
+    if (sel) { g.strokeStyle = C.fg; g.lineWidth = 1.5; g.stroke(); }
+    dot(X(Q.pKa), y, 3.4, col);
+    if (!m && lad.w > 420) txt(fpH(Q.pKa), xb + 6, y, sel ? C.fg : C.mut, 10.5, 500, 'left', 'middle', MONO);
+  });
+  g.strokeStyle = C.axis; seg(lad.x, lad.y + lad.h, lad.x + lad.w, lad.y + lad.h);
+  for (let v = 0; v <= 14; v += m ? 2 : 1) txt(String(v), X(v), lad.y + lad.h + 12, C.mut, 10.5, 500, 'center', 'middle', MONO);
+  // capacity curve of the chosen pair
+  const k = L.beta, bmax = 0.576 * S.mc, ytop = niceCeil(bmax * 1.3);
+  const ax = axes(k, 0, 14, 0, ytop, m ? 2 : 1, niceStep(ytop, k.h < 120 ? 2 : 4), v => String(v), v => plain(v, 2));
+  txt('pH', k.x + k.w / 2, k.y + k.h + 30, C.mut, 11.5, 500);
+  txt(m ? 'Capacity β (M per pH)' : `Buffer capacity β of ${S.mc.toFixed(2)} M ${nameP(P, fu)} (M per pH unit)`, L.rx, k.y - 16, C.mut, 11.5, 600, 'left');
+  g.save(); g.beginPath(); g.rect(k.x, k.y, k.w, k.h); g.clip();
+  const xa = ax.X(P.pKa - 1), xb = ax.X(P.pKa + 1);
+  g.fillStyle = 'rgba(169,193,255,.07)'; g.fillRect(xa, k.y, xb - xa, k.h);
+  const tot = [], wat = [];
+  for (let i = 0; i <= 560; i++) { const p = i / 40, h = Math.pow(10, -p); tot.push([p, beta(S.mc, P.Ka, h) + betaW(h)]); wat.push([p, betaW(h)]); }
+  g.beginPath(); tot.forEach(([x, y], i) => i ? g.lineTo(ax.X(x), ax.Y(y)) : g.moveTo(ax.X(x), ax.Y(y))); g.lineTo(ax.X(14), k.y + k.h); g.lineTo(ax.X(0), k.y + k.h); g.closePath();
+  g.fillStyle = 'rgba(169,193,255,.1)'; g.fill();
+  curve(wat, ax.X, ax.Y, 'rgba(138,147,161,.8)', 1.6, [5, 4]);
+  curve(tot, ax.X, ax.Y, C.acc, 2.6);
+  g.restore();
+  if (k.w > 300) {
+    if (Math.abs(S.ph - P.pKa) > 1.6) txt('max at pH = pKₐ', ax.X(P.pKa), ax.Y(bmax) - 12, C.acc, 10.5, 600, 'center', 'middle', MONO);
+    txt('water alone', ax.X(P.pKa < 7 ? 12.6 : 1.4), ax.Y(Math.min(ytop * 0.55, betaW(Math.pow(10, -(P.pKa < 7 ? 12.6 : 1.4))))) - 2, C.mut, 10.5, 500, P.pKa < 7 ? 'right' : 'left', 'bottom', MONO);
+  }
+  // the target pH, through both charts
+  const xt = X(S.ph), ok = Math.abs(S.ph - P.pKa) <= 1;
+  g.setLineDash([4, 4]); g.strokeStyle = 'rgba(255,210,122,.7)'; g.lineWidth = 1.4; seg(xt, lad.y - 4, xt, k.y + k.h); g.setLineDash([]);
+  const bt = beta(S.mc, P.Ka, Math.pow(10, -S.ph)) + betaW(Math.pow(10, -S.ph));
+  dot(ax.X(S.ph), ax.Y(Math.min(bt, ytop)), 6.5, ok ? C.key : C.bad, C.bg);
+  pill(`β = ${plain(bt, 2)}`, ax.X(S.ph) + (S.ph < 10 ? 12 : -12), ax.Y(Math.min(bt, ytop)) - (bt > ytop * 0.75 ? -14 : 14), ok ? C.key : C.bad, S.ph < 10 ? 'left' : 'right', 11);
+  pill(`target pH ${fpH(S.ph)}`, xt, lad.y - 2, C.key, 'center', 11);
+  // the beaker
+  if (L.F) {
+    const F = L.F;
+    drawGlass(F, univ(ms.pH), 1);
+    drawParts(BK.mk, P);
+    drawHead(F, `${S.mv >= 1000 ? '1.00 L' : S.mv + ' mL'}`, `${S.mc.toFixed(2)} M total`, disp.mk ?? ms.pH, null, C.acc);
+    ratioBar(F.G.x, F.capY + 14, F.G.w, ms.na, ms.nb, P, true);
+    txt(`${fu(P.b)} : ${fu(P.ha)} = ${plain(ms.r, 3)} : 1`, F.G.x + F.G.w / 2, F.capY + 52, ok ? C.fg : C.bad, 11.5, 600, 'center', 'middle', MONO);
+  }
+}
+function niceCeil(x) { const e = Math.pow(10, Math.floor(Math.log10(x))), mm = x / e; return (mm <= 1 ? 1 : mm <= 1.5 ? 1.5 : mm <= 2 ? 2 : mm <= 3 ? 3 : mm <= 5 ? 5 : 10) * e; }
+function niceStep(range, n) { const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+
+function draw() {
+  if (!g || !W || !LY) return;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  g.lineCap = 'butt';
+  if (S.v === 'add') drawAdd(); else if (S.v === 'tit') drawTit(); else drawMake();
+}
+
+/* ---------- keeping the beakers in step with the controls ---------- */
+function syncAdd(how) {
+  const P = PP(), tot = (S.ca + S.cb) * V0, u = Math.max(tot, VMAX) / 40;
+  for (const bk of [BK.buf, BK.wat]) bk.unit = u;
+  const hu = Math.round(S.va / u), ou = Math.round(S.vb / u);
+  sync(BK.buf, {key: P.id, a0: Math.round(S.ca * V0 / u), b0: Math.round(S.cb * V0 / u), hu, ou}, how);
+  sync(BK.wat, {key: 'w', a0: 0, b0: 0, hu, ou}, how);
+}
+function syncTit(how) {
+  const P = PP(), n0 = S.tc * VT0, u = n0 / 30, nT = Math.round(S.tv * S.tc / u);
+  BK.tit.unit = u;
+  sync(BK.tit, {key: P.id + '|' + S.tc, a0: isA(P) ? 30 : 0, b0: isA(P) ? 0 : 30, hu: isA(P) ? 0 : nT, ou: isA(P) ? nT : 0}, how);
+}
+function syncMake(how) {
+  const P = PP(), r = Math.pow(10, S.ph - P.pKa), a0 = clamp(Math.round(40 / (1 + r)), 1, 39);
+  BK.mk.unit = 1;
+  if (!BK.mk.L) { BK.mk.c = null; return; }
+  sync(BK.mk, {key: 'mk', a0, b0: 40 - a0, hu: 0, ou: 0}, how);
+}
+function syncAll(how) { if (S.v === 'add') syncAdd(how); else if (S.v === 'tit') syncTit(how); else syncMake(how); }
+function tweenPH(dt) {
+  const k = 1 - Math.exp(-dt / 0.18), tw = (key, v) => { disp[key] = disp[key] == null || calm || Math.abs(v - disp[key]) < 0.002 ? v : disp[key] + (v - disp[key]) * k; };
+  if (S.v === 'add') { const st = addState(effAdd()); tw('buf', st.pH); tw('wat', st.w); }
+  else if (S.v === 'tit') { const P = PP(), p0 = pend(BK.tit, isA(P) ? 'oh' : 'h3o') * BK.tit.unit / S.tc; tw('tit', phT(Math.max(0, S.tv - p0))); }
+  else tw('mk', makeState().pH);
+}
+
+/* ---------- panel ---------- */
+const setHTML = (el, s) => { if (el.innerHTML !== s) el.innerHTML = s; };
+function renderMode() {
+  $('#bfApp').dataset.v = S.v;
+  document.querySelectorAll('#bfMode button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === S.v)));
+  $('#bfAddP').hidden = S.v !== 'add'; $('#bfTitP').hidden = S.v !== 'tit'; $('#bfMakeP').hidden = S.v !== 'make';
+}
+function renderPairs() {
+  const P = PP();
+  document.querySelectorAll('#bfType button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.t === S.t)));
+  const list = BYPKA.filter(Q => Q.t === S.t);
+  setHTML($('#bfPairs'), list.map(Q => {
+    const fit = S.v === 'make' && Math.abs(Q.pKa - S.ph) <= 1, far = S.v === 'make' && !fit;
+    const sub = isA(Q) ? `pKₐ ${fpH(Q.pKa)}` : `pK<sub>b</sub> ${fpH(Q.pKb)} · pKₐ ${fpH(Q.pKa)}`;
+    return `<button type="button" role="radio" aria-checked="${Q === P}" data-p="${Q.id}" class="${fit ? 'fit' : far ? 'far' : ''}" style="--c:${isA(Q) ? C.acid : C.base}"${fit ? ' title="Its buffer range includes the target pH"' : ''}><b>${nameP(Q)}</b><small>${sub}</small></button>`;
+  }).join(''));
+  $('#bfPairHint').innerHTML = isA(P) ? 'K<sub>a</sub> from the exam appendix' : P.tb ? 'K<sub>b</sub>: a textbook value (not in the appendix)' : 'K<sub>a</sub> of NH<sub>4</sub><sup>+</sup> from the appendix';
+  const eq = isA(P) ? `${fh(P.ha)} + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + ${fh(P.b)}` : `${fh(P.b)} + H<sub>2</sub>O ⇌ ${fh(P.ha)} + OH<sup>−</sup>`;
+  const rows = [['Equilibrium', `<span style="font-family:var(--f-body)">${eq}</span>`]];
+  if (isA(P)) rows.push(['K<sub>a</sub>', `${sciH(P.Ka, 2)}<small>pKₐ = ${fpH(P.pKa)} · ${esc(P.nha)} and the ${esc(P.nb)}</small>`]);
+  else rows.push(['K<sub>b</sub>', `${sciH(P.Kb, 2)}<small>pK<sub>b</sub> = ${fpH(P.pKb)}, so pKₐ of ${fh(P.ha)} = 14.00 − ${fpH(P.pKb)} = ${fpH(P.pKa)}</small>`]);
+  rows.push(['Buffer range', `pH ${fpH(P.pKa - 1)} – ${fpH(P.pKa + 1)}<small>pKₐ ± 1: where ${isA(P) ? '[A⁻]/[HA]' : '[B]/[BH⁺]'} is between 1/10 and 10</small>`]);
+  setHTML($('#bfPairRead'), rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+  $('#bfPairNote').textContent = P.note || '';
+  $('#bfPairNote').hidden = !P.note;
+}
+
+/* add view */
+function bcaTable(heads, rows) {
+  return `<div class="bfwrap"><table class="bfbca"><tr><th>mmol</th>${heads.map(h => `<th>${h}</th>`).join('')}</tr>` +
+    rows.map(([lab, ...v]) => `<tr><td>${lab}</td>${v.map(x => `<td${x === '0' ? ' class="z"' : ''}>${x}</td>`).join('')}</tr>`).join('') + '</table></div>';
+}
+function hhLines(P, na, nb, pHexact, tagA = 'n', tagB = 'n') {   // Henderson–Hasselbalch with amounts, with pK rounded as written
+  const o = [];
+  let res;
+  if (isA(P)) {
+    const lg = Math.log10(nb / na); res = P.pKaR + lg;
+    o.push(`<div>pH = pK<sub>a</sub> + log(${tagB}<sub>${fh(P.b)}</sub> ÷ ${tagA}<sub>${fh(P.ha)}</sub>)</div>`);
+    o.push(`<div class="eq">= ${fpH(P.pKaR)} + log(${fmm(nb)} ÷ ${fmm(na)})</div>`);
+    o.push(`<div class="eq">= ${fpH(P.pKaR)} + (${sg(lg, 2)}) = <b>${fpH(res)}</b></div>`);
+  } else {
+    const lg = Math.log10(na / nb), pOH = Math.round((P.pKbR + lg) * 100) / 100; res = 14 - pOH;
+    o.push(`<div>pOH = pK<sub>b</sub> + log(${tagA}<sub>${fh(P.ha)}</sub> ÷ ${tagB}<sub>${fh(P.b)}</sub>)</div>`);
+    o.push(`<div class="eq">= ${fpH(P.pKbR)} + log(${fmm(na)} ÷ ${fmm(nb)}) = ${fpH(pOH)}</div>`);
+    o.push(`<div>pH = 14.00 − ${fpH(pOH)} = <b>${fpH(res)}</b></div>`);
+    o.push(`<small>Same thing in one step: pH = pK<sub>a</sub>(${fh(P.ha)}) + log(n<sub>${fh(P.b)}</sub> ÷ n<sub>${fh(P.ha)}</sub>) = ${fpH(P.pKaR)} + log(${fmm(nb)} ÷ ${fmm(na)}).</small>`);
+  }
+  if (pHexact != null) o.push(exactNote(res, pHexact, nb / na));
+  return o.join('');
+}
+function exactNote(res, ex, ratio) {
+  let s;
+  if (fpH(res) === fpH(ex)) s = 'The exact equilibrium answer is the same.';
+  else if (Math.abs(res - ex) < 0.015) s = `Exact equilibrium answer: ${fpH(ex)} — the last digit is only rounding.`;
+  else s = `Exact equilibrium answer: ${fpH(ex)}. Henderson–Hasselbalch assumes neither partner reacts much with water, which stops being true when the solution is dilute or K<sub>a</sub> is large.`;
+  if (ratio > 10 || ratio < 0.1) s += ' The ratio is outside 1/10 to 10, so this is no longer a good buffer.';
+  return `<small>${s}</small>`;
+}
+function weakAlone(P, form, n, V, pHexact) {   // only one partner present: the weak acid or weak base on its own
+  const c = n / V, o = [];
+  if (form === 'ha') {
+    const K = P.Ka, x = Math.sqrt(K * c);
+    o.push(`<div>${fh(P.ha)} on its own is a weak acid: [${fh(P.ha)}] = ${fmm(n)} mmol ÷ ${fx(V, 1)} mL = ${sciH(c, 3)} M</div>`);
+    o.push(`<div class="eq">[H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub> · C) = √(${sciH(K, 2)} × ${sciH(c, 3)}) = ${sciH(x, 3)} M</div>`);
+    o.push(`<div class="eq">pH ≈ <b>${fpH(-Math.log10(x))}</b></div>`);
+  } else {
+    const K = P.Kb, x = Math.sqrt(K * c);
+    o.push(`<div>${fh(P.b)} on its own is a weak base: [${fh(P.b)}] = ${fmm(n)} mmol ÷ ${fx(V, 1)} mL = ${sciH(c, 3)} M</div>`);
+    o.push(`<div class="eq">K<sub>b</sub> = ${isA(P) ? `K<sub>w</sub> ÷ K<sub>a</sub> = ` : ''}${sciH(K, 2)} → [OH<sup>−</sup>] ≈ √(K<sub>b</sub> · C) = ${sciH(x, 3)} M</div>`);
+    o.push(`<div class="eq">pOH = ${fpH(-Math.log10(x))} → pH ≈ <b>${fpH(14 + Math.log10(x))}</b></div>`);
+  }
+  o.push(`<small>Exact: ${fpH(pHexact)}. With only one partner there is nothing to soak up the other kind of addition.</small>`);
+  return o.join('');
+}
+function renderAdd() {
+  const P = PP(), st = addState(null), A = isA(P), acidF = fh(P.ha), baseF = fh(P.b);
+  $('#bfCaL').innerHTML = A ? `[${acidF}] · weak acid` : `[${acidF}] · conjugate acid`;
+  $('#bfCbL').innerHTML = A ? `[${baseF}] · conjugate base` : `[${baseF}] · weak base`;
+  $('#bfCa').value = S.ca; $('#bfCb').value = S.cb; $('#bfVa').value = S.va; $('#bfVb').value = S.vb;
+  $('#bfCaOut').textContent = `${S.ca.toFixed(2)} M · ${fmm(S.ca * V0)} mmol`;
+  $('#bfCbOut').textContent = `${S.cb.toFixed(2)} M · ${fmm(S.cb * V0)} mmol`;
+  $('#bfVaOut').textContent = `${S.va.toFixed(1)} mL · ${fmm(S.va)} mmol`;
+  $('#bfVbOut').textContent = `${S.vb.toFixed(1)} mL · ${fmm(S.vb)} mmol`;
+  const pre = [['0.10 M each', 0.1, 0.1], ['1.0 M each', 1, 1], ['10 : 1', 0.1, 0.01], ['1 : 10', 0.01, 0.1], [A ? 'Weak acid only' : 'Weak base only', A ? 0.1 : 0, A ? 0 : 0.1], ['Salt only', A ? 0 : 0.1, A ? 0.1 : 0]];
+  const preL = pre.map(([t, ca, cb]) => {
+    const lab = t === '10 : 1' ? `Mostly ${fu(P.ha)} (10 : 1)` : t === '1 : 10' ? `Mostly ${fu(P.b)} (1 : 10)` : t;
+    return `<button type="button" data-ca="${ca}" data-cb="${cb}" aria-pressed="${Math.abs(S.ca - ca) < 1e-9 && Math.abs(S.cb - cb) < 1e-9}">${lab}</button>`;
+  });
+  setHTML($('#bfCPre'), preL.join(''));
+  // readout
+  const dB = st.pH - st.pH0, dW = st.w - 7;
+  const what = st.nH || st.nOH ? (st.r.exH ? `<span class="off">used up</span> — ${fmm(st.r.exH)} mmol H<sub>3</sub>O<sup>+</sup> left over` : st.r.exOH ? `<span class="off">used up</span> — ${fmm(st.r.exOH)} mmol OH<sup>−</sup> left over` : `<span class="ok">still buffering</span> — both partners left`) : 'nothing added yet';
+  setHTML($('#bfAddRead'), [
+    ['Buffer', `<span style="color:${C.acc}">pH ${fpH(st.pH)}</span><small>started at ${fpH(st.pH0)} · change ${sg(dB, 2)} · ${what}</small>`],
+    ['Water', `<span style="color:${C.bad}">pH ${fpH(st.w)}</span><small>started at 7.00 · change ${sg(dW, 2)}</small>`],
+    ['Volume', `${fx(st.V, 1)} mL<small>100.0 mL + the drops</small>`]
+  ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+  setHTML($('#bfAddCalc'), addCalc(P, st));
+  // capacity of the starting buffer
+  const a0 = st.a0, b0 = st.b0;
+  const cA = capacity(P, a0, b0, V0, -1), cB = capacity(P, a0, b0, V0, 1), cW = capacity({Ka: 1e-30}, 0, 0, V0, -1);
+  setHTML($('#bfCap'), [
+    ['Against acid', `${fmm(cA)} mmol HCl<small>lowers the pH by 1 (to ${fpH(st.pH0 - 1)})${b0 ? `; the ${baseF} is all gone after ${fmm(b0)} mmol` : `; there is no ${baseF} to take it`}</small>`],
+    ['Against base', `${fmm(cB)} mmol NaOH<small>raises the pH by 1 (to ${fpH(st.pH0 + 1)})${a0 ? `; the ${acidF} is all gone after ${fmm(a0)} mmol` : `; there is no ${acidF} to take it`}</small>`],
+    ['Plain water', `${fmm(cW)} mmol HCl<small>is already enough to lower 100 mL of water from pH 7 to 6</small>`]
+  ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+}
+function addCalc(P, st) {
+  const A = isA(P), acidF = fh(P.ha), baseF = fh(P.b), H3O = 'H<sub>3</sub>O<sup>+</sup>', OH = 'OH<sup>−</sup>', o = [];
+  const {a0, b0, nH, nOH, V} = st, net = nOH - nH, r = st.r;
+  if (!nH && !nOH) {
+    o.push(`<small>Nothing added yet — the starting buffer:</small>`);
+    if (a0 > 0 && b0 > 0) o.push(hhLines(P, a0, b0, st.pH0));
+    else if (a0 > 0) o.push(weakAlone(P, 'ha', a0, V0, st.pH0));
+    else if (b0 > 0) o.push(weakAlone(P, 'b', b0, V0, st.pH0));
+    else o.push(`<div>Pure water: pH = <b>7.00</b></div>`);
+    o.push(`<small class="gap">Now add some HCl or NaOH ↑ — the working will follow.</small>`);
+    return o.join('');
+  }
+  let n = 1;
+  if (nH && nOH) {
+    o.push(`<small>${n++} · HCl and NaOH neutralize each other first:</small><div class="eq">${H3O} + ${OH} → 2 H<sub>2</sub>O</div>`);
+    o.push(`<div class="eq">${Math.abs(net) < 1e-9 ? 'they cancel exactly' : `net: ${fmm(Math.abs(net))} mmol of ${net > 0 ? OH : H3O} left to react`}</div>`);
+  }
+  if (Math.abs(net) > 1e-9) {
+    const acidAdd = net < 0, x = Math.abs(net), who = acidAdd ? H3O : OH;
+    const partner = acidAdd ? b0 : a0, used = Math.min(x, partner);
+    const prod = acidAdd ? `${acidF} + H<sub>2</sub>O` : `${baseF} + H<sub>2</sub>O`, reac = acidAdd ? `${H3O} + ${baseF}` : `${OH} + ${acidF}`;
+    const K = acidAdd ? 1 / P.Ka : 1 / P.Kb;
+    o.push(`<small${n > 1 ? ' class="gap"' : ''}>${n++} · The ${acidAdd ? 'strong acid' : 'strong base'} reacts completely with the ${acidAdd ? (A ? 'conjugate base' : 'weak base') : (A ? 'weak acid' : 'conjugate acid')} (K = ${sciH(K, 2)}):</small>`);
+    o.push(`<div class="eq">${reac} → ${prod}</div>`);
+    const heads = acidAdd ? [H3O, baseF, acidF] : [OH, acidF, baseF];
+    const bef = acidAdd ? [x, b0, a0] : [x, a0, b0];
+    o.push(bcaTable(heads, [
+      ['before', ...bef.map(fmm)],
+      ['change', MINUS + fmm(used), MINUS + fmm(used), '+' + fmm(used)],
+      ['after', fmm(x - used), fmm(bef[1] - used), fmm(bef[2] + used)]
+    ]));
+    if (x - used > 1e-9) {
+      const left = x - used, c = left / V;
+      o.push(`<small class="gap">${n++} · ${partner > 1e-9 ? `The ${acidAdd ? baseF : acidF} is used up — the buffer is broken.` : `There is no ${acidAdd ? baseF : acidF} to take it.`} The leftover strong ${acidAdd ? 'acid' : 'base'} sets the pH:</small>`);
+      o.push(`<div>[${who}] = ${fmm(left)} mmol ÷ ${fx(V, 1)} mL = ${sciH(c, 3)} M</div>`);
+      o.push(acidAdd ? `<div class="eq">pH = −log(${sciH(c, 3)}) = <b>${fpH(-Math.log10(c))}</b></div>` : `<div class="eq">pOH = ${fpH(-Math.log10(c))} → pH = <b>${fpH(14 + Math.log10(c))}</b></div>`);
+      o.push(`<small>Exact (the weak ${acidAdd ? 'acid' : 'base'} adds a little): ${fpH(st.pH)}</small>`);
+    } else if (r.a > 1e-9 && r.b > 1e-9) {
+      o.push(`<small class="gap">${n++} · Both partners are still there, so use Henderson–Hasselbalch with the amounts (they share one volume, so moles work as well as molarity):</small>`);
+      o.push(hhLines(P, r.a, r.b, st.pH));
+    } else {
+      o.push(`<small class="gap">${n++} · Only one partner is left:</small>`);
+      o.push(r.a > 1e-9 ? weakAlone(P, 'ha', r.a, V, st.pH) : r.b > 1e-9 ? weakAlone(P, 'b', r.b, V, st.pH) : `<div>pH = <b>${fpH(st.pH)}</b></div>`);
+    }
+  } else {
+    o.push(`<small class="gap">${n++} · Nothing is left over to react, so the buffer is as it started (just diluted):</small>`);
+    if (a0 > 0 && b0 > 0) o.push(hhLines(P, a0, b0, st.pH)); else o.push(`<div>pH = <b>${fpH(st.pH)}</b></div>`);
+  }
+  // water for comparison
+  o.push(`<small class="gap">${n++} · The same additions in 100 mL of plain water:</small>`);
+  if (Math.abs(net) < 1e-9) o.push(`<div>Nothing left over → pH = <b>7.00</b></div>`);
+  else {
+    const c = Math.abs(net) / V;
+    o.push(`<div>[${net < 0 ? H3O : OH}] = ${fmm(Math.abs(net))} mmol ÷ ${fx(V, 1)} mL = ${sciH(c, 3)} M</div>`);
+    o.push(`<div class="eq">pH = <b>${fpH(st.w)}</b> — a change of ${sg(st.w - 7, 2)}, against ${sg(st.pH - st.pH0, 2)} for the buffer</div>`);
+  }
+  return o.join('');
+}
+
+/* titration view */
+function renderTit() {
+  const P = PP(), A = isA(P), st = titState(S.tv), tc = titCurves(P), here = region(S.tv), tn = A ? 'NaOH' : 'HCl', an = A ? P.ha : P.b;
+  $('#bfTitH').innerHTML = `${fh(an)} titrated with ${tn}`;
+  document.querySelectorAll('#bfTc button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.c === S.tc)));
+  $('#bfTvRow').style.setProperty('--c', A ? C.oh : C.prot);
+  $('#bfTvL').textContent = `${plain(S.tc, 3)} M ${tn} added`;
+  $('#bfTv').value = S.tv; $('#bfTvOut').textContent = `${fmL(S.tv)} mL`;
+  $('#bfCmp').checked = S.cmp; $('#bfCmpL').textContent = `Compare with a strong ${A ? 'acid (HCl)' : 'base (NaOH)'}`;
+  const ph = v => fpH(phT(v));
+  const steps = A ? [
+    ['start', 0, 'Start — weak acid only', 'pH from Kₐ: [H₃O⁺] ≈ √(Kₐ·C)', ph(0)],
+    ['buf', 5, 'Buffer region', 'HA and A⁻ together: Henderson–Hasselbalch', '2.3–22.7 mL'],
+    ['half', VT0 / 2, 'Half-way — pH = pKₐ', 'n(HA) = n(A⁻), and log 1 = 0', ph(VT0 / 2)],
+    ['eq', VT0, 'Equivalence point', 'only A⁻ left: a weak base, so pH > 7', ph(VT0)],
+    ['past', 35, 'Past equivalence', 'the extra OH⁻ sets the pH', ph(35)]
+  ] : [
+    ['start', 0, 'Start — weak base only', 'pOH from K<sub>b</sub>: [OH⁻] ≈ √(K<sub>b</sub>·C)', ph(0)],
+    ['buf', 5, 'Buffer region', 'B and BH⁺ together: Henderson–Hasselbalch', '2.3–22.7 mL'],
+    ['half', VT0 / 2, 'Half-way — pOH = pK<sub>b</sub>', 'n(B) = n(BH⁺), so pH = pKₐ of BH⁺', ph(VT0 / 2)],
+    ['eq', VT0, 'Equivalence point', 'only BH⁺ left: a weak acid, so pH < 7', ph(VT0)],
+    ['past', 35, 'Past equivalence', 'the extra H₃O⁺ sets the pH', ph(35)]
+  ];
+  setHTML($('#bfTSteps'), steps.map(([id, v, t, s, h], i) => `<button type="button" data-tv="${v}"${here === id ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><b>${t}</b><small>${s}</small><span class="h">${id === 'buf' ? h : 'pH ' + h}</span></button>`).join(''));
+  const RN = {start: A ? 'Weak acid only' : 'Weak base only', buf: 'Buffer region', half: 'Half-equivalence point', eq: 'Equivalence point', past: `Past equivalence — excess ${A ? 'OH⁻' : 'H₃O⁺'}`};
+  const r = st.r, rows = [
+    ['Where', `<span class="okey">${RN[here]}</span><small>${fmL(S.tv)} mL of ${tn} · ${fmm(st.nT)} mmol</small>`],
+    ['pH', phT(S.tv) !== st.pH ? `${fpH(P.pKa)}<small>= pK<sub>a</sub>${A ? '' : '(' + fh(P.ha) + ')'}; the full equilibrium gives ${fx(st.pH, 3)}, a hair different because a little of the weak ${A ? 'acid' : 'base'} reacts with water on its own</small>` : `${fpH(st.pH)}<small>solved exactly</small>`],
+    ['In the flask', `${fmm(r.a)} mmol ${fh(P.ha)} · ${fmm(r.b)} mmol ${fh(P.b)}${r.exOH ? ` · ${fmm(r.exOH)} mmol OH<sup>−</sup>` : ''}${r.exH ? ` · ${fmm(r.exH)} mmol H<sub>3</sub>O<sup>+</sup>` : ''}<small>in ${fx(st.V, 2)} mL</small>`],
+    ['Equivalence', `${fmL(VT0)} mL · pH ${fpH(tc.eq)}<small>${A ? 'basic: the conjugate base is left' : 'acidic: the conjugate acid is left'}</small>`],
+    [A ? 'pKₐ' : 'pK<sub>b</sub>', A ? `${fpH(P.pKa)}<small>read off the curve at ${fmL(VT0 / 2)} mL, half-way to equivalence</small>` : `${fpH(P.pKb)}<small>at ${fmL(VT0 / 2)} mL the pH is pKₐ(${fh(P.ha)}) = ${fpH(P.pKa)}, so pK<sub>b</sub> = 14 − ${fpH(P.pKa)}</small>`]
+  ];
+  setHTML($('#bfTitRead'), rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+  $('#bfTitHow').innerHTML = {start: A ? 'weak acid: K<sub>a</sub> and an ICE table' : 'weak base: K<sub>b</sub> and an ICE table', buf: 'react, then Henderson–Hasselbalch', half: 'n(acid form) = n(base form)', eq: A ? 'the conjugate base: K<sub>b</sub> = K<sub>w</sub> ÷ K<sub>a</sub>' : 'the conjugate acid: K<sub>a</sub> = K<sub>w</sub> ÷ K<sub>b</sub>', past: 'excess strong ' + (A ? 'base' : 'acid')}[here];
+  setHTML($('#bfTitCalc'), titCalc(P, st, here));
+  renderInd(P, tc);
+}
+function titCalc(P, st, here) {
+  const A = isA(P), c = S.tc, n0 = st.n0, o = [], H3O = 'H<sub>3</sub>O<sup>+</sup>', OH = 'OH<sup>−</sup>';
+  const weak = A ? fh(P.ha) : fh(P.b), conj = A ? fh(P.b) : fh(P.ha);
+  if (here === 'start') {
+    const K = A ? P.Ka : P.Kb, x0 = Math.sqrt(K * c), pct = x0 / c * 100;
+    o.push(`<div>${A ? `${weak} + H<sub>2</sub>O ⇌ ${H3O} + ${conj}` : `${weak} + H<sub>2</sub>O ⇌ ${conj} + ${OH}`}</div>`);
+    o.push(`<div class="eq">${A ? 'K<sub>a</sub>' : 'K<sub>b</sub>'} = x² ÷ (${plain(c, 3)} − x) = ${sciH(K, 2)}</div>`);
+    let x = x0;
+    if (pct <= 5) o.push(`<div class="eq">x ≈ √(${sciH(K, 2)} × ${plain(c, 3)}) = ${sciH(x0, 3)} M</div><small>x is ${plain(pct, 2)} % of C, under 5 %, so dropping it from C − x is fine.</small>`);
+    else { x = (-K + Math.sqrt(K * K + 4 * K * c)) / 2; o.push(`<div class="eq">x ≈ √(K·C) = ${sciH(x0, 3)} is ${plain(pct, 2)} % of C — more than 5 %, so solve the quadratic:</div><div class="eq">x = (−K + √(K² + 4KC)) ÷ 2 = ${sciH(x, 3)} M</div>`); }
+    o.push(A ? `<div>pH = −log(${sciH(x, 3)}) = <b>${fpH(-Math.log10(x))}</b></div>` : `<div>pOH = −log(${sciH(x, 3)}) = ${fpH(-Math.log10(x))} → pH = <b>${fpH(14 + Math.log10(x))}</b></div>`);
+  } else if (here === 'buf' || here === 'half') {
+    const nT = st.nT, ad = A ? OH : H3O;
+    o.push(`<div>${ad} + ${weak} → ${conj} + H<sub>2</sub>O <span style="font-family:var(--f-body);color:var(--muted)">(goes to completion)</span></div>`);
+    o.push(bcaTable([ad, weak, conj], [['before', fmm(nT), fmm(n0), '0'], ['change', MINUS + fmm(nT), MINUS + fmm(nT), '+' + fmm(nT)], ['after', '0', fmm(n0 - nT), fmm(nT)]]));
+    o.push(`<small class="gap">Both partners present → Henderson–Hasselbalch:</small>`);
+    o.push(hhLines(P, st.r.a, st.r.b, st.pH));
+    if (here === 'half') o.push(`<small class="gap">Half-way the two amounts are equal, so log(1) = 0 and pH = pK<sub>a</sub>${A ? '' : '(' + fh(P.ha) + '), i.e. pOH = pK<sub>b</sub>'}. That is how pK<sub>a</sub> is measured.</small>`);
+  } else if (here === 'eq') {
+    const cc = n0 / st.V, K = A ? P.Kb : P.Ka, x = Math.sqrt(K * cc);
+    o.push(`<div>All ${fmm(n0)} mmol ${weak} → ${conj}, in ${fx(st.V, 2)} mL:</div><div class="eq">[${conj}] = ${sciH(cc, 3)} M</div>`);
+    o.push(`<div>${A ? `${conj} + H<sub>2</sub>O ⇌ ${weak} + ${OH}` : `${conj} + H<sub>2</sub>O ⇌ ${H3O} + ${weak}`}</div>`);
+    o.push(`<div class="eq">${A ? 'K<sub>b</sub>' : 'K<sub>a</sub>'} = K<sub>w</sub> ÷ ${A ? 'K<sub>a</sub>' : 'K<sub>b</sub>'} = ${sciH(K, 2)}</div>`);
+    o.push(`<div class="eq">[${A ? OH : H3O}] ≈ √(${sciH(K, 2)} × ${sciH(cc, 3)}) = ${sciH(x, 3)} M</div>`);
+    o.push(A ? `<div>pOH = ${fpH(-Math.log10(x))} → pH = <b>${fpH(14 + Math.log10(x))}</b></div>` : `<div>pH = −log(${sciH(x, 3)}) = <b>${fpH(-Math.log10(x))}</b></div>`);
+    o.push(`<small>${A ? 'Above 7: at equivalence the solution holds a weak base.' : 'Below 7: at equivalence the solution holds a weak acid.'} Exact: ${fpH(st.pH)}.</small>`);
+  } else {
+    const ex = st.nT - n0, cc = ex / st.V;
+    o.push(`<div>${fmm(st.nT)} − ${fmm(n0)} = ${fmm(ex)} mmol of ${A ? OH : H3O} left over, in ${fx(st.V, 2)} mL:</div>`);
+    o.push(`<div class="eq">[${A ? OH : H3O}] = ${sciH(cc, 3)} M</div>`);
+    o.push(A ? `<div>pOH = ${fpH(-Math.log10(cc))} → pH = <b>${fpH(14 + Math.log10(cc))}</b></div>` : `<div>pH = −log(${sciH(cc, 3)}) = <b>${fpH(-Math.log10(cc))}</b></div>`);
+    o.push(`<small>The ${conj} adds almost nothing next to the strong ${A ? 'base' : 'acid'}. Exact: ${fpH(st.pH)}.</small>`);
+  }
+  return o.join('');
+}
+function indFit(I, P, tc) {   // does the colour change happen right at equivalence (within ±0.10 mL)?
+  if (I.univ) return null;
+  const a = titState(VT0 - 0.1).pH, b = titState(VT0 + 0.1).pH, lo = Math.min(a, b), hi = Math.max(a, b);
+  return I.lo >= lo - 0.15 && I.hi <= hi + 0.15;
+}
+function renderInd(P, tc) {
+  const cur = curInd();
+  setHTML($('#bfInd'), [{id: 'auto', n: 'Best for this', d: INDi[autoInd(P)].n.toLowerCase()}, ...IND].map(I => {
+    const f = I.id === 'auto' ? true : indFit(I, P, tc), on = S.ind === I.id;
+    const range = I.lo ? `${fx(I.lo, 1)}–${fx(I.hi, 1)} · ` : '';
+    return `<button type="button" role="radio" aria-checked="${on}" data-i="${I.id}"><b>${esc(I.n)}${f === true && I.id !== 'auto' ? ' ✓' : ''}</b><small>${range}${esc(I.d)}</small></button>`;
+  }).join(''));
+  const I = INDi[cur], A = isA(P);
+  if (I.univ) { $('#bfIndNote').innerHTML = 'A universal indicator shows the whole curve as a colour, but it has no single sharp change — not used to find an end point.'; return; }
+  const lo = titState(VT0 - 0.1).pH, hi = titState(VT0 + 0.1).pH, ok = indFit(I, P, tc);
+  const v1 = volAt(A ? I.lo : I.hi, P), v2 = volAt(A ? I.hi : I.lo, P);
+  let s = `<b>${esc(I.n)}</b> changes over pH ${fx(I.lo, 1)}–${fx(I.hi, 1)}. Equivalence is at pH ${fpH(tc.eq)}; the last 0.1 mL before it and the first 0.1 mL after take the pH from ${fpH(Math.min(lo, hi))} to ${fpH(Math.max(lo, hi))}. `;
+  if (ok) s += 'The whole colour change fits inside that jump, so it marks the end point sharply.';
+  else if (v1 != null && v2 != null) s += `Its colour changes between ${fmL(Math.min(v1, v2))} and ${fmL(Math.max(v1, v2))} mL — ${Math.max(v1, v2) < VT0 - 0.1 ? 'too early' : Math.min(v1, v2) > VT0 + 0.1 ? 'too late' : 'spread out, not sharp'} for a ${fpH(tc.eq)} equivalence point.`;
+  else s += 'The curve never passes through its range cleanly here.';
+  $('#bfIndNote').innerHTML = s;
+}
+
+/* make view */
+function renderMake() {
+  const P = PP(), ms = makeState(), A = isA(P), acidF = fh(P.ha), baseF = fh(P.b), d = S.ph - P.pKaR, ok = Math.abs(d) <= 1;
+  $('#bfPh').value = S.ph; $('#bfPhOut').textContent = fpH(S.ph);
+  $('#bfMc').value = S.mc; $('#bfMcOut').textContent = `${S.mc.toFixed(2)} M`;
+  document.querySelectorAll('#bfMv button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === S.mv)));
+  const pre = [[3.5, ''], [4.75, ''], [7.0, ''], [7.4, ' blood'], [9.25, ''], [10.5, '']];
+  setHTML($('#bfPhPre'), pre.map(([v, t]) => `<button type="button" data-ph="${v}" aria-pressed="${Math.abs(S.ph - v) < 1e-9}">pH ${fpH(v)}${t}</button>`).join(''));
+  // which pair
+  const best = BYPKA.slice().sort((a, b) => Math.abs(a.pKa - S.ph) - Math.abs(b.pKa - S.ph))[0];
+  const rows = [['Chosen', `${nameP(P)} · pK<sub>a</sub> ${fpH(P.pKa)}<small>${ok ? `<span class="ok">✓ inside its range</span> — ${fx(Math.abs(d), 2)} from the target` : `<span class="off">✗ outside its range</span> — the target is ${fx(Math.abs(d), 2)} pH units from pK<sub>a</sub>`}</small>`]];
+  if (best !== P && Math.abs(best.pKa - S.ph) < Math.abs(d) - 0.1) rows.push(['Better', `<button type="button" class="ablink" data-p="${best.id}">${nameP(best)}</button> · pK<sub>a</sub> ${fpH(best.pKa)}<small>rule of thumb: pick the pair whose pK<sub>a</sub> is closest to the pH you want</small>`]);
+  else rows.push(['Rule', `pK<sub>a</sub> close to the target pH<small>${best === P ? 'this is the closest pair in the list' : 'this pair is about as close as any in the list'}</small>`]);
+  setHTML($('#bfFit'), rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+  // calculation
+  const o = [];
+  if (A) {
+    o.push(`<div>pH = pK<sub>a</sub> + log([${baseF}] ÷ [${acidF}])</div>`);
+    o.push(`<div class="eq">log([${baseF}] ÷ [${acidF}]) = ${fpH(S.ph)} − ${fpH(P.pKaR)} = ${sg(d, 2)}</div>`);
+  } else {
+    const pOH = 14 - S.ph;
+    o.push(`<div>pOH = 14.00 − ${fpH(S.ph)} = ${fpH(pOH)} = pK<sub>b</sub> + log([${acidF}] ÷ [${baseF}])</div>`);
+    o.push(`<div class="eq">log([${acidF}] ÷ [${baseF}]) = ${fpH(pOH)} − ${fpH(P.pKbR)} = ${sg(pOH - P.pKbR, 2)}</div>`);
+  }
+  o.push(`<div class="eq">[${baseF}] ÷ [${acidF}] = 10<sup>${sg(d, 2)}</sup> = <b>${plain(ms.r, 3)}</b></div>`);
+  if (!ok) o.push(`<small class="warn">${ms.r > 10 ? `Over 10 : 1 — almost no ${acidF} to take OH⁻.` : `Under 1 : 10 — almost no ${baseF} to take H₃O⁺.`} Pick a pair with pK<sub>a</sub> nearer ${fpH(S.ph)}.</small>`);
+  o.push(`<small class="gap">Total ${S.mc.toFixed(2)} M × ${S.mv} mL = ${fmm(ms.nT)} mmol, split ${plain(ms.r, 3)} : 1</small>`);
+  o.push(`<div>n<sub>${acidF}</sub> = ${fmm(ms.nT)} ÷ (1 + ${plain(ms.r, 3)}) = <b>${fmm(ms.na)} mmol</b></div>`);
+  o.push(`<div>n<sub>${baseF}</sub> = ${fmm(ms.nT)} − ${fmm(ms.na)} = <b>${fmm(ms.nb)} mmol</b></div>`);
+  o.push(`<small>Exact pH of this mixture: ${fpH(ms.pH)}${Math.abs(ms.pH - S.ph) > 0.02 ? ' — Henderson–Hasselbalch is a little off here (too dilute or too lopsided)' : ''}.</small>`);
+  setHTML($('#bfMakeCalc'), o.join(''));
+  setHTML($('#bfRecipe'), recipe(P, ms));
+  // capacity
+  const cA = capacity(P, ms.na, ms.nb, ms.V, -1), cB = capacity(P, ms.na, ms.nb, ms.V, 1);
+  const bMax = beta(S.mc, P.Ka, P.Ka) + betaW(P.Ka), bNow = beta(S.mc, P.Ka, Math.pow(10, -S.ph)) + betaW(Math.pow(10, -S.ph));
+  setHTML($('#bfMakeCap'), [
+    ['β here', `${plain(bNow, 3)} M per pH<small>${Math.round(bNow / bMax * 100)} % of the most this pair can do, ${plain(bMax, 3)} M at pH = pK<sub>a</sub> = ${fpH(P.pKa)}</small>`],
+    ['Against acid', `${fmm(cA)} mmol HCl<small>lowers the whole ${S.mv >= 1000 ? '1.00 L' : S.mv + ' mL'} by 1 pH unit; the ${baseF} is all gone after ${fmm(ms.nb)} mmol</small>`],
+    ['Against base', `${fmm(cB)} mmol NaOH<small>raises it by 1 pH unit; the ${acidF} is all gone after ${fmm(ms.na)} mmol</small>`]
+  ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+}
+function amt(r, n) {   // how much of a reagent: grams of a solid, or mL of a 1.00 M solution
+  return r.M ? `<b>${plain(n / 1000 * r.M, 3)} g</b> ${fh(r.f)}` : `<b>${plain(n, 3)} mL</b> of 1.00 M ${fh(r.f)}`;
+}
+function recipe(P, ms) {
+  const A = isA(P), Vt = S.mv >= 1000 ? '1.00 L' : `${S.mv} mL`, out = [];
+  const liq = (...v) => v.reduce((s, x) => s + x, 0);
+  // A: mix the two forms
+  let a = `<h3>A · Mix the two partners <small>${A ? 'weak acid + its salt' : 'weak base + its salt'}</small></h3>`;
+  const rA = P.rA, rB = P.rB;
+  if (!rA || !rB) a += `<p class="no" style="margin:0">${esc(P.noA || 'One partner isn’t available as a reagent.')} Use way B.</p>`;
+  else {
+    const vol = liq(rA.M ? 0 : ms.na, rB.M ? 0 : ms.nb);
+    a += `<ol><li>${A ? amt(rA, ms.na) : amt(rB, ms.nb)}</li><li>${A ? amt(rB, ms.nb) : amt(rA, ms.na)}</li><li>add water up to <b>${Vt}</b> and mix</li></ol>`;
+    if (vol > S.mv) a += `<p class="warn" style="margin:4px 0 0">That is more than ${Vt} of 1.00 M solution — use a more concentrated stock (or a lower total concentration).</p>`;
+  }
+  out.push(`<div>${a}</div>`);
+  // B: start from one form and convert part of it with strong acid or base
+  let b = '';
+  if (A && rA) {
+    b = `<h3>B · Neutralize part of the acid <small>weak acid + NaOH</small></h3><ol><li>${amt(rA, ms.nT)} — all ${fmm(ms.nT)} mmol as ${fh(P.ha)}</li><li><b>${plain(ms.nb, 3)} mL</b> of 1.00 M NaOH turns ${fmm(ms.nb)} mmol into ${fh(P.b)}</li><li>add water up to <b>${Vt}</b></li></ol>`;
+    if (liq(rA.M ? 0 : ms.nT, ms.nb) > S.mv) b += `<p class="warn" style="margin:4px 0 0">Needs more than ${Vt} of 1.00 M solutions — use stronger stocks.</p>`;
+  } else {
+    const start = A ? rB : rB, n = ms.nT;
+    b = `<h3>B · Partly protonate the base <small>${A ? 'the salt' : 'weak base'} + HCl</small></h3><ol><li>${amt(start, n)} — all ${fmm(n)} mmol as ${fh(P.b)}</li><li><b>${plain(ms.na, 3)} mL</b> of 1.00 M HCl turns ${fmm(ms.na)} mmol into ${fh(P.ha)}</li><li>add water up to <b>${Vt}</b>${P.id === 'h2co3' ? ' — keep it closed, or the H₂CO₃ escapes as CO₂' : ''}</li></ol>`;
+    if (liq(start.M ? 0 : n, ms.na) > S.mv) b += `<p class="warn" style="margin:4px 0 0">Needs more than ${Vt} of 1.00 M solutions — use stronger stocks.</p>`;
+  }
+  out.push(`<div>${b}</div>`);
+  return out.join('');
+}
+
+/* HUD, legend, title */
+function renderHud() {
+  const P = PP(), A = isA(P);
+  let h = '';
+  if (S.v === 'add') h = `<button class="hbtn" type="button" data-act="h">+1 mL HCl</button><button class="hbtn" type="button" data-act="o">+1 mL NaOH</button><button class="hbtn" type="button" data-act="z">Start over</button>`;
+  else if (S.v === 'tit') h = `<button class="hbtn" type="button" data-act="play">${playing ? 'Pause' : S.tv >= TMAX - 1e-9 ? 'Titrate again' : 'Titrate'}</button><button class="hbtn" type="button" data-act="t0">Empty flask</button>`;
+  else h = `<button class="hbtn" type="button" data-act="best">Best pair for pH ${fpH(S.ph)}</button><button class="hbtn" type="button" data-act="test">Try it →</button>`;
+  setHTML($('#bfHud'), h);
+  const it = (cls, c, t) => `<span><i class="${cls}" style="background:${c}"></i><em>${t}</em></span>`;
+  let lg = [it('dot', C.acid, fh(P.ha)), it('dot', C.base, fh(P.b))];
+  if (S.v === 'add') lg.push(it('dot', C.prot, 'H<sub>3</sub>O<sup>+</sup> (proton)'), it('dot', C.oh, 'OH<sup>−</sup>'), it('gln', C.acc, 'buffer'), it('gln', C.bad, 'water'));
+  else if (S.v === 'tit') lg.push(it('dot', A ? C.oh : C.prot, A ? 'OH<sup>−</sup>' : 'H<sub>3</sub>O<sup>+</sup>'), it('gln', C.acc, 'this titration'), ...(S.cmp ? [`<span><i class="gdash" style="--c:${C.mut}"></i><em>strong ${A ? 'acid' : 'base'}</em></span>`] : []));
+  else lg.push(it('gln', C.acc, 'capacity β'), `<span><i class="gdash" style="--c:${C.mut}"></i><em>water alone</em></span>`);
+  setHTML($('#bfLegend'), lg.join(''));
+  renderTitle();
+}
+function renderTitle() {
+  const P = PP(), A = isA(P);
+  let t, s, ch = '', cc = '';
+  if (S.v === 'add') {
+    const st = addState(null);
+    t = `${nameP(P, fu)} buffer vs water`;
+    s = !S.va && !S.vb ? 'Drip in HCl or NaOH — the same into both beakers' : `${S.va ? `${fx(S.va, 1)} mL HCl` : ''}${S.va && S.vb ? ' and ' : ''}${S.vb ? `${fx(S.vb, 1)} mL NaOH` : ''} (1.00 M) added to each`;
+    if (S.va || S.vb) { ch = `ΔpH buffer ${sg(st.pH - st.pH0, 2)} · water ${sg(st.w - 7, 2)}`; cc = st.r.exH || st.r.exOH ? C.bad : C.ok; }
+  } else if (S.v === 'tit') {
+    const st = titState(S.tv), here = region(S.tv);
+    t = `${fu(A ? P.ha : P.b)} titrated with ${A ? 'NaOH' : 'HCl'}`;
+    s = `${fmL(VT0)} mL of ${plain(S.tc, 3)} M · titrant ${plain(S.tc, 3)} M · equivalence at ${fmL(VT0)} mL`;
+    ch = `${{start: 'start', buf: 'buffer region', half: 'half-way: pH = pKₐ', eq: 'equivalence point', past: 'past equivalence'}[here]} · pH ${fpH(phT(S.tv))}`;
+    cc = here === 'half' ? C.key : here === 'buf' ? C.acc : '';
+  } else {
+    const ms = makeState(), ok = Math.abs(S.ph - P.pKa) <= 1;
+    t = `A buffer at pH ${fpH(S.ph)}`;
+    s = `${nameP(P, fu)} · ${fu(P.b)} : ${fu(P.ha)} = ${plain(ms.r, 3)} : 1`;
+    ch = ok ? 'inside the buffer range ✓' : 'outside the buffer range — pick another pair'; cc = ok ? C.ok : C.bad;
+  }
+  $('#bfTitle').textContent = t; $('#bfSub').textContent = s;
+  const c = $('#bfChip'); c.hidden = !ch; c.textContent = ch; c.style.color = cc;
+  $('#bfCanvas').setAttribute('aria-label', `${t}. ${s}. ${ch}`);
+  measureHud();
+}
+function renderPanel() {
+  renderPairs();
+  if (S.v === 'add') renderAdd(); else if (S.v === 'tit') renderTit(); else renderMake();
+  renderTitle();
+}
+function renderAll() { renderMode(); renderHud(); renderPanel(); }
+
+/* ---------- loop & events ---------- */
+function stepPlay(dt) {
+  if (hold > 0) { hold -= dt; return; }
+  const v = S.tv, near = Math.min(Math.abs(v - VT0), Math.abs(v - VT0 / 2) * 2);
+  const rate = Math.abs(v - VT0) < 1.5 ? 0.9 : near < 2 ? 2.2 : 5;
+  let nv = Math.min(TMAX, v + rate * dt);
+  for (const mark of [VT0 / 2, VT0]) if (v < mark - 1e-9 && nv >= mark - 1e-9) { nv = mark; hold = 1.1; }
+  S.tv = Math.round(nv * 1000) / 1000;
+  if (S.tv >= TMAX) { playing = false; save(); renderHud(); }
+  syncTit(); dirty = true;
+}
+function frame(now) {
+  raf = 0;
+  if ($('#bfApp').hidden) { playing = false; return; }
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0)); last = now;
+  if (playing && S.v === 'tit') stepPlay(dt);
+  LY = layout();
+  const act = S.v === 'add' ? [BK.buf, BK.wat] : S.v === 'tit' ? [BK.tit] : LY.F ? [BK.mk] : [];
+  if (S.v === 'make' && LY.F && !BK.mk.c) syncMake('fade');
+  for (const bk of act) stepBk(bk, dt);
+  tweenPH(dt);
+  draw();
+  uiT += dt;
+  if (dirty && uiT > 0.12) { uiT = 0; dirty = false; renderPanel(); if (S.v === 'tit') renderHud(); }
+  raf = requestAnimationFrame(frame);
+}
+function resize() {
+  const r = $('#bfViewer').getBoundingClientRect();
+  if (!r.width) return;
+  dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  measureHud(); LY = layout(); draw();
+}
+function changed(how, light) { save(); syncAll(how); if (light) dirty = true; else renderPanel(); renderHud(); }
+function setPair(id) {
+  const Q = PAIRi[id]; if (!Q) return;
+  S.t = Q.t; if (Q.t === 'a') S.pa = id; else S.pb = id;
+  playing = false; cacheAdd = cacheTit = null;
+  for (const k in disp) disp[k] = null;
+  changed('fade');
+}
+function eventPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function hitAt(x, y) {
+  if (!LY) return null;
+  const pad = 14;
+  if (S.v === 'add' || S.v === 'tit') { const k = LY.gr; if (x >= k.x - pad && x <= k.x + k.w + pad && y >= k.y - pad && y <= k.y + k.h + pad) return 'gr'; }
+  else {
+    const l = LY.lad, b = LY.beta;
+    if (x >= LY.rx && x <= l.x + l.w + pad && y >= l.y && y <= l.y + l.h) return 'lad';
+    if (x >= b.x - pad && x <= b.x + b.w + pad && y >= b.y - pad && y <= b.y + b.h + pad) return 'beta';
+  }
+  return null;
+}
+function applyDrag(x, y, kind, first) {
+  if (S.v === 'add') {
+    const k = LY.gr, net = r1(clamp(-VMAX + (x - k.x) / k.w * 2 * VMAX, -VMAX, VMAX));
+    S.va = net < 0 ? -net : 0; S.vb = net > 0 ? net : 0;
+    changed(null, true);
+  } else if (S.v === 'tit') {
+    const k = LY.gr; S.tv = Math.round(clamp((x - k.x) / k.w * TMAX, 0, TMAX) * 20) / 20; playing = false;
+    changed(null, true);
+  } else {
+    const l = LY.lad, ph = Math.round(clamp((x - l.x) / l.w * 14, 2, 12) * 20) / 20;
+    if (kind === 'lad' && first) {
+      const i = Math.floor((y - l.y) / (l.h / BYPKA.length)), Q = BYPKA[clamp(i, 0, BYPKA.length - 1)];
+      if (Q !== PP()) { S.t = Q.t; if (Q.t === 'a') S.pa = Q.id; else S.pb = Q.id; }
+      if (x < l.x) { changed(null); return; }
+    }
+    if (x >= l.x - 4) S.ph = ph;
+    changed(null, true);
+  }
+}
+function bind() {
+  cv = $('#bfCanvas'); g = cv.getContext('2d');
+  $('#bfMode').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.dataset.v === S.v) return;
+    S.v = b.dataset.v; playing = false; for (const k in disp) disp[k] = null;
+    save(); renderAll(); LY = layout(); syncAll('fade');
+  });
+  $('#bfType').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.t === S.t) return; setPair(b.dataset.t === 'a' ? S.pa : S.pb); });
+  $('#bfPairs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPair(b.dataset.p); });
+  // add view
+  $('#bfCa').addEventListener('input', e => { S.ca = r2(+e.target.value); cacheAdd = null; changed(); });
+  $('#bfCb').addEventListener('input', e => { S.cb = r2(+e.target.value); cacheAdd = null; changed(); });
+  $('#bfCPre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.ca = +b.dataset.ca; S.cb = +b.dataset.cb; S.va = S.vb = 0; cacheAdd = null; changed('fade'); });
+  $('#bfVa').addEventListener('input', e => { S.va = r1(+e.target.value); changed(); });
+  $('#bfVb').addEventListener('input', e => { S.vb = r1(+e.target.value); changed(); });
+  $('#bfVPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.z) { S.va = S.vb = 0; changed(); return; }
+    if (b.dataset.a) S.va = r1(Math.min(VMAX, S.va + +b.dataset.a)); else S.vb = r1(Math.min(VMAX, S.vb + +b.dataset.b));
+    changed();
+  });
+  // titration
+  $('#bfTc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.tc = +b.dataset.c; cacheTit = null; playing = false; changed('fade'); });
+  $('#bfTv').addEventListener('input', e => { S.tv = +e.target.value; playing = false; changed(); });
+  $('#bfCmp').addEventListener('change', e => { S.cmp = e.target.checked; changed(); });
+  $('#bfTSteps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.tv = +b.dataset.tv; playing = false; changed(); });
+  $('#bfInd').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.ind = b.dataset.i; changed(); });
+  // make
+  $('#bfPh').addEventListener('input', e => { S.ph = +e.target.value; changed(); });
+  $('#bfPhPre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.ph = +b.dataset.ph; changed(); });
+  $('#bfMc').addEventListener('input', e => { S.mc = r2(+e.target.value); changed(); });
+  $('#bfMv').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mv = +b.dataset.v; changed(); });
+  $('#bfFit').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) setPair(b.dataset.p); });
+  const test = () => {
+    const ms = makeState();
+    S.ca = clamp(r2(ms.na / ms.V), 0, 1); S.cb = clamp(r2(ms.nb / ms.V), 0, 1); S.va = S.vb = 0; S.v = 'add'; cacheAdd = null;
+    for (const k in disp) disp[k] = null;
+    save(); renderAll(); LY = layout(); syncAll('fade'); $('#bfApp .panel').scrollTop = 0;
+  };
+  $('#bfTest').addEventListener('click', test);
+  // HUD
+  $('#bfHud').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'h') { S.va = r1(Math.min(VMAX, S.va + 1)); changed(); }
+    else if (a === 'o') { S.vb = r1(Math.min(VMAX, S.vb + 1)); changed(); }
+    else if (a === 'z') { S.va = S.vb = 0; changed(); }
+    else if (a === 'play') {
+      if (playing) playing = false;
+      else { if (S.tv >= TMAX - 1e-9) { S.tv = 0; syncTit('fade'); } playing = true; hold = 0; }
+      save(); renderHud(); renderPanel();
+    } else if (a === 't0') { playing = false; S.tv = 0; changed('fade'); }
+    else if (a === 'best') { setPair(BYPKA.slice().sort((x, y) => Math.abs(x.pKa - S.ph) - Math.abs(y.pKa - S.ph))[0].id); }
+    else if (a === 'test') test();
+  });
+  // dragging on the charts
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    const [x, y] = eventPos(e), kind = hitAt(x, y); if (!kind) return;
+    drag = {id: e.pointerId, kind}; cv.setPointerCapture(e.pointerId);
+    applyDrag(x, y, kind, true);
+  });
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = eventPos(e);
+    if (drag && e.pointerId === drag.id) { applyDrag(x, y, drag.kind, false); return; }
+    cv.style.cursor = hitAt(x, y) ? 'crosshair' : 'default';
+  });
+  const end = e => { if (drag && e.pointerId === drag.id) { drag = null; renderPanel(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  new ResizeObserver(resize).observe($('#bfViewer'));
+}
+window.initBuffer = function () {
+  if (!inited) { inited = true; bind(); renderAll(); }
+  resize(); renderAll();
+  LY = layout(); syncAll('fade');
+  if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+};
+})();
+</script>
+
+
 <script id="calcCore">
 /* ===== scientific calculator core (no DOM) =====
    A small recursive-descent parser that evaluates as it parses — no eval().
@@ -14162,10 +15758,13 @@ window.CalcCore = (function () {
        desc: 'Water crosses a semipermeable membrane toward the more concentrated side. Watch a U-tube’s levels change and the molecules crossing the membrane, push back with a piston to find Π = iMRT or force reverse osmosis, and put red blood cells in hypotonic, isotonic and hypertonic solutions.',
        tags: ['Π = iMRT', 'Reverse osmosis', 'Hypotonic · isotonic · hypertonic']}
     ]},
-    {name: 'Acids and bases', blurb: 'Three ways to say what an acid is — and what each one can explain', pages: [
+    {name: 'Acids and bases', blurb: 'What an acid is — and how a buffer holds the pH steady', pages: [
       {id: 'acidbase', app: '#abApp', nav: 'Acid–base theories', title: 'Acid–Base Theories', init: () => window.initAcidBase(),
        desc: 'Arrhenius, Brønsted–Lowry and Lewis, each animated molecule by molecule: acids and bases ionizing in water and neutralizing, a proton hopping from acid to base with its conjugate pairs and K, and a lone pair forming a coordinate bond in adducts and complex ions.',
-       tags: ['H⁺ / OH⁻ in water', 'Conjugate pairs', 'Electron-pair donors']}
+       tags: ['H⁺ / OH⁻ in water', 'Conjugate pairs', 'Electron-pair donors']},
+      {id: 'buffer', app: '#bfApp', nav: 'Buffers', title: 'Buffers', init: () => window.initBuffer(),
+       desc: 'A weak acid with its conjugate base — or a weak base with its conjugate acid — soaks up added H⁺ and OH⁻. Drip HCl or NaOH into a buffer and into plain water side by side, follow a titration curve through the buffer region to pH = pKₐ, and design a buffer for any pH with its recipe and capacity.',
+       tags: ['Henderson–Hasselbalch', 'Buffer capacity', 'Titration curves']}
     ]},
     {name: 'Thermodynamics', blurb: 'The heat a reaction gives off, and whether it goes at all', pages: [
       {id: 'calorimeter', app: '#cApp', nav: 'Bomb calorimeter', title: 'Bomb Calorimeter', init: () => window.initCalorimeter(),
