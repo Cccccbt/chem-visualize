@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.77"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.78"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -757,6 +757,53 @@ body.side-off .app > .panel{display:none}
 .bulk button:disabled{opacity:.35;cursor:not-allowed}
 .bulk button:disabled:hover{border-color:var(--line)}
 @media (max-width:760px){ #oViewer{height:68svh;min-height:470px} #oViewer .hud-tr{top:auto;bottom:12px;left:12px;right:12px;justify-content:flex-end} }
+/* ---------- Gibbs free energy ---------- */
+#gApp [hidden]{display:none!important}
+#gCanvas{cursor:crosshair}
+#gCanvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#gTitle{font-size:19px;line-height:1.3}
+#gTitle sub,#gTitle sup,#gSub sub,.gfuel sub,.gfuel sup,.gtab sub,.gtab sup,#gRxNote sub,#gRxNoteB sub,#gG0line sub,#gReadA sub,#gReadA sup,#gReadB sub,#gReadB sup,#gCalcA sub,#gCalcB sub{font-size:.75em;line-height:0}
+#gTitle sub,.gfuel sub,.gtab sub,#gRxNote sub,#gRxNoteB sub,#gG0line sub,#gReadA sub,#gReadB sub,#gCalcA sub,#gCalcB sub{vertical-align:-.25em}
+#gTitle sup,.gtab sup,#gReadA sup,#gReadB sup{vertical-align:.45em}
+#gCalcA sup,#gCalcB sup{font-size:.72em;vertical-align:.5em;line-height:0}
+.gfuel button i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:1px}
+.gfuel button.wide{grid-column:1 / -1}
+.gsl label{align-items:center;gap:8px}
+.gsl label > span:first-child{display:flex;align-items:center;gap:7px;min-width:0}
+.gsl label i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.gsl label small{color:var(--muted);font:500 11.5px var(--f-mono)}
+.gsl input[type=range]{accent-color:var(--c)}
+.gsl input[type=range]:disabled{opacity:.35}
+.gnum{display:flex;align-items:center;gap:6px;flex:none}
+.gnum input{width:82px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 7px;font:500 12.5px var(--f-mono);text-align:right;color:var(--fg);-moz-appearance:textfield;appearance:textfield}
+.gnum input::-webkit-inner-spin-button,.gnum input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.gnum input:focus{border-color:var(--accent);outline:none}
+.gnum input[aria-invalid="true"]{border-color:var(--danger)}
+.gnum > span{font:500 11.5px var(--f-mono);color:var(--muted);min-width:54px}
+.gsvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.gsvg text{font-family:var(--f-mono)}
+#gMap{touch-action:none;cursor:crosshair}
+#gMap:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.gtab{width:100%;border-collapse:collapse;font-size:12.5px}
+.gtab th,.gtab td{padding:4px 0 4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.gtab th:first-child,.gtab td:first-child{text-align:left;padding-left:0}
+.gtab th{font:500 11px/1.3 var(--f-mono);color:var(--muted);vertical-align:bottom}
+.gtab th small{font-size:10px;opacity:.8}
+.gtab td{font:500 12.5px var(--f-mono);font-variant-numeric:tabular-nums}
+.gtab td:first-child{font-family:var(--f-body)}
+.gtab tr.gh td{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:9px;border-bottom:0}
+.gtab tr:last-child td{border-bottom:0}
+.ocalc .ok{color:#8FD6A8;font-family:var(--f-body)}
+.ocalc .no{color:#FF8A80;font-family:var(--f-body)}
+.legend i.gln{height:3px;width:16px;border-radius:2px}
+.legend i.gdash{height:0;width:16px;border-radius:0;background:none!important;border-top:2px dashed var(--c)}
+@media (max-width:760px){
+  #gViewer{height:64svh;min-height:440px}
+  #gApp[data-m="q"] #gViewer{height:78svh;min-height:580px}
+  #gApp .qtitle{max-width:calc(100vw - 32px)}
+  #gTitle{font-size:16px}
+  #gViewer .hud-tr{display:none}
+}
 /* ---------- scientific calculator: a page (#calculator) and a floating window over any tool ---------- */
 .site-calc{flex:none;align-self:center;margin-left:auto;display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:var(--raise);color:var(--fg);font:500 12.5px var(--f-body);white-space:nowrap}
 .site-calc svg{width:15px;height:15px;color:var(--accent);flex:none}
@@ -959,7 +1006,7 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.77 · updated 2026-12-06 · see the change history">v1.77</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.78 · updated 2026-12-07 · see the change history">v1.78</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -971,7 +1018,7 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
       <p>Interactive chemistry models that run in the browser. Pick a tool to start.</p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.77 · updated 2026-12-06 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.78 · updated 2026-12-07 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -2277,6 +2324,151 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
 
       <p class="note" id="oHowC"></p>
       <p class="note"><b>The model.</b> Cell volume follows the Boyle–van ’t Hoff law: about 40 % of a red cell (mostly hemoglobin) takes no part, and the rest swells or shrinks until the inside osmolarity matches the outside. A cell bursts at roughly 1.45–1.75 × its normal volume (cells differ), which happens below about 0.45 % NaCl. Osmotic pressures are at body temperature, 37 °C; NaCl counts as i = 2, glucose as i = 1.</p>
+    </div>
+  </aside>
+</div>
+<div class="app" id="gApp" data-m="t" hidden>
+  <main class="viewer" id="gViewer">
+    <canvas id="gCanvas" role="img" aria-label="Gibbs free energy: ΔG against temperature, or G of a reacting mixture against the extent of reaction"></canvas>
+    <div class="hud hud-tl">
+      <div class="qtitle"><div class="tprop" id="gTitle"></div><div class="qtuple" id="gSub"></div></div>
+      <div class="chip" id="gChip" role="status"></div>
+    </div>
+    <div class="hud hud-tr" id="gHud">
+      <button class="hbtn go" id="gRun" type="button">Let it react</button>
+      <button class="hbtn" id="gReset" type="button">Reactants only</button>
+    </div>
+    <div class="hud hud-bl"><div class="legend" id="gLegend"></div></div>
+  </main>
+
+  <aside class="panel">
+    <header class="brand">
+      <h1>Gibbs Free Energy</h1>
+      <p>Whether a reaction goes on its own. ΔG = ΔH − TΔS weighs the heat given out against the spread of energy and matter; ΔG = ΔG° + RT ln Q says which way a real mixture will move.</p>
+    </header>
+
+    <section aria-label="View">
+      <div class="seg" role="radiogroup" aria-label="View" id="gMode">
+        <button type="button" role="radio" data-m="t">ΔG = ΔH − TΔS</button>
+        <button type="button" role="radio" data-m="q">ΔG, Q and K</button>
+      </div>
+    </section>
+
+    <!-- ===== view 1: ΔG° against temperature ===== -->
+    <div class="ocol" id="gTP">
+      <section aria-label="Reaction">
+        <h2 class="sec-h"><span>Reaction</span><span class="mhint">standard values, 298 K tables</span></h2>
+        <div class="cfuel gfuel" role="radiogroup" aria-label="Reaction" id="gRxA"></div>
+        <p class="ecap" id="gRxNote" style="margin:10px 0 0"></p>
+      </section>
+
+      <section aria-label="ΔH°, ΔS° and temperature" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0"><span>ΔH°, ΔS° and T</span><span class="mhint">drag or type</span></h2>
+        <div class="slider gsl" style="--c:#F2A25C">
+          <label for="gH"><span><i></i>ΔH°</span><span class="gnum"><input type="number" id="gHn" step="0.1" inputmode="decimal" aria-label="ΔH° in kJ/mol"><span>kJ/mol</span></span></label>
+          <input type="range" id="gH" min="-300" max="300" step="0.1">
+        </div>
+        <div class="slider gsl" style="--c:#7FB2FF">
+          <label for="gS"><span><i></i>ΔS°</span><span class="gnum"><input type="number" id="gSn" step="0.1" inputmode="decimal" aria-label="ΔS° in J/mol·K"><span>J/mol·K</span></span></label>
+          <input type="range" id="gS" min="-300" max="300" step="0.1">
+        </div>
+        <div class="slider gsl" style="--c:#FFD27A">
+          <label for="gT"><span><i></i>Temperature <small id="gTC"></small></span><span class="gnum"><input type="number" id="gTn" step="1" min="0" max="5000" inputmode="decimal" aria-label="Temperature in kelvin"><span>K</span></span></label>
+          <input type="range" id="gT" min="0" max="500" step="any">
+        </div>
+        <div class="bulk" id="gTq">
+          <button type="button" data-t="273.15">0 °C</button>
+          <button type="button" data-t="298.15">25 °C</button>
+          <button type="button" data-t="373.15">100 °C</button>
+          <button type="button" data-t="tc" id="gTcBtn">Where ΔG° = 0</button>
+        </div>
+        <div class="toggles"><label class="sw" style="grid-column:1 / -1"><input type="checkbox" id="gParts">Show the ΔH° and −TΔS° lines</label></div>
+      </section>
+
+      <section aria-label="The four sign cases">
+        <h2 class="sec-h"><span>Four sign cases</span><span class="mhint">drag the dot</span></h2>
+        <svg class="gsvg" id="gMap" viewBox="0 0 340 238" role="img" aria-label="Map of ΔH against ΔS; the shaded side of the line is spontaneous at this temperature"></svg>
+        <p class="ecap" id="gCase" style="margin:6px 0 0"></p>
+      </section>
+
+      <section aria-label="At this temperature">
+        <h2 class="sec-h" id="gAtH">At this temperature</h2>
+        <svg class="gsvg" id="gLed" viewBox="0 0 340 108" role="img" aria-label="ΔH plus −TΔS adds up to ΔG"></svg>
+        <dl class="readout" id="gReadA" style="margin-top:12px"></dl>
+      </section>
+
+      <section aria-label="Work it out">
+        <h2 class="sec-h"><span>Work it out</span><span class="mhint">ΔG° = ΔH° − TΔS°</span></h2>
+        <div class="ocalc" id="gCalcA"></div>
+      </section>
+
+      <section aria-label="Standard data" id="gDataSec">
+        <h2 class="sec-h"><span>Standard data</span><span class="mhint">298 K, 1 bar</span></h2>
+        <div class="ax-scroll"><table class="gtab" id="gData"></table></div>
+      </section>
+
+      <p class="note" id="gHowA"></p>
+      <p class="note"><b>The model.</b> ΔH° and ΔS° are taken as constant, so ΔG° is a straight line in T; in reality both drift slowly with temperature, so values far from 25 °C are estimates. ΔG° is for standard conditions — gases at 1 bar, solutes at 1 M. A real mixture follows ΔG = ΔG° + RT ln Q (the other view). “Spontaneous” says nothing about how fast. <b>Data.</b> Standard values at 298 K from the CRC Handbook and NIST; textbook tables sometimes differ in the last digit. Phase changes use ΔH at the transition (6.01 kJ/mol for melting ice, 40.7 kJ/mol for boiling water).</p>
+    </div>
+
+    <!-- ===== view 2: G of a reacting mixture, Q and K ===== -->
+    <div class="ocol" id="gQP">
+      <section aria-label="Reaction">
+        <h2 class="sec-h"><span>Reaction</span><span class="mhint">gas mixture</span></h2>
+        <div class="cfuel gfuel" role="radiogroup" aria-label="Reaction" id="gRxB"></div>
+        <p class="ecap" id="gRxNoteB" style="margin:10px 0 0"></p>
+      </section>
+
+      <section aria-label="Conditions" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0">Conditions</h2>
+        <div class="slider gsl" style="--c:#FFD27A" id="gG0Row">
+          <label for="gG0"><span><i></i>ΔG°</span><span class="gnum"><input type="number" id="gG0n" step="0.1" inputmode="decimal" aria-label="ΔG° in kJ/mol"><span>kJ/mol</span></span></label>
+          <input type="range" id="gG0" min="-40" max="40" step="0.1">
+        </div>
+        <p class="ecap" id="gG0line" style="margin:0"></p>
+        <div class="slider gsl" style="--c:#FF8A80">
+          <label for="gTb"><span><i></i>Temperature <small id="gTbC"></small></span><span class="gnum"><input type="number" id="gTbn" step="1" min="100" max="2000" inputmode="decimal" aria-label="Temperature in kelvin"><span>K</span></span></label>
+          <input type="range" id="gTb" min="200" max="1000" step="any">
+        </div>
+        <div class="slider gsl" style="--c:#7FB2FF">
+          <label for="gP"><span><i></i>Total pressure</span><span class="gnum"><input type="number" id="gPn" step="any" min="0.01" max="1000" inputmode="decimal" aria-label="Total pressure in bar"><span>bar</span></span></label>
+          <input type="range" id="gP" min="-1" max="2.5" step="0.005" aria-label="Total pressure, log scale">
+        </div>
+      </section>
+
+      <section aria-label="The mixture" class="ctl">
+        <h2 class="sec-h" style="margin-bottom:0"><span>The mixture</span><span class="mhint">or drag along the curve</span></h2>
+        <div class="slider gsl" style="--c:#8FD6A8">
+          <label for="gXi"><span><i></i>How far it has gone (extent ξ)</span><output id="gXiOut"></output></label>
+          <input type="range" id="gXi" min="0.001" max="0.999" step="0.001">
+        </div>
+        <div class="bulk" id="gXiGo">
+          <button type="button" data-x="run" id="gRun2">Let it react</button>
+          <button type="button" data-x="0">Reactants only</button>
+          <button type="button" data-x="eq">At equilibrium</button>
+          <button type="button" data-x="1">Products only</button>
+        </div>
+        <p class="ecap" id="gTry" style="margin:0"></p>
+      </section>
+
+      <section aria-label="Which way will it go">
+        <h2 class="sec-h">Which way will it go?</h2>
+        <dl class="readout" id="gReadB"></dl>
+      </section>
+
+      <section aria-label="Work it out">
+        <h2 class="sec-h"><span>Work it out</span><span class="mhint">ΔG = ΔG° + RT ln Q</span></h2>
+        <div class="ocalc" id="gCalcB"></div>
+      </section>
+
+      <section aria-label="ΔG° and K">
+        <h2 class="sec-h"><span>ΔG° and K</span><span class="mhint">ΔG° = −RT ln K</span></h2>
+        <svg class="gsvg" id="gKc" viewBox="0 0 340 214" role="img" aria-label="log K against ΔG° at this temperature"></svg>
+        <p class="ecap" id="gKnote" style="margin:8px 0 0"></p>
+      </section>
+
+      <p class="note" id="gHowB"></p>
+      <p class="note"><b>The model.</b> Ideal gases at a fixed total pressure, starting from the reactants in their mole ratio; G is per mole of reaction as written, measured from the separate reactants at 1 bar. For the real reactions ΔG° = ΔH° − TΔS° with the 298 K values held constant, so K far from 25 °C is approximate — for H<sub>2</sub> + I<sub>2</sub> at 430 °C the model gives K ≈ 69 against the measured ≈ 54, and at 200 bar real gases are far from ideal, so the ammonia yield shown is too high. The flask shows a few dozen molecules, so its counts are rounded.</p>
     </div>
   </aside>
 </div>
@@ -10595,6 +10787,886 @@ window.initOsmosis = function () {
 };
 })();
 </script>
+<script id="gibbs">
+/* ===== Gibbs free energy page =====
+   View 1: ΔG° = ΔH° − TΔS° as a line against T, for real reactions or your own ΔH°/ΔS°.
+   View 2: G of a reacting gas mixture against the extent of reaction ξ. Its slope is
+           ΔG = ΔG° + RT ln Q and its minimum is equilibrium, Q = K. */
+(() => {
+const $ = s => document.querySelector(s);
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const R = 8.314, F = 96485, LN10 = Math.LN10, MINUS = '−';
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {H: '#F2A25C', TS: '#7FB2FF', G: '#FFD27A', yes: '#8FD6A8', no: '#FF8A80', fg: '#E3E6EB', mut: '#8A93A1', grid: '#1c222c', grid2: '#283040', axis: '#5b6577', bg: '#0A0D12'};
+const MONO = '"IBM Plex Mono",monospace', SANS = '"IBM Plex Sans",sans-serif';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+/* ---------- number formatting ---------- */
+const neg = s => String(s).replace(/-/g, MINUS);
+const f1 = (x, d = 1) => neg((Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d));          // no "−0.0"
+const sg = (x, d = 1) => { const s = f1(x, d); return s[0] !== MINUS && +s !== 0 ? '+' + s : s; };   // always signed
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supU = n => (n < 0 ? '⁻' : '') + String(Math.abs(n)).split('').map(c => SUPD[c]).join('');
+function plain(v, sig) {
+  if (v === 0) return '0';
+  if (Math.abs(v) >= Math.pow(10, sig)) return neg(String(Math.round(v)));
+  let s = v.toPrecision(sig); if (/e/.test(s)) s = String(Math.round(v));
+  return neg(s);
+}
+function sciL(l, sig = 3, html = true) {   // a positive number given by its log10
+  if (!isFinite(l)) return l > 0 ? '∞' : '0';
+  if (l > -3 && l < 4) return plain(Math.pow(10, l), sig);
+  let e = Math.floor(l), m = Math.pow(10, l - e);
+  if (+m.toFixed(sig - 1) >= 10) { m /= 10; e += 1; }
+  return `${m.toFixed(sig - 1)} × 10${html ? `<sup>${neg(e)}</sup>` : supU(e)}`;
+}
+const sci = (v, sig = 3, html = true) => v === 0 ? '0' : (v < 0 ? MINUS : '') + sciL(Math.log10(Math.abs(v)), sig, html);
+const fT = T => Math.abs(T - Math.round(T)) < 0.005 ? String(Math.round(T)) : T.toFixed(2);
+const fC = T => neg(String(Math.round(T - 273.15) || 0));
+const fP = P => plain(P, 3);
+const fJ = x => neg(String(Math.round(x)));
+function niceStep(range, n) { const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+const fTick = (v, st) => neg(st >= 1 ? String(Math.round(v)) : v.toFixed(Math.min(3, Math.ceil(-Math.log10(st)))));
+
+/* ---------- standard data at 298 K: [html, ΔH°f kJ/mol, ΔG°f kJ/mol, S° J/mol·K, short name] ---------- */
+const SP = {
+  'H2O(l)':    ['H<sub>2</sub>O(l)', -285.8, -237.1, 70.0, 'H₂O'],
+  'H2O2(l)':   ['H<sub>2</sub>O<sub>2</sub>(l)', -187.8, -120.4, 109.6, 'H₂O₂'],
+  'O2(g)':     ['O<sub>2</sub>(g)', 0, 0, 205.2, 'O₂'],
+  'O3(g)':     ['O<sub>3</sub>(g)', 142.7, 163.2, 238.9, 'O₃'],
+  'N2(g)':     ['N<sub>2</sub>(g)', 0, 0, 191.6, 'N₂'],
+  'H2(g)':     ['H<sub>2</sub>(g)', 0, 0, 130.7, 'H₂'],
+  'NH3(g)':    ['NH<sub>3</sub>(g)', -45.9, -16.4, 192.8, 'NH₃'],
+  'NO2(g)':    ['NO<sub>2</sub>(g)', 33.2, 51.3, 240.1, 'NO₂'],
+  'N2O4(g)':   ['N<sub>2</sub>O<sub>4</sub>(g)', 9.2, 97.9, 304.3, 'N₂O₄'],
+  'CaCO3(s)':  ['CaCO<sub>3</sub>(s)', -1207.6, -1129.1, 91.7, 'CaCO₃'],
+  'CaO(s)':    ['CaO(s)', -634.9, -603.3, 38.1, 'CaO'],
+  'CO2(g)':    ['CO<sub>2</sub>(g)', -393.5, -394.4, 213.8, 'CO₂'],
+  'CH4(g)':    ['CH<sub>4</sub>(g)', -74.6, -50.5, 186.3, 'CH₄'],
+  'C(gr)':     ['C(s, graphite)', 0, 0, 5.7, 'C'],
+  'C(dia)':    ['C(s, diamond)', 1.9, 2.9, 2.4, 'C'],
+  'Fe(s)':     ['Fe(s)', 0, 0, 27.3, 'Fe'],
+  'Fe2O3(s)':  ['Fe<sub>2</sub>O<sub>3</sub>(s)', -824.2, -742.2, 87.4, 'Fe₂O₃'],
+  'NH4NO3(s)': ['NH<sub>4</sub>NO<sub>3</sub>(s)', -365.6, -183.9, 151.1, 'NH₄NO₃'],
+  'NH4+(aq)':  ['NH<sub>4</sub><sup>+</sup>(aq)', -132.5, -79.3, 113.4, 'NH₄⁺'],
+  'NO3-(aq)':  ['NO<sub>3</sub><sup>−</sup>(aq)', -205.0, -108.7, 146.4, 'NO₃⁻'],
+  'HI(g)':     ['HI(g)', 26.5, 1.7, 206.6, 'HI'],
+  'I2(g)':     ['I<sub>2</sub>(g)', 62.4, 19.3, 260.7, 'I₂']
+};
+const rd = x => Math.round(x * 10) / 10;
+const phaseOf = k => /\(g\)/.test(k) ? 'g' : /\(aq\)/.test(k) ? 'aq' : 'c';   // c = pure solid or liquid: left out of K
+const side = list => list.map(([v, k]) => (v > 1 ? v : '') + SP[k][0]).join(' + ');
+function kExpr(r) {
+  const term = ([v, k]) => { const p = phaseOf(k), s = SP[k][4]; if (p === 'c') return ''; const b = p === 'g' ? `<i>P</i><sub>${s}</sub>` : `[${s}]`; return v > 1 ? `${p === 'g' ? `(${b})` : b}<sup>${v}</sup>` : b; };
+  const num = r.p.map(term).filter(Boolean), den = r.r.map(term).filter(Boolean);
+  if (!num.length && !den.length) return null;
+  return `<i>K</i> = ${num.length ? num.join('') : '1'}${den.length ? ' / ' + den.join('') : ''}`;
+}
+
+/* ---------- view 1 reactions ---------- */
+const RA = [
+  {id: 'melt', nm: 'Ice melting', c: '#A9C1FF', H: 6.01, S: 22.0, eq: 'H<sub>2</sub>O(s) → H<sub>2</sub>O(l)', K: null,
+   ph: {T: 273.15, what: 'melting point', a: 'ice and liquid water'},
+   note: 'Above 0 °C ice melts on its own; below 0 °C the reverse, freezing, is spontaneous. At exactly 0 °C ΔG = 0 and ice and water coexist.'},
+  {id: 'boil', nm: 'Water boiling', c: '#7FB2FF', H: 40.7, S: 109.0, eq: 'H<sub>2</sub>O(l) → H<sub>2</sub>O(g)', K: '<i>K</i> = <i>P</i><sub>H₂O</sub>',
+   ph: {T: 373.15, what: 'normal boiling point', a: 'liquid water and steam at 1 atm'},
+   note: 'At 100 °C ΔG° = 0: the vapour pressure reaches 1 atm and water boils. Below that, K = P<sub>H₂O</sub> is the vapour pressure — the model gives about 27 torr at 25 °C (measured: 23.8 torr).'},
+  {id: 'n2o4', nm: 'N₂O₄ → 2NO₂', c: '#C8763A', r: [[1, 'N2O4(g)']], p: [[2, 'NO2(g)']],
+   note: 'Colourless N<sub>2</sub>O<sub>4</sub> splits into brown NO<sub>2</sub>. Breaking the N–N bond costs energy, but one molecule becoming two raises the entropy, so warming the flask turns it browner. ΔG° crosses zero near 52 °C.'},
+  {id: 'nh4no3', nm: 'Cold pack', c: '#8FD6A8', r: [[1, 'NH4NO3(s)']], p: [[1, 'NH4+(aq)'], [1, 'NO3-(aq)']],
+   note: 'Ammonium nitrate dissolving is endothermic — the water gets cold — yet it is spontaneous above about −15 °C, because the ions spreading through the water raise the entropy. (Formation tables give ΔH° = +28.1 kJ; calorimetry gives about +25.7 kJ/mol.)'},
+  {id: 'caco3', nm: 'Limestone → lime', c: '#E3E6EB', r: [[1, 'CaCO3(s)']], p: [[1, 'CaO(s)'], [1, 'CO2(g)']],
+   note: 'In a lime kiln limestone gives off CO<sub>2</sub>. Here K = P<sub>CO₂</sub>: it passes 1 bar — ΔG° = 0 — at about 850 °C, which is why kilns run that hot.'},
+  {id: 'iron', nm: 'Smelting iron ore', c: '#FF8A80', r: [[2, 'Fe2O3(s)'], [3, 'C(gr)']], p: [[4, 'Fe(s)'], [3, 'CO2(g)']],
+   note: 'Carbon pulls the oxygen out of iron ore only when it is hot: the large ΔH° is paid for by turning solids into 3 mol of gas. ΔG° < 0 above about 560 °C; blast furnaces run far hotter.'},
+  {id: 'haber', nm: 'Making ammonia', c: '#C9A8FF', r: [[1, 'N2(g)'], [3, 'H2(g)']], p: [[2, 'NH3(g)']],
+   note: 'Exothermic, but four gas molecules become two, so entropy works against it and it is spontaneous only below about 190 °C. That is too slow even with a catalyst, so the Haber process runs at 400–450 °C and high pressure, trading yield for speed.'},
+  {id: 'ch4', nm: 'Burning methane', c: '#F2A25C', r: [[1, 'CH4(g)'], [2, 'O2(g)']], p: [[1, 'CO2(g)'], [2, 'H2O(l)']],
+   note: 'ΔS° < 0 (three gas molecules become one), but ΔH° is so large that ΔG° only reaches zero near 3700 K — far beyond where liquid water exists — so in practice it is spontaneous at every temperature. It still needs a spark to start.'},
+  {id: 'h2o2', nm: 'Peroxide decomposing', c: '#6FD3E0', r: [[2, 'H2O2(l)']], p: [[2, 'H2O(l)'], [1, 'O2(g)']],
+   note: 'Exothermic and it makes a gas: spontaneous at every temperature. A bottle of 3 % H<sub>2</sub>O<sub>2</sub> still lasts for months, because without a catalyst (or the enzyme catalase) it is slow.'},
+  {id: 'dia', nm: 'Diamond → graphite', c: '#DCE1E9', r: [[1, 'C(dia)']], p: [[1, 'C(gr)']],
+   note: 'Spontaneous at every temperature at 1 bar — diamond is not the stable form of carbon. Yet diamonds last, because the change has an enormous activation energy. Thermodynamics says whether a reaction can go, not how fast.'},
+  {id: 'o3', nm: 'Making ozone', c: '#FFD27A', r: [[3, 'O2(g)']], p: [[2, 'O3(g)']],
+   note: 'Endothermic, and three molecules become two: not spontaneous at any temperature. Ozone has to be made with outside energy — UV light in the stratosphere or an electric discharge. The reverse, 2O<sub>3</sub> → 3O<sub>2</sub>, is always spontaneous.'}
+];
+const sumOf = (list, i) => list.reduce((s, [v, k]) => s + v * SP[k][i], 0);
+for (const r of RA) if (r.r) {
+  r.H = rd(sumOf(r.p, 1) - sumOf(r.r, 1)); r.G298 = rd(sumOf(r.p, 2) - sumOf(r.r, 2)); r.S = rd(sumOf(r.p, 3) - sumOf(r.r, 3));
+  r.eq = side(r.r) + ' → ' + side(r.p); r.K = kExpr(r);
+}
+
+/* ---------- view 2 reactions (ideal gases) ---------- */
+const EL = {N: '#8FA9F0', O: '#FF8A80', H: '#E3E6EB', I: '#B48CFF', A: '#7FB2FF', B: '#F2A25C'};
+const GL = {   // molecule drawings: atoms [dx, dy, r, element]
+  N2O4: {t: 'N₂O₄', h: 'N<sub>2</sub>O<sub>4</sub>', d: 'N2O4(g)', at: [[-2.7, 0, 3.1, 'N'], [2.7, 0, 3.1, 'N'], [-5.6, -3.4, 2.8, 'O'], [-5.6, 3.4, 2.8, 'O'], [5.6, -3.4, 2.8, 'O'], [5.6, 3.4, 2.8, 'O']]},
+  NO2: {t: 'NO₂', h: 'NO<sub>2</sub>', d: 'NO2(g)', at: [[0, -1, 3.2, 'N'], [-4.3, 2, 2.9, 'O'], [4.3, 2, 2.9, 'O']]},
+  H2: {t: 'H₂', h: 'H<sub>2</sub>', d: 'H2(g)', at: [[-1.9, 0, 2.3, 'H'], [1.9, 0, 2.3, 'H']]},
+  I2: {t: 'I₂', h: 'I<sub>2</sub>', d: 'I2(g)', at: [[-3.6, 0, 4.3, 'I'], [3.6, 0, 4.3, 'I']]},
+  HI: {t: 'HI', h: 'HI', d: 'HI(g)', at: [[-3.9, 0, 2.3, 'H'], [1.3, 0, 4.3, 'I']]},
+  N2: {t: 'N₂', h: 'N<sub>2</sub>', d: 'N2(g)', at: [[-2.5, 0, 3.2, 'N'], [2.5, 0, 3.2, 'N']]},
+  NH3: {t: 'NH₃', h: 'NH<sub>3</sub>', d: 'NH3(g)', at: [[0, 0, 3.3, 'N'], [0, -4.6, 2.1, 'H'], [-4, 2.4, 2.1, 'H'], [4, 2.4, 2.1, 'H']]},
+  A: {t: 'A', h: 'A', at: [[0, -2.6, 2.8, 'A'], [-2.6, 1.8, 2.8, 'A'], [2.6, 1.8, 2.8, 'A']]},
+  B: {t: 'B', h: 'B', at: [[-4.6, 0, 2.8, 'B'], [0, 0, 2.8, 'B'], [4.6, 0, 2.8, 'B']]}
+};
+const RB = [
+  {id: 'n2o4', nm: 'N₂O₄ ⇌ 2NO₂', c: '#C8763A', r: [[1, 'N2O4']], p: [[2, 'NO2']], T0: 298.15, P0: 1, k: 30, tint: [200, 118, 58, 'NO2'],
+   note: 'Colourless N<sub>2</sub>O<sub>4</sub> and brown NO<sub>2</sub> (the flask darkens as NO<sub>2</sub> forms). At 25 °C, K ≈ 0.15. Heating pushes it toward NO<sub>2</sub> (ΔH° > 0); squeezing pushes it back toward N<sub>2</sub>O<sub>4</sub> (fewer gas molecules).'},
+  {id: 'hi', nm: 'H₂ + I₂ ⇌ 2HI', c: '#B48CFF', r: [[1, 'H2'], [1, 'I2']], p: [[2, 'HI']], T0: 700, P0: 1, k: 20, tint: [160, 110, 255, 'I2'],
+   note: 'Two gas molecules on each side, so pressure changes nothing — Q and K have no pressure units left. Violet I<sub>2</sub> fades as colourless HI forms.'},
+  {id: 'nh3', nm: 'N₂ + 3H₂ ⇌ 2NH₃', c: '#C9A8FF', r: [[1, 'N2'], [3, 'H2']], p: [[2, 'NH3']], T0: 700, P0: 200, k: 12,
+   note: 'The Haber process. Four gas molecules become two, so raising the pressure pulls it toward NH<sub>3</sub>; raising the temperature (ΔH° < 0) pushes it back.'},
+  {id: 'ab', nm: 'A ⇌ B (isomers)', c: '#7FB2FF', r: [[1, 'A']], p: [[1, 'B']], T0: 298.15, P0: 1, k: 40, custom: true,
+   note: 'Two isomers, A and B. Choose ΔG° with the slider: ΔG° = 0 gives K = 1, a 50 : 50 mixture. One molecule on each side, so pressure has no effect.'}
+];
+for (const r of RB) {
+  r.eq = r.r.map(([v, s]) => (v > 1 ? v : '') + (GL[s].d ? SP[GL[s].d][0] : s + '(g)')).join(' + ') + ' ⇌ ' + r.p.map(([v, s]) => (v > 1 ? v : '') + (GL[s].d ? SP[GL[s].d][0] : s + '(g)')).join(' + ');
+  r.dn = r.p.reduce((s, q) => s + q[0], 0) - r.r.reduce((s, q) => s + q[0], 0);
+  if (!r.custom) {
+    const L = list => list.map(([v, s]) => [v, GL[s].d]);
+    r.H = rd(sumOf(L(r.p), 1) - sumOf(L(r.r), 1)); r.S = rd(sumOf(L(r.p), 3) - sumOf(L(r.r), 3));
+  }
+}
+
+/* ---------- state ---------- */
+const ST = {m: 't', a: {rx: 'melt', H: 6.01, S: 22.0, T: 298.15, parts: true}, b: {rx: 'n2o4', T: 298.15, P: 1, g0: -5, xi: 0.02, run: false}};
+try {
+  const o = JSON.parse(ls.get('aov.gibbs') || '{}');
+  if (o.m === 't' || o.m === 'q') ST.m = o.m;
+  const n = (v, lo, hi, d) => typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : d;
+  if (o.a) {
+    ST.a.rx = o.a.rx === 'custom' || RA.some(r => r.id === o.a.rx) ? o.a.rx : 'melt';
+    ST.a.H = n(o.a.H, -5000, 5000, 6.01); ST.a.S = n(o.a.S, -5000, 5000, 22); ST.a.T = n(o.a.T, 0, 5000, 298.15);
+    if (typeof o.a.parts === 'boolean') ST.a.parts = o.a.parts;
+  }
+  if (o.b) {
+    ST.b.rx = RB.some(r => r.id === o.b.rx) ? o.b.rx : 'n2o4';
+    ST.b.T = n(o.b.T, 100, 2000, 298.15); ST.b.P = n(o.b.P, 0.01, 1000, 1); ST.b.g0 = n(o.b.g0, -40, 40, -5); ST.b.xi = n(o.b.xi, 0, 1, 0.02);
+  }
+} catch (e) {}
+{ const r = RA.find(q => q.id === ST.a.rx); if (r) { ST.a.H = r.H; ST.a.S = r.S; } }
+const save = () => ls.set('aov.gibbs', JSON.stringify({m: ST.m, a: ST.a, b: {rx: ST.b.rx, T: ST.b.T, P: ST.b.P, g0: ST.b.g0, xi: ST.b.xi}}));
+
+/* ---------- view 1 maths ---------- */
+const rxA = () => RA.find(r => r.id === ST.a.rx) || null;   // null: custom
+function caseA(dH, dS) {
+  const e = 1e-9;
+  if (Math.abs(dH) < e && Math.abs(dS) < e) return {k: 'zero', tc: null};
+  if (dH <= e && dS >= -e) return {k: 'always', tc: null};
+  if (dH >= -e && dS <= e) return {k: 'never', tc: null};
+  return {k: dH < 0 ? 'cold' : 'hot', tc: 1000 * dH / dS};
+}
+const CASE = {
+  zero: ['ΔG° = 0 at every T', 'With ΔH° = ΔS° = 0 nothing drives it either way.'],
+  always: ['Spontaneous at every T', 'ΔH° < 0 and ΔS° > 0: both terms make ΔG° negative, so it is spontaneous at every temperature.'],
+  never: ['Never spontaneous', 'ΔH° > 0 and ΔS° < 0: both terms make ΔG° positive at every temperature. The reverse reaction is always spontaneous.'],
+  cold: ['Spontaneous when cold', 'ΔH° < 0 favours it but ΔS° < 0 works against it. The −TΔS° penalty grows with temperature, so it is spontaneous only below T = ΔH°/ΔS°'],
+  hot: ['Spontaneous when hot', 'ΔH° > 0 works against it but ΔS° > 0 favours it. −TΔS° grows with temperature, so it becomes spontaneous above T = ΔH°/ΔS°']
+};
+const shortCase = (dH, dS) => {
+  const c = caseA(dH, dS);
+  if (c.k === 'always') return 'ΔG° < 0 at every T';
+  if (c.k === 'never') return 'ΔG° > 0 at every T';
+  if (c.k === 'zero') return 'ΔG° = 0';
+  const at = c.tc < 1500 ? `${fC(c.tc)} °C` : `${Math.round(c.tc)} K`;
+  return `ΔG° < 0 ${c.k === 'cold' ? 'below' : 'above'} ${at}`;
+};
+const gA = T => ST.a.H - T * ST.a.S / 1000;
+const TOL = 0.05;   // kJ: |ΔG| below this counts as zero
+const hasK = r => !r || r.K !== null;
+const TCH = [400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000];
+let axA = null, drag = null;
+function axisA() {
+  if (axA && drag) return axA;
+  const {H: dH, S: dS, T, parts} = ST.a, c = caseA(dH, dS);
+  let need = 400;
+  if (c.tc) need = c.tc < 2500 ? c.tc * 1.55 : 1500;
+  need = Math.max(need, T);
+  const t = TCH.find(v => v >= need) || 5000;
+  const vals = [0, dH, dH - t * dS / 1000];
+  if (parts) vals.push(-t * dS / 1000);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi - lo < 1) { lo -= 0.5; hi += 0.5; }
+  const pad = (hi - lo) * 0.12;
+  axA = {t, y: [lo - pad, hi + pad]};
+  return axA;
+}
+
+/* ---------- view 2 maths ---------- */
+const rb = () => RB.find(r => r.id === ST.b.rx) || RB[0];
+const G0b = () => { const r = rb(); return r.custom ? ST.b.g0 : r.H - ST.b.T * r.S / 1000; };
+function comp(r, xi) {   // amounts when starting from the reactants in their mole ratio
+  const a = []; let tot = 0;
+  for (const [v, s] of r.r) { const n = v * (1 - xi); a.push({s, v: -v, n}); tot += n; }
+  for (const [v, s] of r.p) { const n = v * xi; a.push({s, v, n}); tot += n; }
+  for (const q of a) q.x = tot > 0 ? q.n / tot : 0;
+  return a;
+}
+function Gmix(r, xi, G0, T, P) {   // kJ per mole of reaction, from the separate reactants at 1 bar
+  let m = 0; for (const q of comp(r, xi)) if (q.n > 1e-15) m += q.n * Math.log(q.x * P);
+  return xi * G0 + R * T / 1000 * m;
+}
+function lnQ(r, xi, P) { let s = 0; for (const q of comp(r, xi)) s += q.v * Math.log(Math.max(q.x * P, 1e-300)); return s; }
+let eqKey = '', eqVal = 0.5;
+function xiEq() {
+  const r = rb(), G0 = G0b(), {T, P} = ST.b, key = [r.id, G0, T, P].join('|');
+  if (key === eqKey) return eqVal;
+  const RT = R * T / 1000; let lo = 0, hi = 1;
+  for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (G0 + RT * lnQ(r, m, P) < 0) lo = m; else hi = m; }
+  eqKey = key; eqVal = (lo + hi) / 2; return eqVal;
+}
+function stateB() {
+  const r = rb(), {T, P, xi} = ST.b, G0 = G0b(), RT = R * T / 1000, lq = lnQ(r, xi, P), dG = G0 + RT * lq, xe = xiEq();
+  const k = Math.abs(xi - xe) < 0.0015 || Math.abs(dG) < 0.02 ? 'eq' : dG < 0 ? 'fwd' : 'rev';
+  return {r, T, P, xi, G0, RT, lq, dG, xe, lK: -G0 / (RT * LN10), k};
+}
+
+/* ---------- canvas ---------- */
+let inited = false, cv, g, CW = 0, CH = 0, dpr = 1, raf = 0, last = 0, dirty = true;
+function resize() {
+  const r = $('#gViewer').getBoundingClientRect();
+  if (!r.width) return;
+  dpr = Math.min(2, window.devicePixelRatio || 1); CW = r.width; CH = r.height;
+  cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
+  dirty = true; draw();
+}
+function txt(s, x, y, col, size = 12, w = 500, align = 'center', base = 'middle', font = SANS) { g.font = `${w} ${size}px ${font}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function seg(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+function rrect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function pill(s, x, y, col, align = 'center', size = 11.5) {
+  g.font = `600 ${size}px ${MONO}`;
+  const pw = g.measureText(s).width + 12, ph = size + 8;
+  let bx = align === 'left' ? x : align === 'right' ? x - pw : x - pw / 2;
+  bx = clamp(bx, 4, CW - pw - 4);
+  rrect(bx, y - ph / 2, pw, ph, 5); g.fillStyle = 'rgba(10,13,18,.86)'; g.fill();
+  g.strokeStyle = col; g.globalAlpha = 0.5; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1;
+  txt(s, bx + pw / 2, y + 0.5, col, size, 600, 'center', 'middle', MONO);
+  return {x: bx, w: pw};
+}
+function arrow(x1, y1, x2, y2, col, w = 2.4, head = 8) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+  const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hh = Math.min(head, L * 0.6);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w;
+  seg(x1, y1, x2 - ux * hh * 0.7, y2 - uy * hh * 0.7);
+  g.beginPath(); g.moveTo(x2, y2);
+  g.lineTo(x2 - ux * hh - uy * hh * 0.5, y2 - uy * hh + ux * hh * 0.5);
+  g.lineTo(x2 - ux * hh + uy * hh * 0.5, y2 - uy * hh - ux * hh * 0.5);
+  g.closePath(); g.fill();
+}
+function draw() {
+  if (!g || !CW) return;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, CW, CH);
+  if (ST.m === 't') drawA(); else drawB();
+}
+
+/* view 1: ΔG° against T */
+function boxA() { const n = CW < 760, l = n ? 54 : 74, r = n ? 56 : 104, t = 132, b = 64; return {x: l, y: t, w: Math.max(60, CW - l - r), h: Math.max(60, CH - t - b)}; }
+function drawA() {
+  const k = boxA(), ax = axisA(), {H: dH, S: dS, T, parts} = ST.a, [lo, hi] = ax.y, Tm = ax.t;
+  const X = t => k.x + t / Tm * k.w, Y = v => k.y + (hi - v) / (hi - lo) * k.h, zy = Y(0);
+  const gT = gA(T), c = caseA(dH, dS);
+  // spontaneous / not regions
+  g.save(); g.beginPath(); g.rect(k.x, k.y, k.w, k.h); g.clip();
+  g.fillStyle = 'rgba(255,138,128,.055)'; g.fillRect(k.x, k.y, k.w, zy - k.y);
+  g.fillStyle = 'rgba(143,214,168,.07)'; g.fillRect(k.x, zy, k.w, k.y + k.h - zy);
+  g.restore();
+  // grid and axes
+  const ys = niceStep(hi - lo, CH < 520 ? 4 : 6), xs = niceStep(Tm, CW < 600 ? 4 : 7);
+  g.lineWidth = 1;
+  for (let v = Math.ceil(lo / ys) * ys; v <= hi + 1e-9; v += ys) { const y = Y(v); g.strokeStyle = C.grid; seg(k.x, y, k.x + k.w, y); txt(fTick(v, ys), k.x - 8, y, C.mut, 11, 500, 'right', 'middle', MONO); }
+  for (let t = 0; t <= Tm + 1e-9; t += xs) { const x = X(t); g.strokeStyle = C.grid; seg(x, k.y, x, k.y + k.h); txt(String(Math.round(t)), x, k.y + k.h + 14, C.mut, 11, 500, 'center', 'middle', MONO); }
+  g.strokeStyle = C.axis; seg(k.x, k.y, k.x, k.y + k.h); seg(k.x, k.y + k.h, k.x + k.w, k.y + k.h);
+  txt('Temperature (K)', k.x + k.w / 2, k.y + k.h + 38, C.mut, 12);
+  g.save(); g.translate(k.x - (CW < 760 ? 40 : 52), k.y + k.h / 2); g.rotate(-Math.PI / 2); txt('ΔG° (kJ/mol)', 0, 0, C.mut, 12); g.restore();
+  // ΔG = 0
+  g.strokeStyle = 'rgba(227,230,235,.6)'; g.lineWidth = 1.4; seg(k.x, zy, k.x + k.w, zy);
+  // region labels, on the side away from the ΔG line
+  const gap = (t, yMid) => {   // distance from a label spot to the nearest drawn line
+    let d = Math.abs(Y(gA(t)) - yMid);
+    if (parts) d = Math.min(d, Math.abs(Y(dH) - yMid), Math.abs(Y(-t * dS / 1000) - yMid));
+    return d;
+  };
+  const regionLabel = (s, col, yMid, room) => {
+    if (room < 26 || k.w < 360) return;
+    const cand = [[k.x + 10, 'left', 0.12 * Tm], [k.x + k.w - 10, 'right', 0.88 * Tm]];
+    const best = cand.sort((a, b) => gap(b[2], yMid) - gap(a[2], yMid))[0];
+    txt(s, best[0], yMid, col, 12, 600, best[1]);
+  };
+  const bottomRoom = k.y + k.h - zy, topRoom = zy - k.y;
+  regionLabel('ΔG° < 0 · spontaneous', 'rgba(143,214,168,.75)', zy + Math.min(bottomRoom / 2, 28), bottomRoom);
+  regionLabel(CW < 640 ? 'ΔG° > 0 · not spontaneous' : 'ΔG° > 0 · not spontaneous (the reverse is)', 'rgba(255,138,128,.7)', zy - Math.min(topRoom / 2, 28), topRoom);
+  // 25 °C marker on the T axis
+  const tcX = c.tc && c.tc <= Tm ? X(c.tc) : -1e9;
+  if (298.15 < Tm && Math.abs(X(298.15) - tcX) > 130) { const x = X(298.15); g.fillStyle = C.mut; g.beginPath(); g.moveTo(x, k.y + k.h - 7); g.lineTo(x - 4, k.y + k.h); g.lineTo(x + 4, k.y + k.h); g.closePath(); g.fill(); txt('25 °C', x + 6, k.y + k.h - 8, C.mut, 10.5, 500, 'left', 'middle', MONO); }
+  // the lines
+  g.save(); g.beginPath(); g.rect(k.x, k.y - 1, k.w, k.h + 2); g.clip();
+  if (parts) {
+    g.lineWidth = 1.8; g.setLineDash([7, 5]);
+    g.strokeStyle = C.H; seg(X(0), Y(dH), X(Tm), Y(dH));
+    g.strokeStyle = C.TS; seg(X(0), Y(0), X(Tm), Y(-Tm * dS / 1000));
+    g.setLineDash([]);
+  }
+  g.strokeStyle = C.G; g.lineWidth = 3.2; seg(X(0), Y(dH), X(Tm), Y(gA(Tm)));
+  g.restore();
+  g.beginPath(); g.arc(X(0), Y(dH), 4.5, 0, 7); g.fillStyle = C.G; g.fill();
+  // line names at the right edge
+  const labs = [{s: 'ΔG°', y: Y(gA(Tm)), c: C.G}];
+  if (parts) labs.push({s: 'ΔH°', y: Y(dH), c: C.H}, {s: '−TΔS°', y: Y(-Tm * dS / 1000), c: C.TS});
+  labs.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 15) labs[i].y = labs[i - 1].y + 15;
+  for (const l of labs) txt(l.s, k.x + k.w + 7, clamp(l.y, k.y, k.y + k.h), l.c, 12.5, 700, 'left');
+  // crossover
+  let tcPill = null;
+  if (c.tc && c.tc <= Tm) {
+    const x = X(c.tc);
+    g.setLineDash([2, 3]); g.strokeStyle = 'rgba(255,210,122,.55)'; g.lineWidth = 1; seg(x, zy, x, k.y + k.h); g.setLineDash([]);
+    g.beginPath(); g.arc(x, zy, 6.5, 0, 7); g.fillStyle = C.bg; g.fill(); g.strokeStyle = C.G; g.lineWidth = 2.2; g.stroke();
+    tcPill = [`ΔG° = 0 at ${Math.round(c.tc)} K (${fC(c.tc)} °C)`, x, k.y + k.h - 24];
+  }
+  // the chosen temperature: ΔG = ΔH + (−TΔS)
+  const xT = X(T), yH = Y(dH), yG = Y(gT), col = Math.abs(gT) < TOL ? C.G : gT < 0 ? C.yes : C.no;
+  g.setLineDash([3, 4]); g.strokeStyle = 'rgba(227,230,235,.4)'; g.lineWidth = 1; seg(xT, k.y, xT, k.y + k.h); g.setLineDash([]);
+  if (Math.abs(yH - zy) > 4) arrow(xT - 9, zy, xT - 9, yH, C.H, 2.6);
+  if (Math.abs(yG - yH) > 4) arrow(xT + 9, yH, xT + 9, yG, C.TS, 2.6);
+  g.strokeStyle = 'rgba(242,162,92,.6)'; g.lineWidth = 1; seg(xT - 15, yH, xT + 15, yH);
+  g.beginPath(); g.arc(xT, yG, 7.5, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = C.bg; g.lineWidth = 2; g.stroke();
+  const right = xT < k.x + k.w * 0.62;
+  if (Math.abs(yH - zy) > 24) pill(`ΔH° ${sg(dH)}`, xT - 16, (yH + zy) / 2, C.H, 'right', 11);
+  if (Math.abs(yG - yH) > 24) pill(`−TΔS° ${sg(-T * dS / 1000)}`, xT + 16, (yH + yG) / 2, C.TS, 'left', 11);
+  pill(`ΔG° ${sg(gT)} kJ`, right ? xT + 16 : xT - 16, yG + (yG > k.y + k.h - 16 ? -14 : yG < k.y + 16 ? 14 : 0), col, right ? 'left' : 'right');
+  if (tcPill) pill(tcPill[0], tcPill[1], tcPill[2], C.G);
+  pill(`T = ${fT(T)} K · ${fC(T)} °C`, xT, k.y + 12, C.fg);
+}
+
+/* view 2: G against the extent of reaction */
+function layoutB() {
+  const n = CW < 760, l = n ? 50 : 74, r = n ? 18 : 40, t = 132;
+  const ch = clamp(CH * 0.21, 84, 150), cy = CH - 14 - 26 - ch;
+  return {k: {x: l, y: t, w: Math.max(60, CW - l - r), h: Math.max(60, cy - 24 - 50 - t)}, c: {x: l, y: cy, w: Math.max(60, CW - l - r), h: ch}};
+}
+function drawB() {
+  const {k, c} = layoutB(), s = stateB(), {r, T, P, xi, G0, dG, xe} = s;
+  const nr = r.r.reduce((t, q) => t + q[0], 0), np = r.p.reduce((t, q) => t + q[0], 0), lnP = Math.log(P), one = Math.abs(lnP) < 0.005;
+  const sep0 = s.RT * nr * lnP, sep1 = G0 + s.RT * np * lnP;   // reactants alone / products alone, unmixed, at P
+  const N = 300, pts = []; let lo = Math.min(sep0, sep1), hi = Math.max(sep0, sep1);
+  for (let i = 0; i <= N; i++) { const x = i / N, y = Gmix(r, x, G0, T, P); pts.push([x, y]); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+  const span = Math.max(hi - lo, 0.6); lo -= span * 0.12; hi += span * 0.2;
+  const X = x => k.x + x * k.w, Y = v => k.y + (hi - v) / (hi - lo) * k.h, ex = X(xe);
+  // Q < K side and Q > K side
+  g.fillStyle = 'rgba(143,214,168,.05)'; g.fillRect(k.x, k.y, ex - k.x, k.h);
+  g.fillStyle = 'rgba(255,138,128,.045)'; g.fillRect(ex, k.y, k.x + k.w - ex, k.h);
+  // grid
+  const ys = niceStep(hi - lo, CH < 600 ? 4 : 5);
+  g.lineWidth = 1;
+  for (let v = Math.ceil(lo / ys) * ys; v <= hi + 1e-9; v += ys) { const y = Y(v); g.strokeStyle = Math.abs(v) < 1e-9 ? C.grid2 : C.grid; seg(k.x, y, k.x + k.w, y); txt(fTick(v, ys), k.x - 8, y, C.mut, 11, 500, 'right', 'middle', MONO); }
+  for (let i = 0; i <= 10; i++) { const x = X(i / 10); g.strokeStyle = C.grid; seg(x, k.y, x, k.y + k.h); if (i % 2 === 0 || CW >= 600) txt((i / 10).toFixed(1), x, k.y + k.h + 13, C.mut, 11, 500, 'center', 'middle', MONO); }
+  g.strokeStyle = C.axis; seg(k.x, k.y, k.x, k.y + k.h); seg(k.x, k.y + k.h, k.x + k.w, k.y + k.h);
+  const nm = list => list.map(([v, q]) => GL[q].t).join(' + ');
+  txt(`← all ${nm(r.r)}`, k.x, k.y + k.h + 32, C.mut, 11.5, 500, 'left');
+  txt(`all ${nm(r.p)} →`, k.x + k.w, k.y + k.h + 32, C.mut, 11.5, 500, 'right');
+  if (CW >= 600) txt('extent of reaction ξ', k.x + k.w / 2, k.y + k.h + 32, C.mut, 12);
+  g.save(); g.translate(k.x - (CW < 760 ? 36 : 52), k.y + k.h / 2); g.rotate(-Math.PI / 2); txt('G of the mixture (kJ)', 0, 0, C.mut, 12); g.restore();
+  g.save(); g.beginPath(); g.rect(k.x, k.y, k.w, k.h); g.clip();
+  // straight line: reactants and products kept apart, each at 1 bar
+  g.setLineDash([6, 5]); g.strokeStyle = 'rgba(138,147,161,.75)'; g.lineWidth = 1.5; seg(X(0), Y(sep0), X(1), Y(sep1)); g.setLineDash([]);
+  // the dip that mixing gives
+  g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.lineTo(X(1), Y(sep1)); g.lineTo(X(0), Y(sep0)); g.closePath();
+  g.fillStyle = 'rgba(255,210,122,.06)'; g.fill();
+  // G curve
+  g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)));
+  g.strokeStyle = C.G; g.lineWidth = 3.2; g.stroke();
+  // equilibrium
+  const ge = Gmix(r, xe, G0, T, P);
+  g.setLineDash([3, 4]); g.strokeStyle = 'rgba(255,210,122,.55)'; g.lineWidth = 1; seg(ex, k.y, ex, k.y + k.h); g.setLineDash([]);
+  g.restore();
+  // ΔG° bracket at the products end: the two ends of the kept-apart line differ by ΔG° only at 1 bar
+  if (one) {
+    const bx = X(1) - 10;
+    g.strokeStyle = 'rgba(227,230,235,.55)'; g.lineWidth = 1.2; seg(bx - 6, Y(0), bx + 4, Y(0)); seg(bx - 6, Y(G0), bx + 4, Y(G0)); seg(bx, Y(0), bx, Y(G0));
+    if (Math.abs(Y(G0) - Y(0)) > 14) txt(`ΔG° ${sg(G0)}`, bx - 8, (Y(0) + Y(G0)) / 2, C.fg, 11, 600, 'right', 'middle', MONO);
+    else txt(`ΔG° ${sg(G0)}`, bx - 8, Y(G0) - 10, C.fg, 11, 600, 'right', 'middle', MONO);
+  }
+  if (k.w > 340) txt(`reactants and products kept apart${one ? '' : `, each at ${fP(P)} bar`}`, X(0.5), Y((sep0 + sep1) / 2) - 12, 'rgba(138,147,161,.9)', 11, 500, 'center', 'middle');
+  g.beginPath(); g.arc(ex, Y(ge), 5.5, 0, 7); g.fillStyle = C.G; g.fill(); g.strokeStyle = C.bg; g.lineWidth = 2; g.stroke();
+  pill(`equilibrium · Q = K · ξ = ${xe.toFixed(3)}`, ex, Math.min(Y(ge) + 22, k.y + k.h - 12), C.G);
+  if (xe > 0.12) txt('Q < K → forward', X(Math.min(xe / 2, 0.25)), k.y + 14, 'rgba(143,214,168,.8)', 12, 600);
+  if (xe < 0.88) txt('Q > K → reverse', X(Math.max((1 + xe) / 2, 0.75)), k.y + 14, 'rgba(255,138,128,.75)', 12, 600);
+  // the mixture right now: tangent (slope ΔG) and which way it slides
+  const gx = Gmix(r, xi, G0, T, P), px = X(xi), py = Y(gx), col = s.k === 'eq' ? C.G : s.k === 'fwd' ? C.yes : C.no;
+  g.save(); g.beginPath(); g.rect(k.x, k.y, k.w, k.h); g.clip();
+  const h = 0.11, x1 = Math.max(0, xi - h), x2 = Math.min(1, xi + h);
+  g.strokeStyle = 'rgba(227,230,235,.9)'; g.lineWidth = 1.6; seg(X(x1), Y(gx + dG * (x1 - xi)), X(x2), Y(gx + dG * (x2 - xi)));
+  if (s.k !== 'eq') {
+    const dir = s.k === 'fwd' ? 1 : -1, end = xi + dir * Math.min(0.09, Math.abs(xe - xi)), seq = [];
+    for (let i = 0; i <= 16; i++) { const x = xi + (end - xi) * i / 16; seq.push([X(x), Y(Gmix(r, x, G0, T, P)) - 14]); }
+    if (Math.hypot(seq[16][0] - seq[0][0], seq[16][1] - seq[0][1]) > 10) {
+      g.strokeStyle = col; g.lineWidth = 2.4; g.beginPath(); seq.slice(0, 15).forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+      arrow(seq[13][0], seq[13][1], seq[16][0], seq[16][1], col, 2.4, 9);
+    }
+  }
+  g.restore();
+  g.beginPath(); g.arc(px, py, 7.5, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = C.bg; g.lineWidth = 2; g.stroke();
+  const lab = `slope = ΔG = ${sg(dG, 2)} kJ`, up = py - k.y > 60;
+  const al = px < k.x + 130 ? 'left' : px > k.x + k.w - 130 ? 'right' : 'center';
+  pill(lab, al === 'left' ? px + 12 : al === 'right' ? px - 12 : px, up ? py - 34 : py + 34, col, al);
+  drawFlask(c, s);
+}
+
+/* the flask: a few dozen molecules */
+let parts = [], pKey = '', pm = 0;
+function mk(sp, u, v, fresh) {
+  const a = Math.random() * 6.283, sp0 = 16 + Math.random() * 14;
+  return {s: sp, u: u ?? 0.04 + Math.random() * 0.92, v: v ?? 0.08 + Math.random() * 0.84, vx: Math.cos(a) * sp0, vy: Math.sin(a) * sp0, a: Math.random() * 6.283, va: (Math.random() - 0.5) * 1.6, f: fresh ? 1 : 0};
+}
+function buildParts() {
+  const r = rb(), m = Math.round(r.k * ST.b.xi); parts = [];
+  for (const [v, s] of r.r) for (let i = 0; i < v * (r.k - m); i++) parts.push(mk(s));
+  for (const [v, s] of r.p) for (let i = 0; i < v * m; i++) parts.push(mk(s));
+  pm = m; pKey = r.id;
+}
+function react(dir) {   // one reaction event, forward (+1) or back (−1), between neighbours
+  const r = rb(), from = dir > 0 ? r.r : r.p, to = dir > 0 ? r.p : r.r;
+  const pool = parts.filter(p => p.s === from[0][1]); if (!pool.length) return false;
+  const a = pool[Math.random() * pool.length | 0], used = [];
+  for (const [v, s] of from) {
+    const cand = parts.filter(p => p.s === s && !used.includes(p)).sort((p, q) => Math.hypot(p.u - a.u, p.v - a.v) - Math.hypot(q.u - a.u, q.v - a.v)).slice(0, v);
+    if (cand.length < v) return false;
+    used.push(...cand);
+  }
+  const cu = used.reduce((t, p) => t + p.u, 0) / used.length, cv2 = used.reduce((t, p) => t + p.v, 0) / used.length;
+  parts = parts.filter(p => !used.includes(p));
+  for (const [v, s] of to) for (let i = 0; i < v; i++) parts.push(mk(s, clamp(cu + (Math.random() - 0.5) * 0.05, 0.03, 0.97), clamp(cv2 + (Math.random() - 0.5) * 0.1, 0.06, 0.94), true));
+  return true;
+}
+function syncParts() {
+  const r = rb(), target = Math.round(r.k * ST.b.xi);
+  if (pKey !== r.id || !parts.length) { buildParts(); return; }
+  let guard = 400;
+  while (pm < target && guard--) { if (!react(1)) { buildParts(); return; } pm++; }
+  while (pm > target && guard--) { if (!react(-1)) { buildParts(); return; } pm--; }
+}
+function stepParts(dt, c) {
+  const sp = clamp(Math.sqrt(ST.b.T / 298), 0.6, 1.9);
+  for (const p of parts) {
+    p.u += p.vx * sp * dt / c.w; p.v += p.vy * sp * dt / c.h; p.a += p.va * dt; p.f = Math.max(0, p.f - dt * 1.6);
+    const mu = 9 / c.w, mv = 9 / c.h;
+    if (p.u < mu) { p.u = mu; p.vx = Math.abs(p.vx); } else if (p.u > 1 - mu) { p.u = 1 - mu; p.vx = -Math.abs(p.vx); }
+    if (p.v < mv) { p.v = mv; p.vy = Math.abs(p.vy); } else if (p.v > 1 - mv) { p.v = 1 - mv; p.vy = -Math.abs(p.vy); }
+  }
+}
+function glyph(sp, x, y, a, s) {
+  const ca = Math.cos(a), sa = Math.sin(a);
+  for (const [dx, dy, r, e] of GL[sp].at) {
+    g.beginPath(); g.arc(x + (dx * ca - dy * sa) * s, y + (dx * sa + dy * ca) * s, r * s, 0, 7);
+    g.fillStyle = EL[e]; g.fill(); g.lineWidth = 1; g.strokeStyle = 'rgba(10,13,18,.85)'; g.stroke();
+  }
+}
+function drawFlask(c, s) {
+  const {r, T, P, xi} = s, a = comp(r, xi);
+  rrect(c.x, c.y, c.w, c.h, 8); g.fillStyle = '#0d1118'; g.fill();
+  if (r.tint) { const q = a.find(q => q.s === r.tint[3]); g.fillStyle = `rgba(${r.tint[0]},${r.tint[1]},${r.tint[2]},${(0.34 * (q ? q.x : 0)).toFixed(3)})`; g.fill(); }
+  g.strokeStyle = '#2c3442'; g.lineWidth = 1; g.stroke();
+  const sc = clamp(Math.min(c.h / 96, c.w / 420), 0.85, 1.55);
+  g.save(); rrect(c.x, c.y, c.w, c.h, 8); g.clip();
+  for (const p of parts) {
+    const x = c.x + p.u * c.w, y = c.y + p.v * c.h;
+    if (p.f > 0) { g.beginPath(); g.arc(x, y, 11 * sc, 0, 7); g.fillStyle = `rgba(255,210,122,${(0.28 * p.f).toFixed(3)})`; g.fill(); }
+    glyph(p.s, x, y, p.a, sc);
+  }
+  g.restore();
+  txt('In the flask', c.x, c.y - 11, C.fg, 12, 600, 'left');
+  txt(`P = ${fP(P)} bar · T = ${fT(T)} K`, c.x + c.w, c.y - 11, C.mut, 11.5, 500, 'right', 'middle', MONO);
+  // key: mole fractions
+  let x = c.x + 4; const y = c.y + c.h + 15;
+  for (const q of a) {
+    if (x > c.x + c.w - 40) break;
+    glyph(q.s, x + 8, y, 0, 0.9);
+    g.font = `500 11.5px ${MONO}`; const s1 = c.w < 520 ? `${GL[q.s].t} ${q.x.toFixed(2)}` : `${GL[q.s].t}  x = ${q.x.toFixed(q.x > 0 && q.x < 0.001 ? 4 : 3)}`;
+    txt(s1, x + 22, y, C.fg, 11.5, 500, 'left', 'middle', MONO);
+    x += 22 + g.measureText(s1).width + (c.w < 520 ? 10 : 18);
+  }
+}
+
+/* ---------- panel: view 1 ---------- */
+function setNum(el, v, d) { if (document.activeElement !== el) { el.value = (+v.toFixed(d)).toString(); el.removeAttribute('aria-invalid'); } }
+function rangesA(force) {
+  const h = $('#gH'), s = $('#gS'), t = $('#gT');
+  if (force || document.activeElement !== h) { const m = Math.max(300, Math.ceil(Math.abs(ST.a.H) * 1.25 / 100) * 100); h.min = -m; h.max = m; }
+  if (force || document.activeElement !== s) { const m = Math.max(300, Math.ceil(Math.abs(ST.a.S) * 1.25 / 100) * 100); s.min = -m; s.max = m; }
+  if (!drag) t.max = axisA().t;
+}
+function renderA() {
+  const r = rxA(), {H: dH, S: dS, T} = ST.a, gT = gA(T), c = caseA(dH, dS), TS = T * dS / 1000;
+  const col = Math.abs(gT) < TOL ? C.G : gT < 0 ? C.yes : C.no;
+  document.querySelectorAll('#gRxA button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.r === ST.a.rx)));
+  $('#gRxNote').innerHTML = r ? r.note : 'Your own reaction: type ΔH° and ΔS°, drag the sliders, or drag the dot on the sign map below.';
+  rangesA();
+  $('#gH').value = dH; $('#gS').value = dS; $('#gT').value = T;
+  setNum($('#gHn'), dH, 2); setNum($('#gSn'), dS, 1); setNum($('#gTn'), T, 2);
+  $('#gTC').textContent = `${fC(T)} °C`;
+  $('#gParts').checked = ST.a.parts;
+  const tcBtn = $('#gTcBtn'); tcBtn.disabled = !(c.tc && c.tc <= 5000);
+  tcBtn.textContent = c.tc ? `Where ΔG° = 0 (${Math.round(c.tc)} K)` : 'Where ΔG° = 0';
+  // HUD
+  $('#gTitle').innerHTML = r ? r.eq : 'Your own reaction';
+  $('#gSub').innerHTML = `ΔH° <b>${sg(dH)}</b> kJ/mol · ΔS° <b>${sg(dS)}</b> J/mol·K`;
+  const chip = $('#gChip');
+  chip.textContent = Math.abs(gT) < TOL ? `ΔG° = 0 at ${fT(T)} K · equilibrium` : `${gT < 0 ? 'Spontaneous' : 'Not spontaneous'} at ${fT(T)} K`;
+  chip.style.color = col;
+  $('#gLegend').innerHTML = `<span><i class="gln" style="background:${C.G}"></i>ΔG° = ΔH° − TΔS°</span>` + (ST.a.parts ? `<span><i class="gdash" style="--c:${C.H}"></i>ΔH°</span><span><i class="gdash" style="--c:${C.TS}"></i>−TΔS°</span>` : '');
+  renderMap(); renderLed();
+  $('#gCase').innerHTML = `<b>${CASE[c.k][0]}.</b> ${CASE[c.k][1]}${c.tc ? ` = <b>${Math.round(c.tc)} K</b> (${fC(c.tc)} °C).` : ''}`;
+  // readout
+  $('#gAtH').textContent = `At ${fT(T)} K (${fC(T)} °C)`;
+  const verdict = Math.abs(gT) < TOL ? (r && r.ph ? `ΔG° = 0: ${r.ph.a} coexist` : 'ΔG° = 0: at equilibrium under standard conditions')
+    : gT < 0 ? 'Spontaneous as written, under standard conditions' : 'Not spontaneous as written — the reverse reaction is';
+  const rows = [
+    ['ΔG°', `<span style="color:${col}">${sg(gT)} kJ/mol</span><small>${verdict}</small>`],
+    ['Bigger term', Math.abs(dH) >= Math.abs(TS) ? `Enthalpy<small>|ΔH°| = ${f1(Math.abs(dH))} kJ is bigger than |TΔS°| = ${f1(Math.abs(TS))} kJ, so ΔG° has the sign of ΔH°</small>` : `Entropy<small>|TΔS°| = ${f1(Math.abs(TS))} kJ is bigger than |ΔH°| = ${f1(Math.abs(dH))} kJ, so ΔG° has the sign of −TΔS°</small>`],
+    ['ΔG° = 0 at', c.tc ? `${Math.round(c.tc)} K (${fC(c.tc)} °C)<small>T = ΔH°/ΔS° — ${c.k === 'cold' ? 'spontaneous below it' : 'spontaneous above it'}</small>` : `Never<small>ΔH° and −TΔS° have the same sign at every temperature</small>`]
+  ];
+  if (!hasK(r)) rows.push(['K', `—<small>Only pure solids and liquids take part, so there is no K: ${c.tc ? `the two forms coexist only at ${Math.round(c.tc)} K` : 'one form is always the stable one'}.</small>`]);
+  else if (T >= 1) rows.push(['K', `${sciL(-gT * 1000 / (R * T * LN10))}<small>${r && r.K ? r.K + ', ' : ''}from K = e<sup>−ΔG°/RT</sup></small>`]);
+  $('#gReadA').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('#gCalcA').innerHTML = calcA();
+  // data table
+  $('#gDataSec').hidden = !(r && r.r);
+  if (r && r.r) {
+    const row = ([v, k]) => `<tr><td>${v > 1 ? v + ' ' : ''}${SP[k][0]}</td><td>${f1(SP[k][1])}</td><td>${f1(SP[k][3])}</td><td>${f1(SP[k][2])}</td></tr>`;
+    $('#gData').innerHTML = `<thead><tr><th></th><th>ΔH°<sub>f</sub><br><small>kJ/mol</small></th><th>S°<br><small>J/mol·K</small></th><th>ΔG°<sub>f</sub><br><small>kJ/mol</small></th></tr></thead><tbody>` +
+      `<tr class="gh"><td colspan="4">Reactants</td></tr>${r.r.map(row).join('')}<tr class="gh"><td colspan="4">Products</td></tr>${r.p.map(row).join('')}</tbody>`;
+  }
+  $('#gHowA').innerHTML = '<b>How to read it.</b> ΔG° = ΔH° − TΔS° is a straight line against temperature: it starts at ΔH° when T = 0 and its slope is −ΔS°. Below the ΔG° = 0 line (green) the reaction is spontaneous as written; above it (red) the reverse is. The dashed lines are its two parts: ΔH° is the same at every temperature, while −TΔS° grows with T — so when it is hot enough, entropy has the last word. Where the line crosses zero, T = ΔH°/ΔS°, the two drives balance.';
+}
+function calcA() {
+  const r = rxA(), {H: dH, S: dS, T} = ST.a, TS = T * dS / 1000, gT = dH - TS, c = caseA(dH, dS), L = [];
+  const eqn = s => `<span class="eq">${s}</span>`, sp = (s, cls = '') => `<span${cls ? ` class="${cls}"` : ''}>${s}</span>`;
+  const terms = (list, i) => list.map(([v, k], j) => { const s = f1(SP[k][i]); return v > 1 ? `${v}${'(' + s + ')'}` : (j && s[0] === MINUS ? `(${s})` : s); }).join(' + ');
+  if (r && r.r) {
+    L.push(sp('<i>ΔH°</i> = Σ<i>n</i>ΔH°<sub>f</sub>(products) − Σ<i>n</i>ΔH°<sub>f</sub>(reactants)'));
+    L.push(eqn(`= [${terms(r.p, 1)}] − [${terms(r.r, 1)}]`), eqn(`= <b>${sg(dH)} kJ</b>`));
+    L.push(sp('<i>ΔS°</i> = Σ<i>n</i>S°(products) − Σ<i>n</i>S°(reactants)', 'gap'));
+    L.push(eqn(`= [${terms(r.p, 3)}] − [${terms(r.r, 3)}]`), eqn(`= <b>${sg(dS)} J/K</b> = ${sg(dS / 1000, 4)} kJ/K`));
+    L.push('<small>Turn J into kJ (÷ 1000) before putting ΔS° next to ΔH° — the commonest slip.</small>');
+  } else if (r && r.ph) {
+    L.push(sp(`At the ${r.ph.what}, ${fT(r.ph.T)} K, ${r.ph.a} coexist, so ΔG = 0 and ΔS = ΔH/T:`));
+    L.push(eqn(`<i>ΔS</i> = ${fJ(dH * 1000)} J / ${fT(r.ph.T)} K = <b>${sg(dS)} J/K</b> = ${sg(dS / 1000, 4)} kJ/K`));
+  }
+  L.push(sp('<i>ΔG°</i> = <i>ΔH°</i> − <i>T</i>ΔS°', L.length ? 'gap' : ''));
+  L.push(eqn(`= ${f1(dH, 2)} kJ − (${fT(T)} K)(${f1(dS / 1000, 4)} kJ/K)`));
+  L.push(eqn(`= ${f1(dH, 2)} kJ ${TS >= 0 ? MINUS : '+'} ${f1(Math.abs(TS), 2)} kJ = <b>${sg(gT, 2)} kJ</b>`));
+  L.push(`<small>${Math.abs(gT) < TOL ? 'Zero: neither direction is favoured.' : gT < 0 ? 'Negative: spontaneous as written.' : 'Positive: not spontaneous as written; the reverse is.'}</small>`);
+  if (c.tc) {
+    L.push(sp('ΔG° = 0 when <i>T</i> = ΔH°/ΔS°', 'gap'));
+    L.push(eqn(`= (${f1(dH, 2)} kJ) / (${f1(dS / 1000, 4)} kJ/K) = <b>${f1(c.tc, 0)} K</b> (${fC(c.tc)} °C)`));
+    L.push(`<small>${c.k === 'cold' ? 'Below this temperature ΔG° < 0.' : 'Above this temperature ΔG° < 0.'}</small>`);
+  } else L.push(`<small class="gap">No temperature makes ΔG° = 0: ΔH° and −TΔS° have the same sign.</small>`);
+  if (hasK(r) && T >= 1) {
+    const x = -gT * 1000 / (R * T);
+    L.push(sp('<i>K</i> = e<sup>−ΔG°/RT</sup>', 'gap'));
+    L.push(eqn(`= e<sup>−(${fJ(gT * 1000)} J) / ((8.314 J/K)(${fT(T)} K))</sup> = e<sup>${f1(x, 2)}</sup> = <b>${sciL(x / LN10)}</b>`));
+  }
+  if (r && r.r) {
+    const back = dH - 298.15 * dS / 1000;
+    L.push(sp('Check at 25 °C with ΔG°<sub>f</sub> values:', 'gap'));
+    L.push(eqn(`ΔG° = [${terms(r.p, 2)}] − [${terms(r.r, 2)}] = <b>${sg(r.G298)} kJ</b>`));
+    L.push(`<small>ΔH° − (298.15 K)ΔS° = ${sg(back)} kJ — ${Math.abs(back - r.G298) <= 0.3 ? 'the same to rounding' : 'close; the tables are rounded'}.</small>`);
+  }
+  return L.join('');
+}
+let mapR = null, mapDrag = false;
+function renderMap() {
+  const svg = $('#gMap'), {H: dH, S: dS, T} = ST.a;
+  if (!mapDrag || !mapR) mapR = {x: Math.max(100, Math.ceil(Math.abs(dH) * 1.3 / 50) * 50), y: Math.max(100, Math.ceil(Math.abs(dS) * 1.3 / 50) * 50)};
+  const L = 36, Rr = 334, Tp = 8, B = 198, cx = (L + Rr) / 2, cy = (Tp + B) / 2;
+  const px = h => cx + h / mapR.x * (Rr - L) / 2, py = s => cy - s / mapR.y * (B - Tp) / 2;
+  const t = Math.max(T, 0.5), sL = -1000 * mapR.x / t, sR = 1000 * mapR.x / t;
+  const cl = v => clamp(v, -1e5, 1e5), on = dH - T * dS / 1000;
+  const col = Math.abs(on) < TOL ? C.G : on < 0 ? C.yes : C.no;
+  const q = (x, y, a, s1, s2) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="9.5" fill="#8A93A1">${s1}</text><text x="${x}" y="${y + 12}" text-anchor="${a}" font-size="10" font-weight="600" fill="#C3CAD6">${s2}</text>`;
+  // label the ΔG = 0 line on the half away from the dot: on its steep part, or where it leaves the box
+  const lt = `ΔG° = 0 at ${fT(T)} K`, up = dH < 0;
+  const yL = up ? Tp + 46 : B - 46, hL = (cy - yL) / ((B - Tp) / 2) * mapR.y * t / 1000;
+  const lineLab = Math.abs(hL) < mapR.x * 0.55
+    ? `<text x="${px(hL) + 7}" y="${yL}" font-size="10" fill="${C.G}" text-anchor="start" dominant-baseline="middle">${lt}</text>`
+    : up ? `<text x="${Rr - 6}" y="${clamp(py(sR) - 8, Tp + 40, B - 40)}" font-size="10" fill="${C.G}" text-anchor="end">${lt}</text>`
+         : `<text x="${L + 6}" y="${clamp(py(sL) + 16, Tp + 40, B - 40)}" font-size="10" fill="${C.G}" text-anchor="start">${lt}</text>`;
+  svg.innerHTML = `<defs><clipPath id="gMapClip"><rect x="${L}" y="${Tp}" width="${Rr - L}" height="${B - Tp}"/></clipPath></defs>
+    <rect x="${L}" y="${Tp}" width="${Rr - L}" height="${B - Tp}" fill="rgba(255,138,128,.07)" stroke="#252C37"/>
+    <g clip-path="url(#gMapClip)">
+      <polygon points="${px(-mapR.x)},${cl(py(sL))} ${px(mapR.x)},${cl(py(sR))} ${px(mapR.x)},${Tp - 2000} ${px(-mapR.x)},${Tp - 2000}" fill="rgba(143,214,168,.13)"/>
+      <line x1="${px(-mapR.x)}" y1="${cl(py(sL))}" x2="${px(mapR.x)}" y2="${cl(py(sR))}" stroke="${C.G}" stroke-width="1.6" stroke-dasharray="5 4"/>
+    </g>
+    <line x1="${L}" y1="${cy}" x2="${Rr}" y2="${cy}" stroke="#5b6577"/><line x1="${cx}" y1="${Tp}" x2="${cx}" y2="${B}" stroke="#5b6577"/>
+    ${q(L + 6, Tp + 13, 'start', 'ΔH° < 0, ΔS° > 0', 'spontaneous at all T')}
+    ${q(Rr - 6, Tp + 13, 'end', 'ΔH° > 0, ΔS° > 0', 'spontaneous when hot')}
+    ${q(L + 6, B - 18, 'start', 'ΔH° < 0, ΔS° < 0', 'spontaneous when cold')}
+    ${q(Rr - 6, B - 18, 'end', 'ΔH° > 0, ΔS° < 0', 'never spontaneous')}
+    ${lineLab}
+    <text x="${L}" y="${B + 13}" font-size="10" fill="#8A93A1" text-anchor="start">${neg(-mapR.x)}</text>
+    <text x="${cx}" y="${B + 13}" font-size="10" fill="#8A93A1" text-anchor="middle">0</text>
+    <text x="${Rr}" y="${B + 13}" font-size="10" fill="#8A93A1" text-anchor="end">+${mapR.x}</text>
+    <text x="${cx}" y="${B + 28}" font-size="10.5" fill="#C3CAD6" text-anchor="middle">ΔH° (kJ/mol) →</text>
+    <text x="${L - 5}" y="${Tp + 4}" font-size="10" fill="#8A93A1" text-anchor="end" dominant-baseline="hanging">+${mapR.y}</text>
+    <text x="${L - 5}" y="${cy}" font-size="10" fill="#8A93A1" text-anchor="end" dominant-baseline="middle">0</text>
+    <text x="${L - 5}" y="${B}" font-size="10" fill="#8A93A1" text-anchor="end">${neg(-mapR.y)}</text>
+    <text transform="translate(9 ${cy}) rotate(-90)" font-size="10.5" fill="#C3CAD6" text-anchor="middle" dominant-baseline="middle">ΔS° (J/mol·K) →</text>
+    <circle cx="${clamp(px(dH), L, Rr)}" cy="${clamp(py(dS), Tp, B)}" r="7" fill="${col}" stroke="#0A0D12" stroke-width="2"/>`;
+}
+function renderLed() {
+  const {H: dH, S: dS, T} = ST.a, mTS = -T * dS / 1000, gT = dH + mTS;
+  const m = Math.max(Math.abs(dH), Math.abs(gT), Math.abs(mTS) / 2, 0.01), z = 178, w = 104;
+  const X = v => z + v / m * w;
+  const col = Math.abs(gT) < TOL ? C.G : gT < 0 ? C.yes : C.no;
+  const bar = (y, a, b, c) => { const x1 = Math.min(X(a), X(b)), x2 = Math.max(X(a), X(b)); return `<rect x="${x1}" y="${y}" width="${Math.max(1.5, x2 - x1)}" height="18" rx="3" fill="${c}"/>`; };
+  const row = (y, name, val, c) => `<text x="4" y="${y + 13}" font-size="12" fill="${c}" font-weight="600">${name}</text><text x="336" y="${y + 13}" font-size="12" fill="${c}" text-anchor="end" font-weight="600">${sg(val)}</text>`;
+  $('#gLed').innerHTML = `<line x1="${z}" y1="2" x2="${z}" y2="104" stroke="#5b6577"/>
+    ${bar(6, 0, dH, C.H)}${row(6, 'ΔH°', dH, C.H)}
+    <line x1="${X(dH)}" y1="24" x2="${X(dH)}" y2="38" stroke="#8A93A1" stroke-dasharray="2 2"/>
+    ${bar(38, dH, gT, C.TS)}${row(38, '−TΔS°', mTS, C.TS)}
+    <line x1="${X(gT)}" y1="56" x2="${X(gT)}" y2="76" stroke="#8A93A1" stroke-dasharray="2 2"/>
+    <line x1="4" y1="70" x2="336" y2="70" stroke="#252C37"/>
+    ${bar(80, 0, gT, col)}${row(80, 'ΔG°', gT, col)}`;
+}
+
+/* ---------- panel: view 2 ---------- */
+let lastB = 0;
+function renderB(light) {
+  const s = stateB(), {r, T, P, xi, G0, RT, lq, dG, xe, lK} = s;
+  const col = s.k === 'eq' ? C.G : s.k === 'fwd' ? C.yes : C.no;
+  const names = list => list.map(([v, q]) => GL[q].h).join(' and ');
+  $('#gTitle').innerHTML = r.eq;
+  $('#gSub').innerHTML = `ΔG° <b>${sg(G0, 2)}</b> kJ/mol · K <b>${sciL(lK)}</b> · Q <b>${sciL(lq / LN10)}</b>`;
+  const chip = $('#gChip');
+  chip.textContent = s.k === 'eq' ? 'Q = K · at equilibrium' : s.k === 'fwd' ? 'Q < K · ΔG < 0 · goes forward' : 'Q > K · ΔG > 0 · goes in reverse';
+  chip.style.color = col;
+  $('#gXi').value = xi; $('#gXiOut').textContent = `ξ = ${xi.toFixed(3)}`;
+  const run = ST.b.run ? 'Stop' : 'Let it react';
+  $('#gRun').textContent = run; $('#gRun2').textContent = run;
+  const qx = qExpr(r);
+  const at = comp(r, xe);
+  $('#gReadB').innerHTML = [
+    ['Q now', `${sciL(lq / LN10)}<small>${qx}</small>`],
+    ['K', `${sciL(lK)}<small>K = e<sup>−ΔG°/RT</sup> at ${fT(T)} K</small>`],
+    ['ΔG now', `<span style="color:${col}">${sg(dG, 2)} kJ/mol</span><small>ΔG = ΔG° + RT ln Q — the slope of the curve at the dot</small>`],
+    ['Direction', s.k === 'eq' ? `<span style="color:${col}">At equilibrium</span><small>Q = K and ΔG = 0. Nothing changes overall, though molecules still react both ways at equal rates.</small>`
+      : s.k === 'fwd' ? `<span style="color:${col}">Forward →</span><small>Q < K, so ΔG < 0: more ${names(r.p)} forms until Q = K.</small>`
+      : `<span style="color:${col}">← Reverse</span><small>Q > K, so ΔG > 0: ${names(r.p)} turns back into ${names(r.r)} until Q = K.</small>`],
+    ['At equilibrium', `ξ = ${xe.toFixed(3)}<small>${at.map(q => `x(${GL[q.s].h}) = ${q.x < 0.001 && q.x > 0 ? sci(q.x, 2) : q.x.toFixed(3)}`).join(', ')}</small>`]
+  ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('#gCalcB').innerHTML = calcB(s);
+  if (light) return;
+  document.querySelectorAll('#gRxB button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.r === ST.b.rx)));
+  $('#gRxNoteB').innerHTML = r.note;
+  $('#gG0Row').hidden = !r.custom;
+  $('#gG0').value = ST.b.g0; setNum($('#gG0n'), ST.b.g0, 2);
+  $('#gG0line').hidden = !!r.custom;
+  if (!r.custom) $('#gG0line').innerHTML = `ΔG° follows from the temperature: ΔG° = ΔH° − TΔS° = ${f1(r.H)} kJ − (${fT(T)} K)(${f1(r.S / 1000, 4)} kJ/K) = <b style="color:var(--fg)">${sg(G0, 2)} kJ/mol</b>`;
+  $('#gTb').value = T; setNum($('#gTbn'), T, 2); $('#gTbC').textContent = `${fC(T)} °C`;
+  $('#gP').value = Math.log10(P); setNum($('#gPn'), P, 3);
+  $('#gTry').innerHTML = r.dn === 0
+    ? 'Try: press <b>Let it react</b>, then change the temperature — the valley moves and the mixture rolls to the new bottom. Pressure does nothing here: the same number of gas molecules on each side.'
+    : `Try: press <b>Let it react</b>, then change the temperature or pressure — the valley moves and the mixture rolls to the new bottom (Le Chatelier). ${r.dn < 0 ? 'Higher pressure favours the side with fewer gas molecules: the products.' : 'Higher pressure favours the side with fewer gas molecules: the reactants.'}`;
+  renderKc();
+  $('#gHowB').innerHTML = '<b>How it works.</b> The curve is the free energy of the whole mixture as the reaction goes from all reactants (left) to all products (right). Its ends differ by ΔG°, but in between it dips below the straight line, because mixing products with reactants raises the entropy. The bottom of that valley is equilibrium. Anywhere else the slope is ΔG = ΔG° + RT ln Q: negative to the left of the bottom (Q < K, the reaction runs forward), positive to the right (Q > K, it runs back). At the bottom the slope is zero, so 0 = ΔG° + RT ln K, which is where <b>ΔG° = −RT ln K</b> comes from. ΔG° tells you where the valley is; ΔG tells you which way this mixture will move.';
+}
+function qExpr(r) {
+  const t = ([v, s]) => `<i>P</i><sub>${GL[s].t}</sub>${v > 1 ? `<sup>${v}</sup>` : ''}`;
+  return `<i>Q</i> = ${r.p.map(t).join('')} / ${r.r.length > 1 ? r.r.map(t).join('') : t(r.r[0])}`;
+}
+function calcB(s) {
+  const {r, T, P, xi, G0, RT, lq, dG, lK} = s, L = [];
+  const eqn = x => `<span class="eq">${x}</span>`, sp = (x, cls = '') => `<span${cls ? ` class="${cls}"` : ''}>${x}</span>`;
+  if (r.custom) L.push(sp(`<i>ΔG°</i> = <b>${sg(G0, 2)} kJ</b> (set with the slider)`));
+  else {
+    L.push(sp('<i>ΔG°</i> = <i>ΔH°</i> − <i>T</i>ΔS°'));
+    L.push(eqn(`= ${f1(r.H)} kJ − (${fT(T)} K)(${f1(r.S / 1000, 4)} kJ/K) = <b>${sg(G0, 2)} kJ</b>`));
+  }
+  const x = -G0 * 1000 / (R * T);
+  L.push(sp('<i>K</i> = e<sup>−ΔG°/RT</sup>', 'gap'));
+  L.push(eqn(`= e<sup>−(${fJ(G0 * 1000)} J) / ((8.314 J/K)(${fT(T)} K))</sup> = e<sup>${f1(x, 2)}</sup> = <b>${sciL(lK)}</b>`));
+  const a = comp(r, xi), pp = q => q.x * P, fpp = v => v < 0.001 ? sci(v, 3) : plain(v, 3);
+  L.push(sp(`Right now (ξ = ${xi.toFixed(3)}, total ${fP(P)} bar), partial pressure = <i>x</i> × <i>P</i>:`, 'gap'));
+  for (const q of a) L.push(eqn(`${GL[q.s].h}: <i>x</i> = ${q.x < 0.001 ? sci(q.x, 3) : q.x.toFixed(3)} → <i>P</i> = ${fpp(pp(q))} bar`));
+  const sub = list => list.map(([v, sp2]) => { const q = a.find(z => z.s === sp2); return `(${fpp(pp(q))})${v > 1 ? `<sup>${v}</sup>` : ''}`; }).join('');
+  L.push(sp(`${qExpr(r)}`, 'gap'));
+  L.push(eqn(`= ${sub(r.p)} / ${sub(r.r)} = <b>${sciL(lq / LN10)}</b>`));
+  L.push(sp('<i>ΔG</i> = <i>ΔG°</i> + <i>RT</i> ln <i>Q</i>', 'gap'));
+  L.push(eqn(`= ${f1(G0, 2)} kJ + (0.008314 kJ/K)(${fT(T)} K) ln(${sciL(lq / LN10)})`));
+  L.push(eqn(`= ${f1(G0, 2)} kJ ${RT * lq >= 0 ? '+' : MINUS} ${f1(Math.abs(RT * lq), 2)} kJ = <b>${sg(dG, 2)} kJ</b>`));
+  L.push(`<small>${s.k === 'eq' ? 'Q = K and ΔG = 0: at equilibrium.' : s.k === 'fwd' ? 'Q < K and ΔG < 0: the reaction goes forward.' : 'Q > K and ΔG > 0: the reaction goes in reverse.'}</small>`);
+  return L.join('');
+}
+function renderKc() {
+  const T = ST.b.T, G0 = G0b(), RT = R * T / 1000, sl = 1 / (RT * LN10);
+  const xr = Math.max(30, Math.ceil(Math.abs(G0) * 1.15 / 10) * 10), yr = xr * sl;
+  const L = 46, Rr = 330, Tp = 10, B = 176, cx = (L + Rr) / 2, cy = (Tp + B) / 2;
+  const px = v => cx + v / xr * (Rr - L) / 2, py = l => cy - l / yr * (B - Tp) / 2;
+  const ys = Math.max(1, Math.ceil(yr / 4)), lk = -G0 * sl;
+  let grid = '';
+  for (let v = -xr; v <= xr; v += 10) grid += `<line x1="${px(v)}" y1="${Tp}" x2="${px(v)}" y2="${B}" stroke="#1c222c"/>` + ((v / 10) % (xr > 40 ? 2 : 1) === 0 ? `<text x="${px(v)}" y="${B + 13}" font-size="10" fill="#8A93A1" text-anchor="middle">${neg(v)}</text>` : '');
+  for (let l = -Math.floor(yr / ys) * ys; l <= yr; l += ys) grid += `<line x1="${L}" y1="${py(l)}" x2="${Rr}" y2="${py(l)}" stroke="#1c222c"/><text x="${L - 5}" y="${py(l)}" font-size="10" fill="#8A93A1" text-anchor="end" dominant-baseline="middle">${l === 0 ? '1' : '10' + supU(l)}</text>`;
+  const ptx = px(G0), pty = py(lk);
+  $('#gKc').innerHTML = `<rect x="${L}" y="${Tp}" width="${(Rr - L) / 2}" height="${B - Tp}" fill="rgba(143,214,168,.07)"/><rect x="${cx}" y="${Tp}" width="${(Rr - L) / 2}" height="${B - Tp}" fill="rgba(255,138,128,.06)"/>
+    ${grid}
+    <line x1="${L}" y1="${cy}" x2="${Rr}" y2="${cy}" stroke="#5b6577"/><line x1="${cx}" y1="${Tp}" x2="${cx}" y2="${B}" stroke="#5b6577"/>
+    <line x1="${px(-xr)}" y1="${py(xr * sl)}" x2="${px(xr)}" y2="${py(-xr * sl)}" stroke="${C.G}" stroke-width="2.4"/>
+    <text x="${L + 6}" y="${B - 8}" font-size="10" fill="rgba(143,214,168,.9)">ΔG° &lt; 0 · K &gt; 1 · products favoured</text>
+    <text x="${Rr - 6}" y="${Tp + 12}" font-size="10" fill="rgba(255,138,128,.85)" text-anchor="end">ΔG° &gt; 0 · K &lt; 1 · reactants favoured</text>
+    <line x1="${ptx}" y1="${pty}" x2="${ptx}" y2="${cy}" stroke="#E3E6EB" stroke-dasharray="2 3" opacity=".6"/><line x1="${ptx}" y1="${pty}" x2="${cx}" y2="${pty}" stroke="#E3E6EB" stroke-dasharray="2 3" opacity=".6"/>
+    <circle cx="${ptx}" cy="${pty}" r="6" fill="${C.G}" stroke="#0A0D12" stroke-width="2"/>
+    <text x="${cx}" y="${B + 28}" font-size="10.5" fill="#C3CAD6" text-anchor="middle">ΔG° (kJ/mol) →</text>
+    <text transform="translate(10 ${cy}) rotate(-90)" font-size="10.5" fill="#C3CAD6" text-anchor="middle" dominant-baseline="middle">K (log scale)</text>`;
+  const per = RT * LN10, e1 = -G0 * 1000 / F, e2 = e1 / 2;
+  $('#gKnote').innerHTML = `At ${fT(T)} K every <b>${f1(per, 2)} kJ/mol</b> of ΔG° (that is 2.303<i>RT</i>) changes K tenfold. The same fact in three ways: ΔG° &lt; 0 ⇔ K &gt; 1 ⇔ E° &gt; 0 for a redox reaction, since ΔG° = −<i>nFE</i>°. This ΔG° (${sg(G0, 2)} kJ/mol) would mean E° = ${sg(e1, 3)} V with <i>n</i> = 1, or ${sg(e2, 3)} V with <i>n</i> = 2.`;
+}
+
+/* ---------- mode ---------- */
+function renderMode() {
+  $('#gApp').dataset.m = ST.m;
+  document.querySelectorAll('#gMode button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.m === ST.m)));
+  $('#gTP').hidden = ST.m !== 't'; $('#gQP').hidden = ST.m !== 'q'; $('#gHud').hidden = ST.m !== 'q';
+  $('#gLegend').parentNode.hidden = ST.m !== 't';
+  if (ST.m === 't') renderA(); else { renderB(); syncParts(); }
+}
+function update() { save(); if (ST.m === 't') renderA(); else renderB(); dirty = true; }
+
+/* ---------- animation ---------- */
+function frame(now) {
+  raf = 0;
+  if ($('#gApp').hidden) return;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0)); last = now;
+  if (ST.m === 'q') {
+    if (ST.b.run) {
+      const xe = xiEq(), nx = ST.b.xi + (xe - ST.b.xi) * (1 - Math.exp(-dt / 0.35));
+      if (Math.abs(xe - nx) < 5e-4 || calm) { ST.b.xi = xe; ST.b.run = false; save(); renderB(true); }
+      else { ST.b.xi = nx; if (now - lastB > 90) { lastB = now; renderB(true); } }
+    }
+    syncParts();
+    if (!calm) stepParts(dt, layoutB().c);
+    dirty = true;
+  }
+  if (dirty) { draw(); dirty = false; }
+  raf = requestAnimationFrame(frame);
+}
+
+/* ---------- events ---------- */
+function setA(o, custom) {
+  Object.assign(ST.a, o);
+  if (custom && ST.a.rx !== 'custom') ST.a.rx = 'custom';
+  update();
+}
+function bindNum(numEl, apply) {
+  numEl.addEventListener('input', () => { const v = parseFloat(numEl.value); if (!isFinite(v)) { numEl.setAttribute('aria-invalid', 'true'); return; } numEl.removeAttribute('aria-invalid'); apply(v); });
+  numEl.addEventListener('change', () => { numEl.blur(); if (ST.m === 't') renderA(); else renderB(); });
+}
+function eventPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function bind() {
+  cv = $('#gCanvas'); g = cv.getContext('2d'); cv.tabIndex = 0;
+  // presets
+  $('#gRxA').innerHTML = RA.map(r => `<button type="button" role="radio" data-r="${r.id}" style="--c:${r.c}"><i></i>${r.nm}<small>${shortCase(r.H, r.S)}</small></button>`).join('') +
+    `<button type="button" role="radio" data-r="custom" style="--c:#8A93A1"><i></i>Your own<small>type ΔH° and ΔS°</small></button>`;
+  $('#gRxB').innerHTML = RB.map(r => `<button type="button" role="radio" data-r="${r.id}" style="--c:${r.c}"><i></i>${r.nm}<small>${r.custom ? 'any ΔG°' : `ΔH° ${sg(r.H)} · ΔS° ${sg(r.S)}`}</small></button>`).join('');
+  $('#gMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST.m = b.dataset.m; ST.b.run = false; save(); renderMode(); dirty = true; });
+  $('#gRxA').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.r === 'custom') { ST.a.rx = 'custom'; rangesA(true); update(); return; }
+    const r = RA.find(q => q.id === b.dataset.r); ST.a.rx = r.id; ST.a.H = r.H; ST.a.S = r.S; ST.a.T = 298.15; axA = null;
+    rangesA(true); update();
+  });
+  $('#gRxB').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const r = RB.find(q => q.id === b.dataset.r); ST.b.rx = r.id; ST.b.T = r.T0; ST.b.P = r.P0; ST.b.xi = 0.02; ST.b.run = false;
+    buildParts(); update(); renderB();
+  });
+  // view 1 inputs
+  $('#gH').addEventListener('input', e => setA({H: +e.target.value}, true));
+  $('#gS').addEventListener('input', e => setA({S: +e.target.value}, true));
+  $('#gT').addEventListener('input', e => setA({T: Math.round(+e.target.value)}));
+  $('#gH').addEventListener('change', () => { rangesA(true); renderA(); });
+  $('#gS').addEventListener('change', () => { rangesA(true); renderA(); });
+  bindNum($('#gHn'), v => { setA({H: clamp(v, -5000, 5000)}, true); rangesA(true); $('#gH').value = ST.a.H; });
+  bindNum($('#gSn'), v => { setA({S: clamp(v, -5000, 5000)}, true); rangesA(true); $('#gS').value = ST.a.S; });
+  bindNum($('#gTn'), v => setA({T: clamp(v, 0, 5000)}));
+  $('#gParts').addEventListener('change', e => setA({parts: e.target.checked}));
+  $('#gTq').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.t === 'tc') { const c = caseA(ST.a.H, ST.a.S); if (c.tc) setA({T: Math.round(c.tc * 100) / 100}); }
+    else setA({T: +b.dataset.t});
+  });
+  // the sign map
+  const map = $('#gMap');
+  map.tabIndex = 0;
+  const fromMap = e => {
+    const pt = map.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(map.getScreenCTM().inverse());
+    const L = 36, Rr = 334, Tp = 8, B = 198, cx = (L + Rr) / 2, cy = (Tp + B) / 2;
+    const h = clamp((p.x - cx) / ((Rr - L) / 2), -1, 1) * mapR.x, s = clamp(-(p.y - cy) / ((B - Tp) / 2), -1, 1) * mapR.y;
+    const st = mapR.x > 300 ? 1 : 0.5;
+    setA({H: Math.round(h / st) * st, S: Math.round(s / 0.5) * 0.5}, true);
+  };
+  map.addEventListener('pointerdown', e => { mapDrag = true; map.setPointerCapture(e.pointerId); fromMap(e); e.preventDefault(); });
+  map.addEventListener('pointermove', e => { if (mapDrag) fromMap(e); });
+  const endMap = () => { if (!mapDrag) return; mapDrag = false; rangesA(true); renderA(); };
+  map.addEventListener('pointerup', endMap); map.addEventListener('pointercancel', endMap);
+  map.addEventListener('keydown', e => {
+    const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1]}[e.key]; if (!k) return;
+    const m = e.shiftKey ? 10 : 1; setA({H: rd(ST.a.H + k[0] * m), S: rd(ST.a.S + k[1] * m)}, true); rangesA(true); e.preventDefault();
+  });
+  // view 2 inputs
+  $('#gG0').addEventListener('input', e => { ST.b.g0 = +e.target.value; update(); });
+  bindNum($('#gG0n'), v => { ST.b.g0 = clamp(v, -40, 40); update(); $('#gG0').value = ST.b.g0; });
+  $('#gTb').addEventListener('input', e => { ST.b.T = Math.round(+e.target.value); update(); });
+  bindNum($('#gTbn'), v => { ST.b.T = clamp(v, 100, 2000); update(); $('#gTb').value = ST.b.T; });
+  $('#gP').addEventListener('input', e => { const l = +e.target.value, p = Math.pow(10, l); ST.b.P = p >= 10 ? Math.round(p) : p >= 1 ? Math.round(p * 10) / 10 : Math.round(p * 100) / 100; update(); });
+  bindNum($('#gPn'), v => { if (v <= 0) return; ST.b.P = clamp(v, 0.01, 1000); update(); $('#gP').value = Math.log10(ST.b.P); });
+  $('#gXi').addEventListener('input', e => { ST.b.xi = +e.target.value; ST.b.run = false; update(); });
+  const go = x => {
+    if (x === 'run') { ST.b.run = !ST.b.run; renderB(true); return; }
+    ST.b.run = false;
+    ST.b.xi = x === 'eq' ? xiEq() : x === '0' ? 0.001 : 0.999;
+    update();
+  };
+  $('#gXiGo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.x); });
+  $('#gRun').addEventListener('click', () => go('run'));
+  $('#gReset').addEventListener('click', () => go('0'));
+  // dragging on the chart
+  cv.addEventListener('pointerdown', e => {
+    const [x, y] = eventPos(e);
+    if (ST.m === 't') {
+      const k = boxA(); if (x < k.x - 14 || x > k.x + k.w + 14 || y < k.y - 14 || y > k.y + k.h + 24) return;
+      axisA(); drag = 't';
+    } else {
+      const {k} = layoutB(); if (x < k.x - 14 || x > k.x + k.w + 14 || y < k.y - 14 || y > k.y + k.h + 14) return;
+      drag = 'xi'; ST.b.run = false;
+    }
+    cv.setPointerCapture(e.pointerId); move(e); e.preventDefault();
+  });
+  const move = e => {
+    if (!drag) return;
+    const [x] = eventPos(e);
+    if (drag === 't') { const k = boxA(); setA({T: Math.round(clamp((x - k.x) / k.w, 0, 1) * axA.t)}); }
+    else { const {k} = layoutB(); ST.b.xi = clamp((x - k.x) / k.w, 0.001, 0.999); update(); }
+  };
+  cv.addEventListener('pointermove', move);
+  const end = () => { if (!drag) return; drag = null; axA = null; if (ST.m === 't') renderA(); dirty = true; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    if (ST.m === 't') setA({T: clamp(Math.round(ST.a.T) + d * (e.shiftKey ? 10 : 1), 0, 5000)});
+    else { ST.b.run = false; ST.b.xi = clamp(ST.b.xi + d * (e.shiftKey ? 0.05 : 0.005), 0.001, 0.999); update(); }
+    e.preventDefault();
+  });
+  new ResizeObserver(resize).observe($('#gViewer'));
+}
+window.initGibbs = function () {
+  if (!inited) { inited = true; bind(); rangesA(true); renderMode(); }
+  resize();
+  if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+};
+})();
+</script>
+
 <script id="calcCore">
 /* ===== scientific calculator core (no DOM) =====
    A small recursive-descent parser that evaluates as it parses — no eval().
@@ -11551,10 +12623,13 @@ window.CalcCore = (function () {
        desc: 'Water crosses a semipermeable membrane toward the more concentrated side. Watch a U-tube’s levels change and the molecules crossing the membrane, push back with a piston to find Π = iMRT or force reverse osmosis, and put red blood cells in hypotonic, isotonic and hypertonic solutions.',
        tags: ['Π = iMRT', 'Reverse osmosis', 'Hypotonic · isotonic · hypertonic']}
     ]},
-    {name: 'Thermochemistry', blurb: 'Measuring the heat of a reaction', pages: [
+    {name: 'Thermodynamics', blurb: 'The heat a reaction gives off, and whether it goes at all', pages: [
       {id: 'calorimeter', app: '#cApp', nav: 'Bomb calorimeter', title: 'Bomb Calorimeter', init: () => window.initCalorimeter(),
        desc: 'Burn a sample at constant volume, watch the water temperature rise and follow the calculation.',
-       tags: ['q = C·ΔT', 'ΔU → ΔH', 'Calibration']}
+       tags: ['q = C·ΔT', 'ΔU → ΔH', 'Calibration']},
+      {id: 'gibbs', app: '#gApp', nav: 'Gibbs free energy', title: 'Gibbs Free Energy', init: () => window.initGibbs(),
+       desc: 'ΔG° = ΔH° − TΔS° as a line against temperature for real reactions — melting ice, the Haber process, limestone, a cold pack — with the four sign cases and the temperature where ΔG° = 0. Then follow G of a reacting mixture downhill to equilibrium: its slope is ΔG = ΔG° + RT ln Q and its lowest point is Q = K.',
+       tags: ['ΔG = ΔH − TΔS', 'Q vs K', 'ΔG° = −RT ln K']}
     ]},
     {name: 'Reference', blurb: 'Exam constants and tables, and a calculator that knows chemistry', pages: [
       {id: 'appendix', app: '#axApp', nav: 'Exam appendix', title: 'Exam Appendix',
