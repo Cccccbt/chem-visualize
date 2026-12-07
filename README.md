@@ -20,6 +20,7 @@ page (`index.html` or `#home`) lists them all.
 | Solutions | Osmosis — U-tube with a semipermeable membrane and a close-up of water molecules crossing it; osmotic pressure Π = iMRT worked out, a piston to stop osmosis or force reverse osmosis, molar mass from Π; red blood cells in hypotonic, isotonic and hypertonic solutions | `#osmosis` |
 | Thermochemistry | Bomb Calorimeter — animated cutaway with q = C·ΔT → ΔU → ΔH | `#calorimeter` |
 | Reference | Exam Appendix — General Chemistry II constants, equations and Kₐ tables | `#appendix` |
+| Reference | Scientific Calculator — trig, logs, powers, roots, factorials; answers in Auto / sig figs / Sci / Fix; constants (R, N<sub>A</sub>, h, F…) and unit factors (atm, torr, cal, eV); molar masses with `M(CuSO4·5H2O)`; variables, Ans and history. The header's calculator button opens the same calculator as a floating window over any tool (a bottom sheet on phones) | `#calculator` |
 
 ### Adding a tool
 
