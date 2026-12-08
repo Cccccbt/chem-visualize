@@ -6,6 +6,23 @@ Interactive chemistry visualizations in the browser.
 from CDNs. The header bar switches between tools, grouped by topic, and the home
 page (`index.html` or `#home`) lists them all.
 
+Every tool has a short **How to use** tour that points at its real controls one at a
+time. It opens by itself the first time a tool is visited (there is a checkbox to stop
+that), and from the header's How to use button or the <kbd>?</kbd> key any time after.
+3D and drag-to-use views also show a one-line hint until they have been used.
+
+Main actions can be done on the picture itself, not only from the side panel:
+
+- **Titration** — click the burette's tap for one drop, keep it pressed to pour; the same
+  buttons (1 drop, +0.5 mL, +1 mL, hold to pour) sit under the bench, <kbd>Space</kbd>
+  adds a drop and holding <kbd>↓</kbd> pours. The add-titrant card is the first thing in
+  the panel; in Unknown sample, *Record end point* is at the top of the viewer.
+- **Buffers** — click an HCl or NaOH dropper to add 1 mL to both beakers (hold to keep
+  dripping); in the titration view, click the burette to start and stop.
+- **Osmosis** — drag the piston down on the U-tube; it snaps to ΔΠ, where osmosis stops.
+- **Bomb calorimeter** — click the ignition unit to burn the sample.
+- **Dissolving** and **Acid–base theories** — ‹ › in the viewer step through the animation.
+
 | Topic | Tool | URL |
 | --- | --- | --- |
 | Atomic structure | Atomic Orbital Viewer — every occupied orbital of an element or ion in 3D | `#orbitals` |
@@ -29,8 +46,11 @@ page (`index.html` or `#home`) lists them all.
 ### Adding a tool
 
 1. Add its markup as a `<div class="app" id="…" hidden>` with a `.viewer` and a `.panel`.
-2. Add one entry to `TOPICS` in the last `<script>` (site map + router). The header
+2. Add one entry to `TOPICS` in the site map + router `<script>`. The header
    nav, the home page card and routing are all generated from that list.
+3. Add its tour to `GUIDES` in `<script id="tour">`: a few steps, each pointing at a CSS
+   selector or at a place on a canvas (a function in `window.GUIDE_AT`), plus an optional
+   one-line viewer hint.
 
 ### Run locally
 

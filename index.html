@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.81"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.82"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,6 +246,9 @@ input[type=color]::-moz-color-swatch{border:none;border-radius:5px}
 .home-in{max-width:980px;margin:0 auto;padding:48px 24px 64px}
 .home-head h1{margin:0;font:800 34px/1.1 var(--f-display);font-stretch:88%;letter-spacing:.01em}
 .home-head p{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:60ch}
+.home-head .home-tip{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:10px 14px;border:1px solid rgba(169,193,255,.3);border-radius:10px;background:rgba(169,193,255,.06);font-size:13.5px;color:#C9CED6;max-width:70ch}
+.home-tip svg{width:17px;height:17px;flex:none;color:var(--accent);margin-top:1px}
+.home-tip b{color:var(--fg);font-weight:600}
 .topic{margin-top:40px}
 .topic-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font:500 11.5px/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .topic-h span{letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:12.5px;opacity:.85}
@@ -401,6 +404,13 @@ body.side-off .app > .panel{display:none}
 #cCanvas{touch-action:pan-y}
 .hbtn.go{border-color:var(--nucleus);color:var(--nucleus);font-weight:600}
 .hbtn.go:hover{background:rgba(242,196,109,.12)}
+.hbtn svg.hico{width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.hbtn .hdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.hbtn:disabled{opacity:.45;cursor:not-allowed}
+.hbtn:disabled:hover{border-color:var(--line);background:var(--glass)}
+.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%,30%{box-shadow:0 0 0 2px var(--nucleus);border-radius:8px}100%{box-shadow:0 0 0 2px transparent}}
+@media (prefers-reduced-motion:reduce){ .flash{animation:none} }
 .cfuel{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .cfuel button{border:1px solid var(--line);background:var(--raise);border-radius:6px;padding:6px 9px;font-size:12.5px;text-align:left;line-height:1.3;min-width:0}
 .cfuel button:hover{border-color:var(--accent)}
@@ -931,6 +941,29 @@ body.side-off .app > .panel{display:none}
 #tiUkEnd:disabled{opacity:.4;cursor:not-allowed}
 .tipour{user-select:none;-webkit-user-select:none;touch-action:none}
 .tipour[aria-pressed="true"]{border-color:var(--nucleus)!important;color:var(--nucleus)}
+/* the "add titrant" card at the top of the panel, and the same controls on the bench */
+.tiact{border:1px solid rgba(169,193,255,.32);border-radius:10px;padding:12px 12px 13px;background:linear-gradient(180deg,rgba(169,193,255,.07),rgba(169,193,255,.015))}
+.tiact .sec-h > span:first-child{color:var(--fg)}
+.tiadd button{padding:6px 11px;font-size:12.5px}
+.tiadd button.pri{border-color:var(--accent);color:var(--accent);font-weight:600}
+.tiadd button:disabled{opacity:.4;cursor:not-allowed}
+.tikeys{margin:0;font-size:11.5px;color:var(--muted)}
+kbd{display:inline-block;min-width:16px;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;background:var(--bg);font:500 10.5px/16px var(--f-mono);color:var(--fg);text-align:center}
+.tidock{position:absolute;left:0;top:0;z-index:3;display:flex;justify-content:center;align-items:center;gap:6px;pointer-events:none;--tc:var(--accent)}
+.tidock > *{pointer-events:auto}
+.tidock button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid #2E3644;border-radius:8px;background:rgba(23,28,36,.94);color:var(--fg);font:500 12px var(--f-body);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.tidock button svg{width:11px;height:13px;flex:none;color:var(--tc)}
+.tidock button:hover:not(:disabled){border-color:var(--tc)}
+.tidock button.pri{border-color:var(--tc);font-weight:600}
+.tidock button:disabled{opacity:.4;cursor:not-allowed}
+.tidock .tipour{touch-action:none}
+.tidock .tipour[aria-pressed="true"]{background:color-mix(in srgb,var(--tc) 22%,#171C24);border-color:var(--tc)!important;color:var(--fg)}
+.tidock.n1 .tdk-h{display:none}
+.tidock.n2 .tdk-1{display:none}
+.tidock.n3 .tdk-pl{display:none}
+.tidock .tdk-k{font:500 10px var(--f-mono);color:var(--muted);margin-left:2px}
+.tidock.n1 .tdk-k,.tidock.n2 .tdk-k{display:none}
+@media (hover:none){ .tidock .tdk-k{display:none} }
 .ocalc .ok{color:#8FD6A8;font-family:var(--f-body)}
 @media (max-width:760px){
   #tiViewer{height:86svh;min-height:640px}
@@ -946,11 +979,15 @@ body.side-off .app > .panel{display:none}
 .site-calc:hover{border-color:var(--accent)}
 .site-calc[aria-pressed="true"]{background:var(--sel);border-color:var(--accent)}
 .site-calc:focus-visible{outline-offset:2px}
-/* when the header is too narrow: first the calculator button loses its label, then the current-page labels go,
-   then the topic dropdowns fold into the single Tools menu (set by fitHeader() in the router) */
+/* when the header is too narrow: first the calculator button loses its label, then the current-page labels (and the
+   How to use label) go, then the spacing tightens (.tt), then the topic dropdowns fold into the single Tools menu
+   (set by fitHeader() in the router) */
 header.site.t1 .site-calc span{display:none}
 header.site.t1 .site-calc{padding:0 8px}
 header.site.t2 .nav-dd:not(.nav-all) .nav-cur{display:none}
+header.site.tt{gap:12px}
+header.site.tt .site-nav{padding-left:6px}
+header.site.tt .nav-dd:not(.nav-all) > .nav-btn{padding:0 8px}
 header.site.t3 .nav-dd:not(.nav-all){display:none}
 header.site.t3 .nav-all{display:flex}
 header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
@@ -1138,11 +1175,78 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
 }
 @media print{ .cfloat,.site-calc{display:none!important} }
 @media (prefers-reduced-motion:reduce){ .cdisp{transition:none} .ck:active{transform:none} }
+
+/* ---------- "How to use": the header button, the guided tour, hints on the viewer, step arrows ---------- */
+.site-help{flex:none;align-self:center;margin-left:auto;display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border:1px solid rgba(169,193,255,.42);border-radius:7px;background:rgba(169,193,255,.08);color:var(--fg);font:500 12.5px var(--f-body);white-space:nowrap}
+.site-help svg{width:15px;height:15px;color:var(--accent);flex:none}
+.site-help:hover{border-color:var(--accent);background:rgba(169,193,255,.15)}
+.site-help[aria-expanded="true"]{background:var(--sel);border-color:var(--accent)}
+.site-help + .site-calc{margin-left:8px}
+.site-help[hidden] + .site-calc{margin-left:auto}
+header.site.t2 .site-help span{display:none}
+header.site.t2 .site-help{padding:0 8px}
+@media (max-width:760px){
+  .site-help span,.site-calc span{display:none} .site-help,.site-calc{padding:0 8px}
+  /* the current tool's name gives way (…) rather than running under the buttons */
+  .nav-all,.nav-all > .nav-btn{min-width:0}
+  .nav-all .nav-cur{min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+@media print{ .site-help,.gd,.vhint{display:none!important} }
+
+.gd{position:fixed;inset:0;z-index:90;pointer-events:none}
+.gd[hidden]{display:none}
+.gd-dim{position:fixed;inset:0;background:rgba(4,6,9,.6);pointer-events:auto}
+.gd-ring{position:fixed;left:0;top:0;border-radius:10px;box-shadow:0 0 0 2px var(--accent),0 0 0 7px rgba(169,193,255,.2),0 0 34px 4px rgba(169,193,255,.22);pointer-events:none;animation:gdring 1.8s ease-in-out infinite}
+@keyframes gdring{50%{box-shadow:0 0 0 2px var(--accent),0 0 0 11px rgba(169,193,255,.1),0 0 34px 4px rgba(169,193,255,.15)}}
+.gd-pop{position:fixed;left:0;top:0;width:min(340px,calc(100vw - 24px));background:var(--panel);border:1px solid #34405A;border-radius:12px;box-shadow:0 22px 60px rgba(0,0,0,.62),0 0 0 1px rgba(0,0,0,.4);padding:13px 16px 12px;pointer-events:auto;outline:none}
+.gd-top{display:flex;align-items:center;gap:10px;font:500 10.5px/1 var(--f-mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.gd-top b{color:var(--accent);font-weight:500}
+.gd-x{margin-left:auto;width:26px;height:26px;margin-right:-6px;border:0;border-radius:6px;background:none;color:var(--muted);display:grid;place-items:center;padding:0}
+.gd-x:hover{background:var(--line);color:var(--fg)}
+.gd-x svg{width:12px;height:12px}
+.gd-pop h3{margin:9px 0 6px;font:700 17px/1.25 var(--f-display);font-stretch:90%;letter-spacing:.01em}
+.gd-d{font-size:13px;line-height:1.55;color:#C9CED6}
+.gd-d b{color:var(--fg);font-weight:600}
+.gd-d p{margin:0 0 6px}
+.gd-d p:last-child{margin:0}
+.gd-d sub{font-size:.75em;vertical-align:-.25em;line-height:0}
+.gd-try{display:flex;gap:7px;align-items:baseline;margin-top:8px;font-size:12px;color:var(--nucleus)}
+.gd-try::before{content:"Try it";flex:none;font:600 10px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(242,196,109,.5);border-radius:4px;padding:3px 5px}
+.gd-foot{display:flex;align-items:center;gap:8px;margin-top:14px}
+.gd-dots{display:flex;gap:5px;flex:1;flex-wrap:wrap}
+.gd-dots i{width:6px;height:6px;border-radius:50%;background:#2E3644}
+.gd-dots i.on{background:var(--accent)}
+.gd-btn{height:30px;padding:0 13px;border:1px solid var(--line);border-radius:7px;background:var(--raise);color:var(--fg);font:500 12.5px var(--f-body)}
+.gd-btn:hover{border-color:var(--accent)}
+.gd-btn.pri{background:var(--accent);border-color:var(--accent);color:#0A0D12;font-weight:600}
+.gd-btn.pri:hover{background:#C3D4FF}
+.gd-d p.gd-again{margin-top:10px;font-size:12px;color:var(--muted)}
+.gd-again svg{width:13px;height:13px;vertical-align:-2px;color:var(--accent)}
+.gd-auto{display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);cursor:pointer;user-select:none}
+.gd-auto input{margin:0;accent-color:var(--accent)}
+@media (max-width:760px){
+  .gd-pop{left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:48svh;overflow:auto}
+}
+
+.vhint{position:absolute;left:50%;bottom:60px;z-index:4;display:flex;align-items:center;gap:9px;max-width:calc(100% - 32px);padding:7px 14px 7px 10px;border:1px solid rgba(169,193,255,.38);border-radius:999px;background:rgba(10,13,18,.88);color:var(--fg);font:500 12.5px var(--f-body);pointer-events:none;opacity:0;transform:translate(-50%,6px);transition:opacity .35s,transform .35s;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.vhint.on{opacity:1;transform:translate(-50%,0)}
+.vhint svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.vhint span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){ .vhint{bottom:auto;top:calc(100% - 118px);font-size:12px} }
+@media (prefers-reduced-motion:reduce){ .vhint{transition:none} .gd-ring{animation:none} }
+
+.stepnav{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--glass);overflow:hidden}
+.stepnav button{border:0;background:none;color:var(--fg);width:28px;height:27px;display:grid;place-items:center;padding:0}
+.stepnav button svg{width:10px;height:10px}
+.stepnav button:hover:not(:disabled){background:var(--line)}
+.stepnav button:disabled{opacity:.3;cursor:default}
+.stepnav span{font:500 12px var(--f-mono);color:var(--muted);padding:0 4px;white-space:nowrap;min-width:72px;text-align:center}
+.stepnav span b{color:var(--nucleus);font-weight:500}
 </style>
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.81 · updated 2026-12-07 · see the change history">v1.81</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.82 · updated 2026-12-08 · see the change history">v1.82</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1152,9 +1256,10 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
     <header class="home-head">
       <h1>Chem Visualize</h1>
       <p>Interactive chemistry models that run in the browser. Pick a tool to start.</p>
+      <p class="home-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg><span>Each tool opens with a short tour of its controls. To see it again, use the <b>How to use</b> button at the top right, or press <kbd>?</kbd>.</span></p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.81 · updated 2026-12-07 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.82 · updated 2026-12-08 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -2939,6 +3044,7 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
     </div>
     <div class="hud hud-tr" id="tiHud"></div>
     <div class="hud hud-bl"><div class="legend" id="tiLegend"></div></div>
+    <div class="tidock" id="tiDock" role="group" aria-label="Add titrant from the burette" hidden></div>
   </main>
 
   <aside class="panel">
@@ -2957,6 +3063,28 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
 
     <!-- ===== one titration, step by step ===== -->
     <div class="ocol" id="tiCurveP">
+      <section aria-label="Titrate" class="ctl tiact" id="tiAddS">
+        <h2 class="sec-h" style="margin-bottom:0"><span id="tiAddH"></span><span class="mhint">or click the burette’s tap</span></h2>
+        <div class="bulk tiadd" id="tiAdd">
+          <button type="button" class="pri" data-d="0.05" title="Space">1 drop</button>
+          <button type="button" data-d="0.5">+0.5 mL</button>
+          <button type="button" data-d="1">+1 mL</button>
+          <button type="button" data-d="5">+5 mL</button>
+          <button type="button" class="tipour" data-pour="1" title="or hold ↓">Hold to pour</button>
+          <button type="button" data-z="1">Empty flask</button>
+        </div>
+        <div class="slider dsl" id="tiXRow">
+          <label for="tiX"><span><i></i><span id="tiXL"></span></span><output id="tiXOut"></output></label>
+          <input type="range" id="tiX" min="0" max="50" step="0.05">
+        </div>
+        <p class="tikeys">One drop = 0.05 mL · <kbd>Space</kbd> adds a drop · hold <kbd>↓</kbd> to pour</p>
+        <div class="toggles">
+          <label class="sw"><input type="checkbox" id="tiDer"> dpH/dV curve</label>
+          <label class="sw"><input type="checkbox" id="tiSpc"> Species strip</label>
+          <label class="sw" style="grid-column:1 / -1"><input type="checkbox" id="tiCmp"> <span id="tiCmpL"></span></label>
+        </div>
+      </section>
+
       <section aria-label="In the flask">
         <h2 class="sec-h"><span>In the flask</span><span class="mhint">the sample (analyte)</span></h2>
         <h3 class="dh3">Acids <span class="mhint">titrated with NaOH</span></h3>
@@ -2987,26 +3115,6 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
           <button type="button" data-p="dil">Dilute sample ×10</button>
         </div>
         <p class="ecap" id="tiAmtWarn" style="margin:0;color:var(--nucleus)"></p>
-      </section>
-
-      <section aria-label="Titrate" class="ctl">
-        <h2 class="sec-h" style="margin-bottom:0"><span id="tiAddH"></span><span class="mhint">one drop = 0.05 mL</span></h2>
-        <div class="slider dsl" id="tiXRow">
-          <label for="tiX"><span><i></i><span id="tiXL"></span></span><output id="tiXOut"></output></label>
-          <input type="range" id="tiX" min="0" max="50" step="0.05">
-        </div>
-        <div class="bulk" id="tiAdd">
-          <button type="button" data-d="0.05">1 drop</button>
-          <button type="button" data-d="0.5">+0.5 mL</button>
-          <button type="button" data-d="1">+1 mL</button>
-          <button type="button" data-d="5">+5 mL</button>
-          <button type="button" data-z="1">Empty flask</button>
-        </div>
-        <div class="toggles">
-          <label class="sw"><input type="checkbox" id="tiDer"> dpH/dV curve</label>
-          <label class="sw"><input type="checkbox" id="tiSpc"> Species strip</label>
-          <label class="sw" style="grid-column:1 / -1"><input type="checkbox" id="tiCmp"> <span id="tiCmpL"></span></label>
-        </div>
       </section>
 
       <section aria-label="Along the curve">
@@ -3091,16 +3199,17 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
         <div class="cfuel gfuel" role="radiogroup" aria-label="Indicator" id="tiUkInd"></div>
       </section>
 
-      <section aria-label="Titrate" class="ctl">
-        <h2 class="sec-h" style="margin-bottom:0"><span>Titrate</span><span class="mhint">read the burette yourself</span></h2>
+      <section aria-label="Titrate" class="ctl tiact" id="tiUkAddS">
+        <h2 class="sec-h" style="margin-bottom:0"><span>Titrate</span><span class="mhint">or click the burette’s tap</span></h2>
         <dl class="readout" id="tiUkBur"></dl>
-        <div class="bulk" id="tiUkAdd">
-          <button type="button" data-d="0.05">1 drop</button>
+        <div class="bulk tiadd" id="tiUkAdd">
+          <button type="button" class="pri" data-d="0.05" title="Space">1 drop</button>
           <button type="button" data-d="0.5">+0.5 mL</button>
           <button type="button" data-d="1">+1 mL</button>
           <button type="button" data-d="5">+5 mL</button>
-          <button type="button" class="tipour" data-pour="1">Hold to pour</button>
+          <button type="button" class="tipour" data-pour="1" title="or hold ↓">Hold to pour</button>
         </div>
+        <p class="tikeys">Read the burette yourself · <kbd>Space</kbd> adds a drop · hold <kbd>↓</kbd> to pour</p>
         <label class="sw"><input type="checkbox" id="tiUkMeter"> pH meter in the flask (records a reading after each addition)</label>
       </section>
 
@@ -4733,6 +4842,8 @@ let inited = false, raf = 0, last = 0, clock = 0;
 let phase = 'ready', paused = false, t = 0;   // phase: ready | run | done
 let sim = null, parts = [];
 let cv, g, W = 0, H = 0, dpr = 1;
+let ign = null, ignHover = false;   // the ignition unit on the canvas works as the Start button
+const coarse = window.matchMedia('(pointer:coarse)');
 
 const num = (v, d) => (v < 0 ? MINUS : '') + Math.abs(v).toFixed(d);
 const clock2 = m => { const s = Math.floor(m * 60 + 1e-6); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -4839,7 +4950,9 @@ function drawApparatus(bx, by, bw, bh) {
   const warm = Math.min(1, Math.max(0, (Tnow - S.t0) / 6));
 
   g.save();
-  g.translate(bx + (bw - dw * s) / 2 + off * s, by + (bh - dh * s) / 2);
+  const ox = bx + (bw - dw * s) / 2 + off * s, oy = by + (bh - dh * s) / 2;
+  ign = {x: ox + 150 * s, y: oy + 14 * s, w: 72 * s, h: 30 * s};   // the ignition unit, in canvas pixels: it is a button
+  g.translate(ox, oy);
   g.scale(s, s);
   g.lineJoin = 'round'; g.lineCap = 'round';
 
@@ -4927,6 +5040,14 @@ function drawApparatus(bx, by, bw, bh) {
   box(36, 22, 108, 36); g.fillStyle = '#F2C46D'; g.font = FONT(15, 600); g.fillText(Tnow.toFixed(3) + ' °C', 90, 41);
   box(150, 14, 72, 30); g.fillStyle = '#8A93A1'; g.font = FONT(8.5); g.fillText('IGNITION', 180, 29.5);
   g.fillStyle = since >= 0 && b < 1 ? '#FF6B4A' : '#3A2A2A'; g.beginPath(); g.arc(211, 29, 3.5, 0, 7); g.fill();
+  if (phase !== 'run') {   // ready (or done): the ignition unit glows and says it can be pressed
+    const ph = calm || ignHover ? 0 : (clock % 1.6) / 1.6;
+    g.strokeStyle = `rgba(242,196,109,${ignHover ? 0.95 : (0.85 * (1 - ph)).toFixed(3)})`; g.lineWidth = (ignHover ? 2.2 : 1.8) / s;
+    rr(150 - 3 - ph * 6, 14 - 3 - ph * 6, 72 + 6 + ph * 12, 30 + 6 + ph * 12, 7 + ph * 4); g.stroke();
+    g.fillStyle = '#F2C46D'; g.font = FONT(Math.max(9.5, 10.5 / Math.max(s, 0.6)), 600); g.textAlign = 'center'; g.textBaseline = 'bottom';
+    g.fillText(phase === 'done' ? `${coarse.matches ? 'tap' : 'click'} to burn again` : `${coarse.matches ? 'tap' : 'click'} to ignite`, 186, 6);
+    g.textBaseline = 'middle';
+  }
   box(270, 48, 50, 40); g.fillStyle = '#8A93A1'; g.font = FONT(8.5); g.fillText('STIRRER', 295, 68);
 
   // part labels
@@ -5060,6 +5181,13 @@ function bind() {
   $('#cMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.m; save(); renderPanel(); });
   $('#cGo').addEventListener('click', go);
   $('#cReset').addEventListener('click', () => reset());
+  // press the ignition unit on the drawing to start (or burn again)
+  const onIgn = e => { if (!ign || phase === 'run') return false; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, p = coarse.matches ? 12 : 6; return x >= ign.x - p && x <= ign.x + ign.w + p && y >= ign.y - p - 14 && y <= ign.y + ign.h + p; };
+  cv.addEventListener('click', e => { if (onIgn(e)) go(); });
+  cv.addEventListener('pointermove', e => { ignHover = e.pointerType !== 'touch' && onIgn(e); cv.style.cursor = ignHover ? 'pointer' : ''; });
+  cv.addEventListener('pointerleave', () => { ignHover = false; });
+  const GA = window.GUIDE_AT = window.GUIDE_AT || {};
+  GA.cIgn = () => { if (!ign) return null; const r = cv.getBoundingClientRect(); return {left: r.left + ign.x - 8, top: r.top + ign.y - 22, width: ign.w + 16, height: ign.h + 30}; };
   new ResizeObserver(resize).observe($('#cViewer'));
 }
 window.initCalorimeter = function () {
@@ -11000,6 +11128,8 @@ function tonicity(o) {
 
 /* ---------- canvas & layout ---------- */
 let inited = false, cv, g, W = 0, H = 0, dpr = 1, raf = 0, last = 0, clock = 0, playing = !calm, uiT = 0, Gm = null;
+// the piston can be pushed down on the drawing itself; a dashed one shows where until it has been used
+let pistonSeen = ls.get('aov.os.piston') === '1', pistonHover = false, pdrag = null;
 function area() { const top = W < 760 ? 108 : 112, bot = W < 760 ? 56 : 54; return {x: 16, y: top, w: Math.max(80, W - 32), h: Math.max(80, H - top - bot)}; }
 function tubeGeo() {
   const k = area(), land = k.w >= k.h * 1.15;
@@ -11115,7 +11245,15 @@ function drawTube() {
     txt('P', ax + 8, levR - 38, COL.key, 13, 700, 'left');
     txt(`${fP(S.P)} atm`, ax + 8, levR - 22, COL.key, 11.5, 500, 'left', 'middle', MONO);
     rightLabY = Math.min(rightLabY, hy - 26);
+  } else if (!pistonSeen || pistonHover) {
+    const pw = aw - 5, py = levR - 9, hy = py - 34, ax = cxR + aw / 2 + 12;
+    g.save(); g.globalAlpha = pistonHover ? 0.95 : 0.6 + 0.3 * Math.sin(clock * 3.2); g.setLineDash([4, 3]); g.strokeStyle = COL.key; g.lineWidth = 1.5; g.lineCap = 'butt';
+    g.strokeRect(cxR - pw / 2, py, pw, 9);
+    g.beginPath(); g.moveTo(cxR, py); g.lineTo(cxR, hy); g.moveTo(cxR - aw * 0.32, hy); g.lineTo(cxR + aw * 0.32, hy); g.stroke(); g.restore();
+    if (!pistonSeen) { txt('drag the piston', ax, levR - 38, COL.key, 12, 600, 'left'); txt('down to push ↓', ax, levR - 22, COL.key, 12, 600, 'left'); }
+    rightLabY = Math.min(rightLabY, hy - 26);
   }
+  if (S.P > 1e-4 && pistonHover) { g.strokeStyle = 'rgba(255,210,122,.9)'; g.lineWidth = 2; g.beginPath(); g.arc(cxR, levR - 9 - 34, aw * 0.42, 0, 7); g.stroke(); }
   // what is in each arm
   const narrow = 2 * Rb < 160;
   const lab = (x, y, c, o) => {
@@ -11257,6 +11395,7 @@ function draw() {
 const setHTML = (el, s) => { if (el.innerHTML !== s) el.innerHTML = s; };
 function niceCeil(x) { const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }
 function renderMode() {
+  $('#oApp').dataset.m = S.mode;
   document.querySelectorAll('#oMode button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.m === S.mode)));
   $('#oTubeP').hidden = S.mode !== 'tube'; $('#oCellP').hidden = S.mode !== 'cell';
   $('#oReset').textContent = S.mode === 'tube' ? 'Reset' : 'Fresh cells';
@@ -11420,6 +11559,34 @@ function bind() {
   $('#oCSol').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; S.cs = b.dataset.s; S.cc = Math.min(S.cc, CMAX[S.cs]); save(); renderCellCtl(); renderInfo(true); });
   $('#oCC').addEventListener('input', e => { S.cc = +e.target.value; save(); renderCellCtl(); renderInfo(true); });
   $('#oCPre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = CPRE[+b.dataset.n]; S.cs = p.s; S.cc = p.c; save(); renderCellCtl(); renderInfo(true); });
+  // drag the piston on the U-tube: down = more pressure; it snaps to ΔΠ, where osmosis stops
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const onPiston = (x, y) => {
+    if (S.mode !== 'tube' || !Gm) return false;
+    const {aw, cxR, yTop, lev0, room} = Gm, u = hs > 0 ? clamp(h / hs, -1, 1) : 0, levR = lev0 - room * u;
+    return Math.abs(x - cxR) <= aw / 2 + 12 && y >= Math.min(yTop, levR - 60) - 24 && y <= levR + 14;
+  };
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0) return; const [x, y] = pos(e); if (!onPiston(x, y)) return;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    if (!pistonSeen) { pistonSeen = true; ls.set('aov.os.piston', '1'); }
+    pdrag = {id: e.pointerId, y0: y, P0: S.P, pm: Math.max(+$('#oP').max || 1, 2 * Math.abs(dPi()), 1)};
+  });
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = pos(e);
+    if (pdrag && e.pointerId === pdrag.id) {
+      let P = clamp(pdrag.P0 + (y - pdrag.y0) / 170 * pdrag.pm, 0, 1000); const dp = dPi();
+      if (dp > 1e-9 && Math.abs(P - dp) < pdrag.pm * 0.025) P = dp;
+      P = Math.round(P * 1e4) / 1e4; if (P !== S.P) { S.P = P; changed(); }
+      return;
+    }
+    pistonHover = e.pointerType !== 'touch' && onPiston(x, y); cv.style.cursor = pistonHover ? 'ns-resize' : '';
+  });
+  const pend = e => { if (pdrag && e.pointerId === pdrag.id) pdrag = null; };
+  cv.addEventListener('pointerup', pend); cv.addEventListener('pointercancel', pend);
+  cv.addEventListener('pointerleave', () => { pistonHover = false; });
+  const GA = window.GUIDE_AT = window.GUIDE_AT || {};
+  GA.oPiston = () => { if (S.mode !== 'tube' || !Gm) return null; const r = cv.getBoundingClientRect(), {aw, cxR, yTop, lev0, room} = Gm, u = hs > 0 ? clamp(h / hs, -1, 1) : 0, levR = lev0 - room * u, top = Math.min(yTop, levR - 60) - 24; return {left: r.left + cxR - aw / 2 - 14, top: r.top + top, width: aw + 150, height: levR + 16 - top}; };
   $('#oPlay').addEventListener('click', () => { playing = !playing; renderPlay(); });
   $('#oReset').addEventListener('click', () => {
     if (S.mode === 'tube') resetTube(); else cellsReset();
@@ -14034,6 +14201,9 @@ function stepBk(bk, dt) {
 
 /* ---------- canvas ---------- */
 let inited = false, cv, g, W = 0, H = 0, dpr = 1, raf = 0, last = 0, uiT = 0, LY = null, hudB = 112, drag = null, playing = false, hold = 0, dirty = false;
+// the droppers and the burette work as buttons on the canvas; their rings go once they have been used
+let dropSeen = ls.get('aov.bf.drop') === '1', burSeen = ls.get('aov.bf.bur') === '1', dropHover = null, burHover = false, dropRep = null;
+const coarse = window.matchMedia('(pointer:coarse)');
 const disp = {buf: null, wat: null, tit: null, mk: null};
 const mob = () => W < 760;
 function measureHud() {
@@ -14257,6 +14427,13 @@ function drawAdd() {
     const len = B.top - 4;
     drawDropper(B.G.x + B.G.w * 0.32, B.G.y - 4, len, C.prot, B.G.w > 110 ? 'HCl' : '', true);
     drawDropper(B.G.x + B.G.w * 0.68, B.G.y - 4, len, C.oh, B.G.w > 110 ? 'NaOH' : '', false);
+    // the droppers are buttons: a ring on the bulbs until one has been used, and on the one under the pointer
+    for (const [fx, k, col] of [[0.32, 'h', [255, 210, 122]], [0.68, 'o', [183, 148, 246]]]) {
+      if (dropHover !== k && dropSeen) continue;
+      const ph = calm || dropHover === k ? 0 : (performance.now() / 1000 % 1.6) / 1.6;
+      g.strokeStyle = `rgba(${col.join(',')},${dropHover === k ? 0.95 : (0.8 * (1 - ph)).toFixed(3)})`; g.lineWidth = dropHover === k ? 2.2 : 1.6;
+      g.beginPath(); g.arc(B.G.x + B.G.w * fx, B.G.y - 4 - len + 8, 10 + ph * 8, 0, 7); g.stroke();
+    }
     drawParts(bk, P);
     if (key === 'buf') drawHead(B, 'Buffer', `${fx(S.ca, 2)} M + ${fx(S.cb, 2)} M`, pH, pH - st.pH0, C.acc);
     else drawHead(B, m ? 'Water' : 'Plain water', 'no buffer', pH, pH - 7, C.bad);
@@ -14351,6 +14528,14 @@ function drawTit() {
   const tn = `${plain(S.tc, 3)} M ${acidT ? 'NaOH' : 'HCl'}`;
   txt(tn, bx - bw / 2 - 8, top + 10, col, 11.5, 600, 'right', 'middle', MONO);
   if (!m || F.G.w > 150) txt(`${fmL(S.tv)} mL`, bx - bw / 2 - 8, top + 26, C.fg, 11.5, 600, 'right', 'middle', MONO);
+  // the burette is a button too: click it to start or stop the titration
+  const tapY = top + tube + 6;
+  if (burHover || !burSeen || playing) {
+    const ph = calm || burHover || playing ? 0 : (performance.now() / 1000 % 1.5) / 1.5;
+    g.strokeStyle = `rgba(255,210,122,${burHover || playing ? 0.95 : (0.85 * (1 - ph)).toFixed(3)})`; g.lineWidth = burHover ? 2.2 : 1.8;
+    g.beginPath(); g.arc(bx, tapY, 13 + ph * 9, 0, 7); g.stroke();
+  }
+  if (!burSeen || burHover) pill(`${coarse.matches ? 'tap' : 'click'}: ${playing ? 'pause' : S.tv >= TMAX - 1e-9 ? 'titrate again' : 'titrate'}`, bx - 24, tapY, C.key, 'right', 11);
   drawParts(BK.tit, P);
   drawHead(F, 'Flask', '', pH, null, C.acc);
   // y: flask label second line
@@ -14842,8 +15027,9 @@ function recipe(P, ms) {
 function renderHud() {
   const P = PP(), A = isA(P);
   let h = '';
-  if (S.v === 'add') h = `<button class="hbtn" type="button" data-act="h">+1 mL HCl</button><button class="hbtn" type="button" data-act="o">+1 mL NaOH</button><button class="hbtn" type="button" data-act="z">Start over</button>`;
-  else if (S.v === 'tit') h = `<button class="hbtn" type="button" data-act="play">${playing ? 'Pause' : S.tv >= TMAX - 1e-9 ? 'Titrate again' : 'Titrate'}</button><button class="hbtn" type="button" data-act="t0">Empty flask</button>`;
+  const dotI = c => `<i class="hdot" style="background:${c}"></i>`;
+  if (S.v === 'add') h = `<button class="hbtn" type="button" data-act="h" title="Add 1 mL of 1.00 M HCl to both beakers — or click an HCl dropper">${dotI(C.prot)}+1 mL HCl</button><button class="hbtn" type="button" data-act="o" title="Add 1 mL of 1.00 M NaOH to both beakers — or click a NaOH dropper">${dotI(C.oh)}+1 mL NaOH</button><button class="hbtn" type="button" data-act="z">Start over</button>`;
+  else if (S.v === 'tit') h = `<button class="hbtn go" type="button" data-act="play">${playing ? 'Pause' : S.tv >= TMAX - 1e-9 ? 'Titrate again' : 'Titrate'}</button><button class="hbtn" type="button" data-act="t0">Empty flask</button>`;
   else h = `<button class="hbtn" type="button" data-act="best">Best pair for pH ${fpH(S.ph)}</button><button class="hbtn" type="button" data-act="test">Try it →</button>`;
   setHTML($('#bfHud'), h);
   const it = (cls, c, t) => `<span><i class="${cls}" style="background:${c}"></i><em>${t}</em></span>`;
@@ -14860,7 +15046,7 @@ function renderTitle() {
   if (S.v === 'add') {
     const st = addState(null);
     t = `${nameP(P, fu)} buffer vs water`;
-    s = !S.va && !S.vb ? 'Drip in HCl or NaOH — the same into both beakers' : `${S.va ? `${fx(S.va, 1)} mL HCl` : ''}${S.va && S.vb ? ' and ' : ''}${S.vb ? `${fx(S.vb, 1)} mL NaOH` : ''} (1.00 M) added to each`;
+    s = !S.va && !S.vb ? 'Click a dropper to drip in HCl or NaOH — the same goes into both beakers' : `${S.va ? `${fx(S.va, 1)} mL HCl` : ''}${S.va && S.vb ? ' and ' : ''}${S.vb ? `${fx(S.vb, 1)} mL NaOH` : ''} (1.00 M) added to each`;
     if (S.va || S.vb) { ch = `ΔpH buffer ${sg(st.pH - st.pH0, 2)} · water ${sg(st.w - 7, 2)}`; cc = st.r.exH || st.r.exOH ? C.bad : C.ok; }
   } else if (S.v === 'tit') {
     const st = titState(S.tv), here = region(S.tv);
@@ -14939,6 +15125,29 @@ function hitAt(x, y) {
   }
   return null;
 }
+function onDropper(x, y) {   // which dropper ('h' = HCl, 'o' = NaOH) is at x, y — either beaker's
+  if (S.v !== 'add' || !LY || !LY.A) return null;
+  const r = coarse.matches ? 20 : 15;
+  for (const B of [LY.A, LY.B]) {
+    const len = B.top - 4, tipY = B.G.y - 4;
+    if (y < tipY - len - 6 || y > tipY + 6) continue;
+    for (const [fx, k] of [[0.32, 'h'], [0.68, 'o']]) if (Math.abs(x - (B.G.x + B.G.w * fx)) <= r) return k;
+  }
+  return null;
+}
+function onBurette(x, y) {
+  if (S.v !== 'tit' || !LY || !LY.F) return false;
+  const F = LY.F, bx = F.G.x + F.G.w / 2, top = F.y0 + F.head + 6, tip = F.G.y - 6;
+  return Math.abs(x - bx) <= (coarse.matches ? 22 : 16) && y >= top && y <= tip + 10;
+}
+// places on the canvas the "How to use" guide can point at
+{
+  const GA = window.GUIDE_AT = window.GUIDE_AT || {};
+  const pr = (x, y, w, h) => { const r = cv.getBoundingClientRect(); return {left: r.left + x, top: r.top + y, width: w, height: h}; };
+  GA.bfDroppers = () => { if (!LY || !LY.A || S.v !== 'add') return null; const A = LY.A, B = LY.B, y = A.G.y - A.top - 6; return pr(A.G.x + A.G.w * 0.32 - 22, y, B.G.x + B.G.w * 0.68 - A.G.x - A.G.w * 0.32 + 44, A.top + 8); };
+  GA.bfBurette = () => { if (!LY || !LY.F || S.v !== 'tit') return null; const F = LY.F, bx = F.G.x + F.G.w / 2, top = F.y0 + F.head + 6; return pr(bx - 26, top - 6, 52, F.G.y - top + 12); };
+  GA.bfChart = () => LY && LY.gr ? pr(LY.gr.x - 40, LY.gr.y - 24, LY.gr.w + 50, LY.gr.h + 60) : null;
+}
 function applyDrag(x, y, kind, first) {
   if (S.v === 'add') {
     const k = LY.gr, net = r1(clamp(-VMAX + (x - k.x) / k.w * 2 * VMAX, -VMAX, VMAX));
@@ -15013,20 +15222,48 @@ function bind() {
     else if (a === 'best') { setPair(BYPKA.slice().sort((x, y) => Math.abs(x.pKa - S.ph) - Math.abs(y.pKa - S.ph))[0].id); }
     else if (a === 'test') test();
   });
-  // dragging on the charts
+  // the droppers (add view) and the burette (titration view) are buttons; the charts can be dragged
+  const drip = k => {
+    if (k === 'h') S.va = r1(Math.min(VMAX, S.va + 1)); else S.vb = r1(Math.min(VMAX, S.vb + 1));
+    changed();
+  };
+  const stopRep = () => { if (dropRep) { clearTimeout(dropRep.t); clearInterval(dropRep.i); dropRep = null; } };
   cv.addEventListener('pointerdown', e => {
     if (e.button > 0) return;
-    const [x, y] = eventPos(e), kind = hitAt(x, y); if (!kind) return;
+    const [x, y] = eventPos(e), dk = onDropper(x, y);
+    if (dk) {   // click = 1 mL; keep pressed to keep dripping
+      e.preventDefault(); cv.setPointerCapture(e.pointerId); stopRep();
+      if (!dropSeen) { dropSeen = true; ls.set('aov.bf.drop', '1'); }
+      drip(dk);
+      dropRep = {id: e.pointerId, t: setTimeout(() => { if (dropRep) dropRep.i = setInterval(() => drip(dk), 260); }, 450)};
+      return;
+    }
+    if (onBurette(x, y)) {
+      e.preventDefault();
+      if (!burSeen) { burSeen = true; ls.set('aov.bf.bur', '1'); }
+      if (playing) playing = false;
+      else { if (S.tv >= TMAX - 1e-9) { S.tv = 0; syncTit('fade'); } playing = true; hold = 0; }
+      save(); renderHud(); renderPanel();
+      return;
+    }
+    const kind = hitAt(x, y); if (!kind) return;
     drag = {id: e.pointerId, kind}; cv.setPointerCapture(e.pointerId);
     applyDrag(x, y, kind, true);
   });
   cv.addEventListener('pointermove', e => {
     const [x, y] = eventPos(e);
     if (drag && e.pointerId === drag.id) { applyDrag(x, y, drag.kind, false); return; }
-    cv.style.cursor = hitAt(x, y) ? 'crosshair' : 'default';
+    const touch = e.pointerType === 'touch';
+    dropHover = touch ? null : onDropper(x, y); burHover = !touch && onBurette(x, y);
+    cv.style.cursor = dropHover || burHover ? 'pointer' : hitAt(x, y) ? 'crosshair' : 'default';
   });
-  const end = e => { if (drag && e.pointerId === drag.id) { drag = null; renderPanel(); } };
+  cv.addEventListener('pointerleave', () => { dropHover = null; burHover = false; });
+  const end = e => {
+    if (dropRep && e.pointerId === dropRep.id) stopRep();
+    if (drag && e.pointerId === drag.id) { drag = null; renderPanel(); }
+  };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('contextmenu', e => { if (onDropper(...eventPos(e))) e.preventDefault(); });
   new ResizeObserver(resize).observe($('#bfViewer'));
 }
 window.initBuffer = function () {
@@ -15340,11 +15577,15 @@ function setX(nx) {
 
 /* ---------- canvas ---------- */
 let inited = false, cv, g, W = 0, H = 0, dpr = 1, raf = 0, last = 0, uiT = 0, LY = null, hudB = 112, drag = null, playing = false, hold = 0, dirty = false;
+// the burette's tap works as a button (click = a drop, hold = pour); its hints go once it has been used
+let tapSeen = ls.get('aov.ti.tap') === '1', dragSeen = ls.get('aov.ti.drag') === '1', tapHover = false, tap = null, dockUses = 0;
+const coarse = window.matchMedia('(pointer:coarse)');
 const mob = () => W < 760;
 function measureHud() { const v = $('#tiViewer').getBoundingClientRect(), h = $('#tiViewer .hud-tl').getBoundingClientRect(); if (v.height) hudB = Math.max(92, h.bottom - v.top + 14); }
 function area() { const m = mob(), top = Math.max(m ? 92 : 104, hudB), bot = m ? 62 : 52; return {x: 16, y: top, w: Math.max(80, W - 32), h: Math.max(80, H - top - bot)}; }
+const DOCKH = 46;   // room under the bench for the add-titrant buttons
 function benchGeo(cell, compH) {
-  const m = mob(), bh = cell.h - compH;
+  const m = mob(), bh = cell.h - compH - DOCKH;
   const baseY = cell.y + bh - 6, stirH = clamp(bh * 0.06, 14, 24), stirW = clamp(cell.w * 0.46, 96, 190);
   const cx = cell.x + cell.w * (m && cell.w > 300 ? 0.4 : 0.46);
   const fh = clamp(bh * 0.33, 64, 220), fw = Math.min(fh * 1.02, cell.w * 0.5);
@@ -15352,7 +15593,8 @@ function benchGeo(cell, compH) {
   const tube = {x: cx, w: m ? 11 : 13, top: cell.y + 6, bot: tip - 30};
   const meter = {w: m ? 76 : 92, h: m ? 44 : 54};
   meter.x = cell.x + cell.w - meter.w - 2; meter.y = clamp(top - meter.h - 24, cell.y + 30, bot - meter.h - 30);
-  return {cell, cx, baseY, stirH, stirW, F: {cx, top, bot, w: fw, h: fh, nw: fw * 0.3, nh: fh * 0.25}, tip, tube, meter, rodX: cell.x + Math.max(6, cell.w * 0.07), compY: cell.y + bh + 8};
+  return {cell, cx, baseY, stirH, stirW, F: {cx, top, bot, w: fw, h: fh, nw: fw * 0.3, nh: fh * 0.25}, tip, tube, meter, rodX: cell.x + Math.max(6, cell.w * 0.07),
+    dock: {x: cell.x, y: baseY + 12, w: cell.w}, compY: cell.y + bh + DOCKH + 8};
 }
 function layout() {
   const k = area(), land = k.w >= k.h * 1.05 && k.w >= 640, m = mob();
@@ -15366,8 +15608,8 @@ function layout() {
     const bw = clamp(k.w * 0.34, 250, 390); cell = {x: k.x, y: k.y, w: bw, h: k.h};
     const gx = k.x + bw + 64; gr = {x: gx, y: k.y + 30, w: Math.max(60, k.x + k.w - gx - rgt), h: Math.max(60, k.h - 30 - 50 - sh)};
   } else {
-    const ch = clamp(k.h * 0.44, 230, 420); cell = {x: k.x, y: k.y, w: k.w, h: ch};
-    const gy = k.y + ch + 28; gr = {x: k.x + 38, y: gy, w: Math.max(60, k.w - 44 - (rgt > 10 ? 8 : 0)), h: Math.max(60, k.y + k.h - gy - 44 - sh)};
+    const ch = clamp(k.h * 0.44, 230, 420) + DOCKH * 0.6; cell = {x: k.x, y: k.y, w: k.w, h: ch};
+    const gy = k.y + ch + 24; gr = {x: k.x + 38, y: gy, w: Math.max(60, k.w - 44 - (rgt > 10 ? 8 : 0)), h: Math.max(60, k.y + k.h - gy - 44 - sh)};
   }
   const p = S.v === 'uk' ? PU() : PC(), showComp = S.v === 'curve' && land;
   const rows = showComp ? (p.A.strong ? 0 : p.A.n + 1) + 2 : 0, compH = showComp ? rows * 16 + 30 : 0;
@@ -15509,6 +15751,18 @@ function drawBench(B, o) {   // o: {p, c, ve, ind, reading, cap, meter, flaskLab
   txt('pH', M.x + 10, M.y + 13, C.mut, 9, 600, 'left', 'middle', MONO);
   txt(o.meter ? fpH(st.pH) : '– – –', M.x + M.w - 9, M.y + 5 + (M.h - 16) / 2 + 2, o.meter ? '#9FE0B5' : '#3a4352', m ? 17 : 21, 600, 'right', 'middle', MONO);
   txt(o.meter ? 'pH meter' : 'meter off', M.x + M.w / 2, M.y + M.h - 5.5, C.mut, 8.5, 500, 'center', 'middle', MONO);
+  // the tap is a control: a ring shows where to click, and until it has been used, what it does
+  const tapY = tube.bot + 10, open = rig.pour || flowing;
+  if (tapHover || !tapSeen || open) {
+    const ph = calm || tapHover || open ? 0 : (performance.now() / 1000 % 1.5) / 1.5;
+    g.strokeStyle = rgba([255, 210, 122], tapHover || open ? 0.95 : 0.85 * (1 - ph)); g.lineWidth = tapHover ? 2.2 : 1.8;
+    g.beginPath(); g.arc(cx, tapY, 14 + ph * 10, 0, 7); g.stroke();
+  }
+  if (!tapSeen || tapHover) {
+    const touch = coarse.matches, lx2 = cx - 26, s = m ? 10.5 : 11;
+    pill(`${touch ? 'tap' : 'click'}: 1 drop`, lx2, tapY - 10, C.key, 'right', s);
+    pill('hold: pour', lx2, tapY + 12, C.key, 'right', s);
+  }
 }
 function drawComp(B, p, ve) {   // what is in the flask, in mmol
   const A = p.A, st = at(p, ve), y0 = B.compY, x0 = B.cell.x, w = B.cell.w, lw = 74, bw = w - lw - 70;
@@ -15594,6 +15848,11 @@ function drawCurveChart(k, strip, c, ve, indId) {
   g.setLineDash([3, 4]); g.strokeStyle = 'rgba(227,230,235,.35)'; g.lineWidth = 1; seg(xn, k.y, xn, k.y + k.h); g.setLineDash([]);
   dot(xn, yn, 7.5, col, C.bg);
   pill(nowS, right ? xn + 13 : xn - 13, nowY, col, right ? 'left' : 'right');
+  if (!dragSeen && !drag && k.w > 200) {   // until the chart has been dragged once: say that it can be
+    const yb = k.y + k.h - 14, yh = Math.abs(nowY - yb) < 22 || Math.abs(yn - yb) < 16 ? k.y + 30 : yb;
+    const al = xn < k.x + 100 ? 'left' : xn > k.x + k.w - 100 ? 'right' : 'center';
+    pill('‹ drag along the curve ›', al === 'left' ? xn + 10 : al === 'right' ? xn - 10 : xn, yh, C.acc, al, 10.5);
+  }
   // species strip
   if (strip && c.frac.length) {
     const y = strip.y, n = A.n;
@@ -16004,12 +16263,79 @@ function ukResult() {
   return o.join('');
 }
 
+/* ---------- the add-titrant buttons on the bench ---------- */
+const IC = {
+  drop: '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1.2C4.6 3.2 1.8 6.6 1.8 9.1a4.2 4.2 0 0 0 8.4 0C10.2 6.6 7.4 3.2 6 1.2z" fill="currentColor"/></svg>',
+  pour: '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1.5v7.2M3.2 6 6 8.9 8.8 6M2 12.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  play: '<svg viewBox="0 0 12 12" aria-hidden="true" class="hico"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>',
+  pause: '<svg viewBox="0 0 12 12" aria-hidden="true" class="hico"><path d="M3 2h2.2v8H3zM6.8 2H9v8H6.8z" fill="currentColor"/></svg>',
+  check: '<svg viewBox="0 0 12 12" aria-hidden="true" class="hico"><path d="M2 6.4 4.8 9 10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+let dockKey = '', dockPos = '';
+function renderDock() {
+  const d = $('#tiDock');
+  if (S.v === 'cmp' || (S.v === 'uk' && !S.uk)) { d.hidden = true; dockKey = ''; return; }
+  const A = (S.v === 'uk' ? PU() : PC()).A, key = S.v + A.tit;
+  if (key !== dockKey) {
+    dockKey = key; dockPos = '';
+    d.style.setProperty('--tc', isAc(A) ? C.oh : C.prot);
+    d.innerHTML = `<button type="button" class="pri" data-add="${DROP}" title="Add one drop (0.05 mL) of ${A.tit} · Space">${IC.drop}1 drop<span class="tdk-k">Space</span></button>` +
+      `<button type="button" class="tdk-h" data-add="0.5" title="Add 0.5 mL of ${A.tit}">+0.5 mL</button>` +
+      `<button type="button" class="tdk-1" data-add="1" title="Add 1 mL of ${A.tit}">+1 mL</button>` +
+      `<button type="button" class="tipour" data-pour="1" aria-pressed="false" title="Keep pressed to let ${A.tit} run in · or hold ↓">${IC.pour}<span><span class="tdk-pl">Hold to </span>pour</span></button>`;
+  }
+  d.hidden = false;
+  const full = target() >= maxX() - 1e-9;
+  d.querySelectorAll('[data-add]').forEach(b => { b.disabled = full; });
+  d.querySelector('[data-pour]').disabled = full && !rig.pour;
+}
+function placeDock() {   // follow the bench; drop the less useful buttons when it is narrow
+  const d = $('#tiDock');
+  if (d.hidden || !LY || !LY.B) return;
+  const k = LY.B.dock, pos = `${Math.round(k.x)}|${Math.round(k.y)}|${Math.round(k.w)}`;
+  if (pos === dockPos) return;
+  dockPos = pos;
+  Object.assign(d.style, {left: k.x + 'px', top: k.y + 'px', width: k.w + 'px'});
+  d.classList.remove('n1', 'n2', 'n3');
+  for (const c of ['n1', 'n2', 'n3']) { if (d.scrollWidth <= k.w + 1) break; d.classList.add(c); }
+}
+function addDrop(v) {
+  if (S.v === 'cmp' || (S.v === 'uk' && !S.uk)) return;
+  playing = false; setX(target() + (v || DROP)); changed(true);
+}
+function pourStart() {
+  if (S.v === 'cmp' || (S.v === 'uk' && !S.uk) || target() >= maxX() - 1e-9) return;
+  playing = false; rig.pour = true;
+  document.querySelectorAll('#tiApp [data-pour]').forEach(q => q.setAttribute('aria-pressed', 'true'));
+  renderHud();
+}
+const pourRate = () => S.v === 'uk' ? 2.2 : clamp(curveOf(PC()).V1 / 12, 0.6, 5);   // mL per second
+function seenTap() { if (!tapSeen) { tapSeen = true; ls.set('aov.ti.tap', '1'); } }
+function onTap(x, y) {   // the burette, its tap and tip
+  if (!LY || !LY.B || S.v === 'cmp') return false;
+  const B = LY.B, t = B.tube, r = coarse.matches ? 26 : 20;
+  return (Math.abs(x - B.cx) <= r && y >= t.bot - 10 && y <= B.tip + 12) || (Math.abs(x - B.cx) <= t.w / 2 + 8 && y >= t.top && y < t.bot);
+}
+function endPointHere() {
+  if (!S.uk) return;
+  S.uk.vend = S.uk.x;
+  if (S.ukMeter && !S.uk.pts.some(q => Math.abs(q[0] - S.uk.x) < 1e-6)) S.uk.pts.push([S.uk.x, at(PU(), S.uk.x).pH]);
+  changed();
+}
+
 /* ---------- HUD, legend, title ---------- */
 function renderHud() {
   let h = '';
-  if (S.v === 'curve') h = `<button class="hbtn" type="button" data-act="play">${playing ? 'Pause' : S.x >= curveOf(PC()).xMax - 1e-9 ? 'Titrate again' : 'Titrate'}</button><button class="hbtn" type="button" data-act="drop">1 drop</button><button class="hbtn" type="button" data-act="zero">Empty flask</button>`;
-  else if (S.v === 'uk') h = `<button class="hbtn" type="button" data-act="drop">1 drop</button><button class="hbtn tipour" type="button" data-pour="1" aria-pressed="${rig.pour}">Hold to pour</button><button class="hbtn" type="button" data-act="new">New sample</button>`;
+  if (S.v === 'curve') {
+    const done = S.x >= curveOf(PC()).xMax - 1e-9;
+    h = `<button class="hbtn go" type="button" data-act="play" title="Let the titrant run in by itself, slowing down at the key points">${playing ? IC.pause + 'Pause' : IC.play + (done ? 'Titrate again' : 'Auto-titrate')}</button><button class="hbtn" type="button" data-act="zero">Empty flask</button>`;
+  } else if (S.v === 'uk' && S.uk) {
+    const uk = S.uk, ve = uk.x, same = uk.vend != null && Math.abs(uk.vend - ve) < 1e-6;
+    const lab = uk.vend == null ? 'Record end point' : same ? 'End point recorded' : 'Move end point here';
+    h = `<button class="hbtn go" type="button" data-act="end" title="When the indicator’s colour stays, record the burette reading"${ve < 1e-9 || uk.checked || same ? ' disabled' : ''}>${IC.check}${lab}</button><button class="hbtn" type="button" data-act="new">New sample</button>`;
+  }
   setHTML($('#tiHud'), h);
+  renderDock();
   const it = (cls, c, t) => `<span><i class="${cls}" style="background:${c}"></i><em>${t}</em></span>`;
   let lg = [];
   if (S.v === 'curve') {
@@ -16072,12 +16398,16 @@ function frame(now) {
   if ($('#tiApp').hidden) { playing = false; rig.pour = false; return; }
   const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0)); last = now;
   if (playing && S.v === 'curve') stepPlay(dt);
-  if (rig.pour && S.v === 'uk' && S.uk) { if (S.uk.r0 + S.uk.x >= UCAP - 1e-9) stopPour(); else { setX(S.uk.x + 2.2 * dt); dirty = true; } }
+  if (rig.pour && S.v !== 'cmp' && (S.v === 'curve' || S.uk)) {
+    const mx = maxX(), cur = target();
+    if (cur >= mx - 1e-9) stopPour(); else { setX(Math.min(mx, cur + pourRate() * dt)); dirty = true; }
+  }
   LY = layout();
+  placeDock();
   stepRig(dt);
   draw();
   uiT += dt;
-  if (dirty && uiT > 0.12) { uiT = 0; dirty = false; save(); renderPanel(); if (S.v === 'curve') renderHud(); }
+  if (dirty && uiT > 0.12) { uiT = 0; dirty = false; save(); renderPanel(); renderHud(); }
   raf = requestAnimationFrame(frame);
 }
 function resize() {
@@ -16088,7 +16418,7 @@ function resize() {
   measureHud(); LY = layout(); draw();
 }
 function changed(light) { save(); if (light) dirty = true; else renderPanel(); renderHud(); }
-function stopPour() { if (!rig.pour) return; rig.pour = false; rig.rec = true; document.querySelectorAll('[data-pour]').forEach(b => b.setAttribute('aria-pressed', 'false')); save(); renderPanel(); }
+function stopPour() { if (!rig.pour) return; rig.pour = false; rig.rec = true; document.querySelectorAll('#tiApp [data-pour]').forEach(b => b.setAttribute('aria-pressed', 'false')); save(); renderPanel(); renderHud(); }
 function setParams(fn) {   // change the sample or titrant: keep the fraction of the way to equivalence
   const old = curveOf(PC()), f = S.x / old.V1;
   fn(); const c = curveOf(PC());
@@ -16099,6 +16429,7 @@ function eventPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX -
 function onChart(x, y) { if (!LY || S.v === 'uk') return false; const k = LY.gr, pad = 14; return x >= k.x - pad && x <= k.x + k.w + pad && y >= k.y - pad && y <= k.y + k.h + pad; }
 function dragTo(x) {
   const k = LY.gr;
+  if (!dragSeen) { dragSeen = true; ls.set('aov.ti.drag', '1'); }
   if (S.v === 'curve') { const c = curveOf(PC()); playing = false; setX(Math.round(clamp((x - k.x) / k.w * c.xMax, 0, c.xMax) * 20) / 20); changed(true); }
   else { const xm = cmpX(famList()); S.cur = Math.round(clamp((x - k.x) / k.w * xm, 0, xm) * 20) / 20; changed(true); }
 }
@@ -16119,9 +16450,15 @@ function bind() {
   });
   $('#tiX').addEventListener('input', e => { playing = false; setX(+e.target.value); changed(true); });
   $('#tiAdd').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return; playing = false;
-    if (b.dataset.z) setX(0); else setX(S.x + +b.dataset.d);
+    const b = e.target.closest('button'); if (!b || b.dataset.pour) return; playing = false;
+    if (b.dataset.z) { setX(0); changed(); return; }
+    setX(S.x + +b.dataset.d);
     changed(true);
+  });
+  $('#tiDock').addEventListener('click', e => {
+    const b = e.target.closest('button[data-add]'); if (!b || b.disabled) return;
+    addDrop(+b.dataset.add);
+    if (++dockUses >= 3) seenTap();
   });
   $('#tiDer').addEventListener('change', e => { S.der = e.target.checked; changed(); });
   $('#tiSpc').addEventListener('change', e => { S.spc = e.target.checked; changed(); });
@@ -16151,7 +16488,7 @@ function bind() {
   $('#tiUkRedo').addEventListener('click', () => { const u = S.uk; Object.assign(u, {x: 0, pts: S.ukMeter ? [[0, at(PU(), 0).pH]] : [], vend: null, ans: '', idAns: '', checked: false}); resetRig(); changed(); });
   $('#tiUkInd').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.ukInd = b.dataset.i; changed(); });
   $('#tiUkAdd').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b || !S.uk) return; setX(S.uk.x + +b.dataset.d); changed(true); });
-  $('#tiUkEnd').addEventListener('click', () => { if (!S.uk) return; S.uk.vend = S.uk.x; if (S.ukMeter && !S.uk.pts.some(q => Math.abs(q[0] - S.uk.x) < 1e-6)) S.uk.pts.push([S.uk.x, at(PU(), S.uk.x).pH]); changed(); });
+  $('#tiUkEnd').addEventListener('click', endPointHere);
   $('#tiUkAns').addEventListener('input', e => { if (S.uk) { S.uk.ans = e.target.value; save(); } });
   $('#tiUkId').addEventListener('change', e => { if (S.uk) { S.uk.idAns = e.target.value; save(); } });
   $('#tiUkCheck').addEventListener('click', () => { if (!S.uk || S.uk.vend == null) return; S.uk.ans = $('#tiUkAns').value; S.uk.checked = true; changed(); });
@@ -16163,23 +16500,70 @@ function bind() {
       if (playing) playing = false;
       else { const c = curveOf(PC()); if (S.x >= c.xMax - 1e-9) { S.x = 0; resetRig(); } playing = true; hold = 0; }
       renderHud();
-    } else if (a === 'drop') { playing = false; setX(target() + DROP); changed(true); }
+    } else if (a === 'drop') addDrop();
     else if (a === 'zero') { playing = false; setX(0); changed(); }
     else if (a === 'new') { newSample(); changed(); }
+    else if (a === 'end') {   // record it, then bring the answer form into view
+      endPointHere();
+      const f = $('#tiUkForm'); if (f && !f.hidden) { f.scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'}); f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash'); }
+    }
   });
-  // hold to pour (HUD or panel)
+  // hold to pour: the panel and bench buttons
   document.addEventListener('pointerdown', e => {
-    const b = e.target.closest && e.target.closest('#tiApp [data-pour]'); if (!b || S.v !== 'uk' || !S.uk) return;
-    e.preventDefault(); rig.pour = true; document.querySelectorAll('[data-pour]').forEach(q => q.setAttribute('aria-pressed', 'true'));
+    const b = e.target.closest && e.target.closest('#tiApp [data-pour]'); if (!b || b.disabled || e.button > 0) return;
+    e.preventDefault(); pourStart();
   });
   document.addEventListener('pointerup', stopPour); document.addEventListener('pointercancel', stopPour);
-  // drag on the chart
-  cv.addEventListener('pointerdown', e => { if (e.button > 0) return; const [x, y] = eventPos(e); if (!onChart(x, y)) return; drag = {id: e.pointerId}; cv.setPointerCapture(e.pointerId); dragTo(x); });
-  cv.addEventListener('pointermove', e => { const [x, y] = eventPos(e); if (drag && e.pointerId === drag.id) { dragTo(x); return; } cv.style.cursor = onChart(x, y) ? 'crosshair' : 'default'; });
-  const end = e => { if (drag && e.pointerId === drag.id) { drag = null; renderPanel(); } };
+  document.querySelectorAll('#tiApp [data-pour]').forEach(b => b.addEventListener('contextmenu', e => e.preventDefault()));
+  $('#tiDock').addEventListener('contextmenu', e => e.preventDefault());
+  // on the canvas: the burette's tap (click = a drop, hold = pour) and dragging along the chart
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0) return; const [x, y] = eventPos(e);
+    if (onTap(x, y)) {
+      e.preventDefault(); cv.setPointerCapture(e.pointerId); seenTap();
+      tap = {id: e.pointerId, pour: false, t: setTimeout(() => { if (tap) { tap.pour = true; pourStart(); } }, 260)};
+      return;
+    }
+    if (!onChart(x, y)) return; drag = {id: e.pointerId}; cv.setPointerCapture(e.pointerId); dragTo(x);
+  });
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = eventPos(e); if (drag && e.pointerId === drag.id) { dragTo(x); return; }
+    if (tap) return;
+    tapHover = onTap(x, y) && e.pointerType !== 'touch';
+    cv.style.cursor = tapHover ? 'pointer' : onChart(x, y) ? 'ew-resize' : 'default';
+  });
+  cv.addEventListener('pointerleave', () => { tapHover = false; });
+  const end = e => {
+    if (tap && e.pointerId === tap.id) {
+      clearTimeout(tap.t); const was = tap; tap = null;
+      if (was.pour) stopPour(); else if (e.type === 'pointerup') addDrop();
+      return;
+    }
+    if (drag && e.pointerId === drag.id) { drag = null; renderPanel(); }
+  };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('contextmenu', e => { if (onTap(...eventPos(e))) e.preventDefault(); });
+  // keyboard: Space = a drop, hold ↓ = pour
+  document.addEventListener('keydown', e => {
+    if ($('#tiApp').hidden || S.v === 'cmp' || e.ctrlKey || e.metaKey || e.altKey || document.body.classList.contains('guide-on')) return;
+    if (e.key !== ' ' && e.key !== 'ArrowDown') return;
+    const el = e.target && e.target.nodeType === 1 ? e.target : null;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.closest('.cfloat,[role=dialog],[role=menu]'))) return;
+    // a control reached with the keyboard keeps its own keys; one that was only clicked does not
+    const kb = el && el !== document.body && el.matches(':focus-visible');
+    if (e.key === ' ') { if (kb) return; e.preventDefault(); if (!e.repeat) addDrop(); }
+    else { if (kb && el.closest('[role=radiogroup]')) return; e.preventDefault(); if (!rig.pour) pourStart(); }
+  });
+  document.addEventListener('keyup', e => { if (e.key === 'ArrowDown') stopPour(); });
+  window.addEventListener('blur', stopPour);
   new ResizeObserver(resize).observe($('#tiViewer'));
 }
+// places on the canvas the "How to use" guide can point at (page coordinates)
+const GA = window.GUIDE_AT = window.GUIDE_AT || {};
+const pageRect = (x, y, w, h) => { const r = cv.getBoundingClientRect(); return {left: r.left + x, top: r.top + y, width: w, height: h}; };
+GA.tiTap = () => LY && LY.B ? pageRect(LY.B.cx - 30, LY.B.tube.bot - 22, 60, LY.B.tip - LY.B.tube.bot + 36) : null;
+GA.tiBench = () => LY && LY.B ? pageRect(LY.B.cell.x - 6, LY.B.cell.y - 6, LY.B.cell.w + 12, LY.B.dock.y + 40 - LY.B.cell.y) : null;
+GA.tiChart = () => LY && LY.gr ? pageRect(LY.gr.x - 44, LY.gr.y - 26, LY.gr.w + 54, LY.gr.h + 62) : null;
 window.initTitration = function () {
   if (!inited) { inited = true; bind(); }
   if (S.v === 'uk' && !S.uk) newSample();
@@ -17221,7 +17605,8 @@ window.CalcCore = (function () {
   const head = document.querySelector('header.site'), nav = $('#siteNav');
   function fitHeader() {
     head.classList.remove('t1', 't2', 't3');
-    for (const c of ['t1', 't2', 't3']) { if (nav.scrollWidth <= nav.clientWidth + 1) break; head.classList.add(c); }
+    head.classList.remove('tt');
+    for (const c of ['t1', 't2', 'tt', 't3']) { if (nav.scrollWidth <= nav.clientWidth + 1) break; head.classList.add(c); }
   }
   window.addEventListener('resize', fitHeader);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
@@ -17244,6 +17629,409 @@ window.CalcCore = (function () {
   }
   window.addEventListener('hashchange', route);
   route();
+})();
+</script>
+<script id="tour">
+/* ===== "How to use": a guided tour of each tool, hints on the viewer, step arrows =====
+   GUIDES[page id] = {steps, hint}. A step is {at, t, d, try?, v?}:
+     at  — a CSS selector (every visible match is outlined together), or the name of a function in window.GUIDE_AT that
+           returns where something drawn on a canvas is ({left, top, width, height} in page coordinates);
+     t/d — title and text (text may be a function, for click/tap wording); try — a short "Try it" line;
+     v   — show the step only in that view of the tool (the app's data-v or data-m).
+   Steps whose target is not on screen in the current view are skipped. The tour opens by itself the first time each
+   tool is opened (unless that is switched off), and from the header's "How to use" button, or the ? key, any time. */
+(function () {
+  const $ = s => document.querySelector(s);
+  const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = window.matchMedia('(pointer:coarse)');
+  const ck = () => coarse.matches ? 'Tap' : 'Click', ckl = () => coarse.matches ? 'tap' : 'click';
+  const ROT = () => coarse.matches ? 'Drag to rotate, pinch to zoom' : 'Drag to rotate, scroll to zoom, right-drag to pan';
+  const ROT3 = () => `${ROT()}. <b>Reset view</b> (top right) brings it back.`;
+
+  /* ---------- what each tour says ---------- */
+  const GUIDES = {
+    orbitals: {hint: ROT, steps: [
+      {at: '#elApp section[aria-label="Element"] .el, #zRange', t: 'Pick an element', d: () => `Type an atomic number, symbol or name — <b>26</b>, <b>Fe</b>, <b>iron</b> — and press Enter, step with ‹ ›, or drag the slider. <b>Periodic table</b> lets you ${ckl()} one.`, try: 'type Cu and press Enter'},
+      {at: '#elApp .erow', t: 'Make it an ion', d: '<b>− e⁻</b> and <b>+ e⁻</b> take electrons away or add them; the configuration and the orbitals follow.'},
+      {at: '#elMode', t: 'Choose how it is drawn', d: '<b>Lobes</b>: the surface that holds most of each electron. <b>Electron cloud</b>: a dot picture of where it is likely to be. <b>Bohr model</b>: shells, as in an intro course.'},
+      {at: '#viewer', t: 'Turn it around', d: ROT3},
+      {at: '#elApp section[aria-label="Orbitals"]', t: 'Show only some orbitals', d: 'Every occupied orbital, in filling order. The eye shows or hides one, the target shows it alone; <b>Valence</b> keeps just the outer ones.'}
+    ]},
+    quantum: {hint: ROT, steps: [
+      {at: '#qForm', t: 'Type an orbital', d: 'A name like <b>3d xy</b> or <b>4f</b>, or four numbers like <b>3 2 −1 +½</b>, then <b>Draw</b>.'},
+      {at: '#qApp .qnums', t: 'Or pick n, l and mₗ', d: 'Choose n first, then l, then mₗ — values that aren’t allowed are greyed out, with the rule underneath. mₛ only flips the spin.', try: 'pick n = 3, then l = 2'},
+      {at: '#qViewer', t: 'The orbital in 3D', d: () => `The two colours are the + and − signs of ψ; the nodes are where it changes sign. ${ROT()}.`},
+      {at: '#qChart', t: 'How far out the electron is', d: 'r²R²(r) is the chance of finding it at each distance from the nucleus. The dips to zero are the radial nodes.'},
+      {at: '#qApp section[aria-label="Display"]', t: 'Change the picture', d: 'Real or complex form, a surface or a cloud of dots, and a cutaway to see inside.'}
+    ]},
+    trends: {hint: () => `${ck()} a bar to select it · ${ROT().toLowerCase()}`, steps: [
+      {at: '#tProp', t: 'Choose a property', d: 'Each element is a bar as tall as that property: atomic radius, ionization energy, electron affinity, electronegativity, metallic character.'},
+      {at: '#tView', t: 'Line the bars up', d: '<b>Across a period</b> and <b>Down a group</b> turn the table so each trend reads like a graph; <b>Top</b> makes it a heat map.'},
+      {at: '#tViewer', t: () => `${ck()} any element`, d: () => `${ck()} a bar to select it and read its value. ${ROT()}.`},
+      {at: '#tApp section[aria-label="Selected element"]', t: 'Read the selected element', d: 'Its value and rank, and charts across its period and down its group. <b>Period</b> or <b>Group</b> highlights them on the table.'}
+    ]},
+    lewis: {steps: [
+      {at: '#lForm', t: 'Type a molecule or ion', d: 'Write the formula with the charge at the end — <b>SO4^2-</b>, <b>NH4+</b>, <b>C2H4</b> — and press <b>Draw</b>.', try: 'type CO3^2- and press Draw'},
+      {at: '#lPresets', t: 'Or pick an example', d: 'Grouped by what they show: octets, ions, resonance, expanded octets and odd-electron species.'},
+      {at: '#lSteps', t: 'Build it step by step', d: 'The textbook method: count valence electrons, connect the atoms, complete the octets, then make multiple bonds.'},
+      {at: '#lViewer', t: 'Read the structure', d: () => `${coarse.matches ? 'Tap' : 'Hover over'} an atom for its electron count and formal charge. With resonance, step through the forms or show <b>All forms</b> (top right).`},
+      {at: '#lApp section[aria-label="Shape"]', t: 'From Lewis structure to shape', d: 'The VSEPR shape that follows; <b>3D model →</b> opens it in the VSEPR tool.'}
+    ]},
+    vsepr: {hint: ROT, steps: [
+      {at: '#vSrc', t: 'Build it two ways', d: '<b>Set n and m</b> builds AXₙEₘ from bonded atoms and lone pairs; <b>From a formula</b> takes a real molecule like SF₄.'},
+      {at: '#vBuild', t: 'Add atoms and lone pairs', d: () => `− and + change the bonded atoms X and lone pairs E, or ${ckl()} a shape in the table.`, try: 'add a lone pair to AX₄'},
+      {at: '#vViewer', t: 'Turn the molecule', d: () => `Lone pairs are the see-through lobes; the arcs are bond angles. ${ROT()}.`},
+      {at: '#vApp section[aria-label="Polarity"]', t: 'Is it polar?', d: '<b>Show polarity</b> adds bond dipoles, the net dipole and δ+ / δ−. In a symmetric shape the bond dipoles cancel.'}
+    ]},
+    vbt: {hint: ROT, steps: [
+      {at: '#bMode', t: 'Two topics', d: '<b>Hybridization</b>: one atom mixes its orbitals into hybrids. <b>σ and π bonds</b>: two atoms come together and overlap.'},
+      {at: '#bSet', t: 'Pick a hybrid set', d: 'sp, sp², sp³, sp³d or sp³d² — then a central atom below.'},
+      {at: '#bBoxes', t: 'Follow the electrons', d: 'Ground state → promoted → hybridized: the orbital diagram shows where each electron goes.'},
+      {at: '#bOv section[aria-label="Overlap"]', t: 'Choose the bond', d: 'A σ bond, or σ with one or two π bonds — and for σ, which orbitals overlap: s–s, s–p, p–p or a hybrid.'},
+      {at: '#bApp section[aria-label="Distance"]', t: 'Bring the atoms together', d: 'Drag the distance (or press play): the energy curve shows where the bond is most stable.'},
+      {at: '#bViewer', t: 'Look closer', d: () => `Darker colours are the − phase. ${ROT()}.`}
+    ]},
+    mo: {hint: ROT, steps: [
+      {at: '#mMode', t: 'General or a real molecule', d: '<b>General</b>: two identical atoms with any number of valence electrons. <b>Molecules</b>: H₂ to Ne₂ and their ions.'},
+      {at: '#mGenBox, #mMolBox', t: 'Set the electrons', d: 'Change the count (or pick a molecule): the levels fill from the bottom up, one electron per orbital before pairing.'},
+      {at: '#mDiag', t: () => `${ck()} a level`, d: () => `${ck()} any orbital in the diagram to draw it in 3D. Bonding orbitals gather between the nuclei; antibonding ones have a node there.`},
+      {at: '#mRead', t: 'Bond order and magnetism', d: 'Bond order = ½ (bonding − antibonding electrons). Unpaired electrons make the molecule paramagnetic.'},
+      {at: '#mViewer', t: 'Turn the orbital', d: ROT3}
+    ]},
+    imf: {hint: () => coarse.matches ? 'Drag a molecule to move it' : 'Drag either molecule to move it', steps: [
+      {at: '#iMode', t: 'Pick a force', d: 'London dispersion, dipole–dipole or hydrogen bonding — or all of them together.'},
+      {at: '#iSubs', t: 'Pick a substance', d: 'Each one shows the forces it really has, with its boiling point.'},
+      {at: '#iViewer', t: 'Watch two molecules', d: 'In <b>Close-up</b>, drag either molecule closer or further; the graph below tracks the attraction. <b>Many molecules</b> (top right) simulates a whole sample.'},
+      {at: '#iApp section[aria-label="Conditions"]', t: 'Change the conditions', d: 'The distance between the two, or — with many molecules — the temperature, to see when the substance condenses.'}
+    ]},
+    cells: {hint: ROT, steps: [
+      {at: '#uType', t: 'Choose a structure', d: 'Simple, body-centred and face-centred cubic, and the ionic NaCl, CsCl and zinc blende.'},
+      {at: '#uStyle', t: 'Cut at the cell, or whole atoms', d: '<b>Cut at cell</b> keeps only the part of each atom inside the cube — the part you count. <b>Positions</b> shrinks the atoms to points.'},
+      {at: '#uViewer', t: 'Turn the cell', d: ROT3},
+      {at: '#uCount', t: 'Count the atoms', d: 'Corners count ⅛, edges ¼, faces ½, inside 1. The sections below turn that into the edge length and the density.'}
+    ]},
+    phase: {hint: 'Drag the point across the lines', steps: [
+      {at: '#pSub2', t: 'Water or carbon dioxide', d: 'Water’s solid–liquid line leans left (ice is less dense than water); CO₂’s leans right.'},
+      {at: '#pViewer', t: 'Drag the point', d: 'Move it anywhere on the diagram: the panel shows which phase is stable there and what the particles are doing.', try: 'drag it across the boiling line'},
+      {at: '#pAxes', t: 'Sketch or to scale', d: 'The textbook sketch spreads the key points out; <b>To scale</b> uses real values, with pressure on a log scale.'},
+      {at: '#pApp section[aria-label="Phase changes"]', t: 'Follow a phase change', d: 'Pick melting, boiling, sublimation or a path around the critical point, and the point travels along it.'}
+    ]},
+    dissolve: {steps: [
+      {at: '#dApp section[aria-label="Attractions"]', t: 'Set the three attractions', d: 'Solute–solute, solvent–solvent and solute–solvent, from 1 (weak) to 10 (strong) — or pick a real pair under the sliders.'},
+      {at: '#dSteps', t: 'The three steps', d: () => `Separate the solute, separate the solvent, then mix. ${ck()} a step to play just that one.`},
+      {at: '#dViewer .stepnav', t: 'Step through it here too', d: '‹ and › move between the steps; Pause and Replay are next to them.'},
+      {at: '#dDiag', t: 'Add up the enthalpy', d: 'ΔH<sub>soln</sub> = ΔH₁ + ΔH₂ + ΔH₃. Pulling particles apart costs energy; mixing gives some back.'}
+    ]},
+    solubility: {hint: 'Drag the point to set the temperature and the amount', steps: [
+      {at: '#sSubs', t: 'Pick a substance', d: 'Each curve is the most that dissolves in 100 g of water at each temperature. <b>Show all curves</b> compares them.'},
+      {at: '#sViewer', t: 'Drag the point', d: 'Sideways sets the temperature, up and down the amount of solute. Below the curve: unsaturated. On it: saturated. Above it: supersaturated.', try: 'drag it above the curve'},
+      {at: '#sApp section[aria-label="Beaker"]', t: 'See it in the beaker', d: 'How much has dissolved, and how much is left as solid.'},
+      {at: '#sApp section[aria-label="Change the temperature"]', t: 'Cool it or heat it', d: 'Change the temperature but keep the same solute, and see how much crystallizes out.'}
+    ]},
+    osmosis: {steps: [
+      {at: '#oMode', t: 'U-tube or red blood cells', d: 'The U-tube measures osmotic pressure; the cells show what it does to living tissue.'},
+      {at: '#oApp section[aria-label="Concentrations and temperature"]', t: 'Set the two sides', d: 'A concentration for each arm of the tube. Water moves toward the side with more dissolved particles.'},
+      {at: '#oViewer', v: 'tube', t: 'Watch the water move', d: 'The levels rise and fall; the close-up counts water molecules crossing the membrane each way.'},
+      {at: 'oPiston', t: 'Push back with the piston', d: 'Drag the piston down to press on the right side. When the push equals ΔΠ the levels stop moving — that is the osmotic pressure. Push harder for reverse osmosis.', try: 'drag the piston down until the flow stops'},
+      {at: '#oCalc', t: 'Work it out', d: 'Π = iMRT for the numbers on screen.'},
+      {at: '#oCSol', t: 'Choose what is outside the cells', d: 'Glucose, NaCl or other solutes, at any concentration.'},
+      {at: '#oCC', t: 'Change the concentration', d: 'Hypotonic: cells swell and can burst. Isotonic: nothing changes. Hypertonic: they shrivel.'},
+      {at: '#oViewer', v: 'cell', t: 'Watch the cells', d: 'Water crosses each cell’s membrane toward the side with more dissolved particles; <b>Fresh cells</b> (top right) starts again.'}
+    ]},
+    acidbase: {steps: [
+      {at: '#abMode', t: 'Three definitions', d: '<b>Arrhenius</b>: H⁺ and OH⁻ in water. <b>Brønsted–Lowry</b>: a proton moves from acid to base. <b>Lewis</b>: a lone pair forms a bond. Each covers more than the last.'},
+      {at: '#abArrS', t: 'Put something in water', d: 'Strong and weak acids and bases, and a neutralization; the amount slider sits below.'},
+      {at: '#abLad', t: 'Pick an acid and a base', d: () => `${ck()} any acid and any base on the ladder — strongest acids at the top — or use a classic pair below it.`},
+      {at: '#abLwA, #abLwB', t: 'Pick a Lewis acid and base', d: 'An electron-pair acceptor and a donor; the bright pairs form an adduct or a complex ion.'},
+      {at: '#abViewer', t: 'Watch it molecule by molecule', d: 'The animation plays the reaction; ‹ › (top right) steps through it, with Pause and Replay.'},
+      {at: '#abArrSteps, #abBlSteps, #abLwSteps', t: 'Step by step', d: () => `${ck()} a step to play just that one.`},
+      {at: '#abFit', t: 'Which theories cover it?', d: 'Nested sets show which definitions this example fits.'}
+    ]},
+    buffer: {steps: [
+      {at: '#bfMode', t: 'Three views', d: '<b>Add acid or base</b> to a buffer and to plain water, follow a <b>Titration curve</b>, or <b>Make a buffer</b> for a target pH.'},
+      {at: '#bfPairs', t: 'Pick a conjugate pair', d: 'A weak acid with its salt, or a weak base with its salt. Its pKₐ sets the pH it holds.'},
+      {at: 'bfDroppers', v: 'add', t: 'Add acid or base', d: () => `${ck()} a dropper — <b>HCl</b> or <b>NaOH</b> — to add 1 mL to both beakers; keep it pressed to keep dripping. The buffer’s pH hardly moves; the water’s jumps.`, try: `click an HCl dropper a few times`},
+      {at: 'bfChart', v: 'add', t: 'Read the change', d: 'Both pH curves against what has been added: drag along the chart to move anywhere.'},
+      {at: '#bfAddP section[aria-label="Work it out"]', v: 'add', t: 'Work it out', d: 'React first, then Henderson–Hasselbalch — with the numbers on screen.'},
+      {at: 'bfBurette', v: 'tit', t: 'Titrate', d: () => `${ck()} the burette (or <b>Titrate</b>, top right) to start and stop. It slows down at the half-way and equivalence points.`},
+      {at: 'bfChart', v: 'tit', t: 'Drag along the curve', d: 'Jump to any point: the buffer region, pH = pKₐ at half-way, the equivalence point.'},
+      {at: '#bfMakeP section[aria-label="What you want"]', t: 'Say what you need', d: 'A target pH, the total concentration and the volume.'},
+      {at: '#bfRecipe', t: 'Get the recipe', d: 'Two ways to make it, with the amounts; <b>Try it in the beaker →</b> tests it with added acid and base.'}
+    ]},
+    titration: {steps: [
+      {at: 'tiTap', v: 'curve', t: 'Add titrant from the burette', d: () => `${ck()} the burette’s tap for one drop; keep it pressed to let titrant pour in. <b>Space</b> adds a drop and holding <b>↓</b> pours.`, try: () => `${ckl()} the tap a few times`},
+      {at: '#tiDock', v: 'curve', t: 'Or add a set amount', d: 'One drop is 0.05 mL. Add millilitres while you’re far from the jump, then single drops near it — the indicator flashes there.'},
+      {at: 'tiChart', v: 'curve', t: 'Follow the curve', d: 'Each addition moves the point along the pH curve. Drag along the chart to jump anywhere; half-way (pH = pKₐ) and equivalence are marked.'},
+      {at: '#tiHud [data-act="play"]', v: 'curve', t: 'Or let it run', d: '<b>Auto-titrate</b> adds titrant for you and pauses at the key points.'},
+      {at: '#tiApp section[aria-label="In the flask"]', v: 'curve', t: 'Choose the sample', d: 'Strong, weak and polyprotic acids with NaOH, or bases with HCl. The amounts are just below.'},
+      {at: '#tiCalc', v: 'curve', t: 'Work it out', d: 'The calculation for wherever you are on the curve: an ICE table, Henderson–Hasselbalch, or the excess titrant.'},
+      {at: '#tiMode', v: 'curve', t: 'Two more views', d: '<b>Compare curves</b> side by side, or titrate an <b>Unknown sample</b> and find its concentration yourself.'},
+      {at: '#tiApp section[aria-label="Your sample"]', v: 'uk', t: 'Your unknown sample', d: '25.00 mL of an acid or base whose concentration you have to find. Choose an indicator below before you start.'},
+      {at: 'tiTap', v: 'uk', t: 'Titrate it', d: () => `${ck()} the tap for a drop, keep it pressed to pour, or use the buttons under the bench. Read the burette as in the lab — it doesn’t start at zero.`},
+      {at: '#tiHud [data-act="end"]', v: 'uk', t: 'Record the end point', d: 'When the indicator’s colour stays, record the reading. Then type the concentration you work out and check it.'},
+      {at: '#tiUkDataS', v: 'uk', t: 'Your readings', d: 'With the pH meter in, every addition is logged; the big ΔpH shows where the jump was.'},
+      {at: '#tiFam', v: 'cmp', t: 'What to compare', d: 'Acid or base strength, concentration, or up to five picks of your own.'},
+      {at: 'tiChart', v: 'cmp', t: 'Read across the curves', d: 'Drag on the chart (or the slider) to read every curve at the same volume.'},
+      {at: '#tiCmpTab', v: 'cmp', t: 'Side by side', d: 'Starting pH, pH at half-way and at equivalence, and the size of each jump.'}
+    ]},
+    calorimeter: {steps: [
+      {at: '#cFuel', t: 'Pick a sample', d: 'Benzoic acid is the standard used to calibrate; the rest are fuels and foods.'},
+      {at: 'cIgn', t: 'Ignite it', d: () => `${ck()} the ignition unit (or <b>Start & ignite</b>, top right). The sample burns in O₂ and the water temperature climbs, then levels off.`, try: () => `${ckl()} the ignition unit`},
+      {at: '#cViewer', t: 'Inside the calorimeter', d: 'The steel bomb sits in a bucket of water inside an insulated jacket; the chart records the temperature.'},
+      {at: '#cApp section[aria-label="Calorimeter"]', t: 'Change the set-up', d: 'Water mass, the heat capacity of the hardware, the starting temperature, and heat loss for a realistic curve.'},
+      {at: '#cCalc', t: 'Work it out', d: 'q = C·ΔT, then ΔU and ΔH per mole — or use the known sample to calibrate C.'}
+    ]},
+    gibbs: {steps: [
+      {at: '#gMode', t: 'Two views', d: 'ΔG° against temperature, or G of a reacting mixture against how far the reaction has gone.'},
+      {at: '#gRxA', v: 't', t: 'Pick a reaction', d: 'Real reactions with their ΔH° and ΔS° — or <b>Your own</b>.'},
+      {at: '#gViewer', v: 't', t: 'Drag the temperature', d: 'ΔG° = ΔH° − TΔS° is a straight line. Drag across the chart to change T; where the line crosses zero the reaction switches between spontaneous and not.'},
+      {at: '#gMap', v: 't', t: 'The four sign cases', d: 'Drag the dot to choose the signs of ΔH and ΔS and see when each kind of reaction is spontaneous.'},
+      {at: '#gRxB', v: 'q', t: 'Pick a reaction', d: 'A gas-phase equilibrium: N₂O₄ ⇌ 2 NO₂, the Haber process and others.'},
+      {at: '#gViewer', v: 'q', t: 'G of the mixture', d: 'Drag along the curve to set how far the reaction has gone: its slope is ΔG = ΔG° + RT ln Q, and its lowest point is equilibrium, Q = K.'},
+      {at: '#gRun', v: 'q', t: 'Let it react', d: 'The mixture rolls downhill to equilibrium.'},
+      {at: '#gApp section[aria-label="Conditions"]', v: 'q', t: 'Change T and P', d: 'Watch the minimum — the equilibrium — move.'}
+    ]},
+    calculator: {steps: [
+      {at: '#calcApp .cx-calc', t: 'Type or tap', d: 'Type an expression and press Enter (or =). R, N<sub>A</sub> and other constants, units like atm, and molar masses like <b>M(H2O)</b> work directly.', try: 'type 0.25 R 298 / 1.5 and press Enter'},
+      {at: '#calcApp .cmode', t: 'Round the answer', d: 'Auto, a number of significant figures, scientific notation, or fixed decimals.'},
+      {at: '#cExamples', t: 'Try a chemistry problem', d: () => `${ck()} an example to load it.`},
+      {at: '#calcBtn', t: 'Over any tool', d: 'The calculator button opens the same calculator on top of whatever tool you’re using.'}
+    ]}
+  };
+
+  /* ---------- header button ---------- */
+  const ICON_Q = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg>';
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'site-help'; btn.id = 'helpBtn'; btn.hidden = true;
+  btn.title = 'A short tour of this tool ( ? )'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'guide');
+  btn.innerHTML = ICON_Q + '<span>How to use</span>';
+  $('#calcBtn').before(btn);
+
+  /* ---------- the tour ---------- */
+  const X = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const root = document.createElement('div');
+  root.className = 'gd'; root.id = 'guide'; root.hidden = true;
+  root.innerHTML = `<div class="gd-dim"></div><div class="gd-ring"></div>
+    <div class="gd-pop" role="dialog" aria-modal="false" aria-labelledby="gdT" tabindex="-1">
+      <div class="gd-top"><b>How to use</b><span class="gd-tool"></span><span class="gd-n"></span><button type="button" class="gd-x" aria-label="Close the tour">${X}</button></div>
+      <h3 id="gdT"></h3><div class="gd-d" id="gdD"></div>
+      <div class="gd-foot"><div class="gd-dots" aria-hidden="true"></div><button type="button" class="gd-btn gd-prev">Back</button><button type="button" class="gd-btn pri gd-next">Next</button></div>
+      <label class="gd-auto"><input type="checkbox" class="gd-off"> Open these tours by themselves on a tool’s first visit</label>
+    </div>`;
+  document.body.appendChild(root);
+  const dim = root.querySelector('.gd-dim'), ring = root.querySelector('.gd-ring'), pop = root.querySelector('.gd-pop');
+  const q = s => pop.querySelector(s);
+
+  let cur = null;   // {id, steps, i, auto, rect, back}
+  const pageId = () => document.documentElement.dataset.view || 'home';
+  const viewKey = () => { const a = document.querySelector('.app:not([hidden])'); return a ? (a.dataset.v || a.dataset.m || '') : ''; };
+  const txt = v => typeof v === 'function' ? v() : v;
+
+  function visibleEls(sel) {
+    let els; try { els = [...document.querySelectorAll(sel)]; } catch (e) { return []; }
+    return els.filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest('[hidden]'); });
+  }
+  function targetOf(step) {   // {rect, el} or null
+    if (/^[a-zA-Z]\w*$/.test(step.at) && window.GUIDE_AT && GUIDE_AT[step.at]) {
+      const r = GUIDE_AT[step.at](); if (!r || !(r.width > 0) || !(r.height > 0)) return null;
+      return {rect: {left: r.left, top: r.top, right: r.left + r.width, bottom: r.top + r.height}, el: null};
+    }
+    const els = visibleEls(step.at); if (!els.length) return null;
+    const rs = els.map(e => e.getBoundingClientRect());
+    return {rect: {left: Math.min(...rs.map(r => r.left)), top: Math.min(...rs.map(r => r.top)), right: Math.max(...rs.map(r => r.right)), bottom: Math.max(...rs.map(r => r.bottom))}, el: els[0]};
+  }
+  const usable = step => (!step.v || step.v === viewKey()) && !!targetOf(step);
+
+  function open(id, auto) {
+    const G = GUIDES[id]; if (!G) return;
+    const steps = G.steps.filter(s => !s.v || s.v === viewKey());
+    if (!steps.length) return;
+    if (cur) close(true);
+    cur = {id, steps, i: -1, auto, rect: null, back: document.activeElement};
+    root.hidden = false; document.body.classList.add('guide-on'); btn.setAttribute('aria-expanded', 'true');
+    q('.gd-tool').textContent = '· ' + (document.title.split(' · ')[0] || '');
+    q('.gd-off').checked = ls.get('aov.guide.off') !== '1';
+    q('.gd-auto').hidden = !auto;
+    hideHint();
+    go(0, 1);
+    loop();
+  }
+  function close(silent) {
+    if (!cur) return;
+    ls.set('aov.guide.seen.' + cur.id, '1');
+    const back = cur.back, id = cur.id; cur = null;
+    root.hidden = true; document.body.classList.remove('guide-on'); btn.setAttribute('aria-expanded', 'false');
+    if (!silent) {
+      if (back && back.focus && document.contains(back) && back !== document.body) back.focus({preventScroll: true});
+      setTimeout(() => { if (pageId() === id) showHint(id, 7000); }, 350);
+    }
+  }
+  function go(i, dir) {   // show step i, skipping any whose target isn't on screen
+    const S = cur.steps;
+    while (i >= 0 && i < S.length && !usable(S[i])) i += dir;
+    if (i < 0) { i = cur.i >= 0 ? cur.i : 0; if (!usable(S[i])) { close(); return; } }
+    if (i >= S.length) { close(); return; }
+    cur.i = i;
+    const st = S[i], n = S.filter(usable).length, k = S.slice(0, i + 1).filter(usable).length;
+    q('#gdT').innerHTML = txt(st.t);
+    q('#gdD').innerHTML = `<p>${txt(st.d)}</p>` + (st.try ? `<div class="gd-try">${txt(st.try)}</div>` : '');
+    q('.gd-n').textContent = `${k} / ${n}`;
+    q('.gd-dots').innerHTML = Array.from({length: n}, (_, j) => `<i${j === k - 1 ? ' class="on"' : ''}></i>`).join('');
+    const last = !S.slice(i + 1).some(usable);
+    q('.gd-prev').hidden = k <= 1;
+    q('.gd-next').textContent = last ? 'Done' : 'Next';
+    if (last) q('#gdD').insertAdjacentHTML('beforeend', `<p class="gd-again">See this tour again any time: <b>How to use</b> ${ICON_Q} at the top right, or press <kbd>?</kbd>.</p>`);
+    reveal(st);
+    q('.gd-next').focus({preventScroll: true});
+  }
+  const next = () => cur && go(cur.i + 1, 1), prev = () => cur && go(cur.i - 1, -1);
+
+  /* bring the target on screen: scroll its panel (or, on phones, the page) */
+  const phone = () => window.innerWidth <= 760;
+  function reveal(st) {
+    const t = targetOf(st); if (!t) return;
+    const r = t.rect, top = 54, bot = window.innerHeight - (phone() ? sheetH() + 16 : 12);
+    if (t.el) {
+      let scroller = t.el.parentElement;   // the nearest box that scrolls (a tool's panel, or a page like the calculator's)
+      while (scroller && scroller !== document.body && !(/(auto|scroll)/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight + 1)) scroller = scroller.parentElement;
+      if (scroller === document.body || scroller === document.documentElement) scroller = null;
+      const lim = scroller ? scroller.getBoundingClientRect() : {top, bottom: bot};
+      const vt = Math.max(lim.top + 8, top), vb = Math.min(lim.bottom - 8, bot);
+      if (r.top < vt || r.bottom > vb) {
+        const fit = r.bottom - r.top <= vb - vt;
+        const delta = fit ? (r.top + r.bottom) / 2 - (vt + vb) / 2 : r.top - vt;
+        if (scroller) scroller.scrollBy({top: delta, behavior: calm ? 'auto' : 'smooth'});
+        else window.scrollBy({top: delta, behavior: calm ? 'auto' : 'smooth'});
+      }
+    } else if (r.top < top || r.bottom > bot) {
+      const fit = r.bottom - r.top <= bot - top;
+      window.scrollBy({top: fit ? (r.top + r.bottom) / 2 - (top + bot) / 2 : r.top - top, behavior: calm ? 'auto' : 'smooth'});
+    }
+  }
+  const sheetH = () => phone() ? Math.min(pop.offsetHeight || 220, window.innerHeight * 0.48) : 0;
+
+  /* follow the target every frame: it may scroll, animate or resize */
+  let raf = 0, lastT = 0;
+  function loop(now) {
+    raf = 0; if (!cur) return;
+    const dt = Math.min(0.05, Math.max(0, ((now || performance.now()) - lastT) / 1000)); lastT = now || performance.now();
+    const st = cur.steps[cur.i], t = st && targetOf(st);
+    if (t) {
+      const pad = 6, R = {l: t.rect.left - pad, t: t.rect.top - pad, r: t.rect.right + pad, b: t.rect.bottom + pad};
+      const c = cur.rect, k = !c || calm ? 1 : 1 - Math.exp(-dt / 0.06);
+      cur.rect = c ? {l: c.l + (R.l - c.l) * k, t: c.t + (R.t - c.t) * k, r: c.r + (R.r - c.r) * k, b: c.b + (R.b - c.b) * k} : R;
+      paint(cur.rect);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function paint(c) {
+    const W = window.innerWidth, H = window.innerHeight, rad = 10;
+    const l = Math.max(-4, c.l), t = Math.max(-4, c.t), r = Math.min(W + 4, c.r), b = Math.min(H + 4, c.b);
+    const w = Math.max(0, r - l), h = Math.max(0, b - t), rr = Math.min(rad, w / 2, h / 2);
+    dim.style.clipPath = w && h ? `path(evenodd, "M0 0H${W}V${H}H0Z M${l + rr} ${t}H${r - rr}A${rr} ${rr} 0 0 1 ${r} ${t + rr}V${b - rr}A${rr} ${rr} 0 0 1 ${r - rr} ${b}H${l + rr}A${rr} ${rr} 0 0 1 ${l} ${b - rr}V${t + rr}A${rr} ${rr} 0 0 1 ${l + rr} ${t}Z")` : 'none';
+    Object.assign(ring.style, {transform: `translate(${l}px,${t}px)`, width: w + 'px', height: h + 'px'});
+    if (phone()) { pop.style.transform = 'none'; return; }
+    // the note goes beside the target: right, left, below, above — else inside it, at the bottom
+    const pw = pop.offsetWidth, ph = pop.offsetHeight, m = 12, gap = 16, top0 = 54;
+    const cy = y => Math.min(Math.max(y, top0), H - ph - m), cx = x => Math.min(Math.max(x, m), W - pw - m);
+    let x, y;
+    if (c.r + gap + pw <= W - m) { x = c.r + gap; y = cy((c.t + c.b) / 2 - ph / 2); }
+    else if (c.l - gap - pw >= m) { x = c.l - gap - pw; y = cy((c.t + c.b) / 2 - ph / 2); }
+    else if (c.b + gap + ph <= H - m) { x = cx((c.l + c.r) / 2 - pw / 2); y = c.b + gap; }
+    else if (c.t - gap - ph >= top0) { x = cx((c.l + c.r) / 2 - pw / 2); y = c.t - gap - ph; }
+    else { x = cx(c.l + 18); y = cy(Math.min(c.b, H) - ph - 18); }
+    pop.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+
+  q('.gd-next').addEventListener('click', next);
+  q('.gd-prev').addEventListener('click', prev);
+  q('.gd-x').addEventListener('click', () => close());
+  q('.gd-off').addEventListener('change', e => ls.set('aov.guide.off', e.target.checked ? '0' : '1'));
+  dim.addEventListener('click', () => close());
+  document.addEventListener('keydown', e => {
+    if (!cur) {
+      const t = e.target;
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && GUIDES[pageId()] && !(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) { e.preventDefault(); open(pageId(), false); }
+      return;
+    }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    const inPop = pop.contains(e.target) || e.target === document.body;
+    if (!inPop) return;
+    if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target === document.body)) { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  }, true);
+  btn.addEventListener('click', () => { if (cur) close(); else open(pageId(), false); });
+  window.addEventListener('hashchange', () => { if (cur) close(true); });
+
+  /* ---------- a one-line hint on the viewer until it has been used ---------- */
+  const HAND = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V4.2a1.3 1.3 0 0 1 2.6 0V9m0-1.2V6.6a1.3 1.3 0 0 1 2.6 0v2.6m0-.9a1.3 1.3 0 0 1 2.6 0v3.6c0 3.2-2.2 5.6-5.2 5.6-2.2 0-3.4-1-4.6-2.8L3.4 11a1.3 1.3 0 0 1 2-1.6l2.1 2.2"/></svg>';
+  let hintEl = null, hintT = 0;
+  function viewerOf(id) { const a = document.querySelector('.app:not([hidden])'); return a && a.querySelector(':scope > .viewer'); }
+  function showHint(id, ms) {
+    const G = GUIDES[id]; if (!G || !G.hint || ls.get('aov.hint.' + id) === '1') return;
+    const v = viewerOf(id); if (!v) return;
+    hideHint(true);
+    hintEl = document.createElement('div'); hintEl.className = 'vhint'; hintEl.setAttribute('role', 'note');
+    hintEl.innerHTML = HAND + `<span>${txt(G.hint)}</span>`;
+    v.appendChild(hintEl);
+    requestAnimationFrame(() => requestAnimationFrame(() => hintEl && hintEl.classList.add('on')));
+    clearTimeout(hintT); hintT = setTimeout(() => hideHint(), ms || 9000);
+    const used = e => { if (e.target.closest && e.target.closest('.hud')) return; ls.set('aov.hint.' + id, '1'); hideHint(); off(); };
+    const off = () => { v.removeEventListener('pointerdown', used); v.removeEventListener('wheel', used); };
+    v.addEventListener('pointerdown', used); v.addEventListener('wheel', used, {passive: true});
+    hintEl._off = off;
+  }
+  function hideHint(now) {
+    clearTimeout(hintT); if (!hintEl) return;
+    const el = hintEl; hintEl = null; if (el._off) el._off();
+    if (now || calm) el.remove(); else { el.classList.remove('on'); setTimeout(() => el.remove(), 400); }
+  }
+
+  /* ---------- step arrows in the viewer for tools that play in steps ---------- */
+  const CH = d => `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${d < 0 ? 'M6.5 1.5 3 5l3.5 3.5' : 'M3.5 1.5 7 5 3.5 8.5'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  function stepNav(hudSel, listSel) {
+    const hud = $(hudSel); if (!hud) return;
+    const nav = document.createElement('span'); nav.className = 'stepnav'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', 'Steps');
+    nav.innerHTML = `<button type="button" data-d="-1" aria-label="Previous step" title="Previous step">${CH(-1)}</button><span aria-live="polite"></span><button type="button" data-d="1" aria-label="Next step" title="Next step">${CH(1)}</button>`;
+    hud.prepend(nav);
+    const list = () => visibleEls(listSel)[0] || null, items = () => { const l = list(); return l ? [...l.querySelectorAll(':scope > button')] : []; };
+    const idx = () => items().findIndex(b => b.getAttribute('aria-current') === 'step');
+    function render() {
+      const B = items(), i = idx();
+      nav.hidden = !B.length; if (!B.length) return;
+      nav.querySelector('span').innerHTML = i < 0 ? `${B.length} steps` : `Step <b>${i + 1}</b> / ${B.length}`;
+      nav.querySelector('[data-d="-1"]').disabled = i <= 0;
+      nav.querySelector('[data-d="1"]').disabled = i >= B.length - 1;
+    }
+    nav.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return;
+      const B = items(), i = idx(), j = Math.max(0, Math.min(B.length - 1, i + +b.dataset.d));
+      if (B[j]) B[j].click();
+      render();
+    });
+    const mo = new MutationObserver(render);
+    listSel.split(',').forEach(s => { const el = $(s.trim()); if (el) mo.observe(el, {subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current']}); });
+    const app = hud.closest('.app'); if (app) new MutationObserver(render).observe(app, {attributes: true, attributeFilter: ['data-v', 'hidden']});
+    render();
+  }
+  stepNav('#dViewer .hud-tr', '#dSteps');
+  stepNav('#abViewer .hud-tr', '#abArrSteps, #abBlSteps, #abLwSteps');
+
+  /* ---------- on every page change ---------- */
+  let autoT = 0;
+  function routed() {
+    const id = pageId(), was = btn.hidden;
+    btn.hidden = !GUIDES[id];
+    if (was !== btn.hidden) window.dispatchEvent(new Event('resize'));   // the header gained or lost a button: let it re-fold
+    hideHint(true); clearTimeout(autoT);
+    if (!GUIDES[id]) return;
+    if (ls.get('aov.guide.seen.' + id) !== '1' && ls.get('aov.guide.off') !== '1') autoT = setTimeout(() => { if (pageId() === id && !cur) open(id, true); }, 700);
+    else autoT = setTimeout(() => { if (pageId() === id && !cur) showHint(id); }, 900);
+  }
+  window.addEventListener('hashchange', routed);
+  routed();
+  window.openGuide = id => open(id || pageId(), false);
 })();
 </script>
 </body></html>
