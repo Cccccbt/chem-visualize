@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.83"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.84"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1283,7 +1283,7 @@ header.site.t2 .site-help{padding:0 8px}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.83 · updated 2026-12-16 · see the change history">v1.83</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.84 · updated 2026-12-16 · see the change history">v1.84</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1296,7 +1296,7 @@ header.site.t2 .site-help{padding:0 8px}
       <p class="home-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg><span>Each tool opens with a short tour of its controls. To see it again, use the <b>How to use</b> button at the top right, or press <kbd>?</kbd>.</span></p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.83 · updated 2026-12-16 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.84 · updated 2026-12-16 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -14169,7 +14169,7 @@ function roleLine(sl, who) {   // one sentence: where the ion comes from and whe
     const c = sl.c;
     if (c.k === 's') return `${fh(c.f)} comes from ${fh(c.par)}, a strong base: <span class="off">spectator</span>`;
     if (c.k === 'wb') return `${fh(c.f)} is the conjugate acid of ${fh(c.b)}, a weak base: <span class="warn">weak acid</span>`;
-    return `${fh(c.f)} is a small, highly charged metal ion — as ${fh(c.hyd)} it is a <span class="warn">weak acid</span>`;
+    return `${fh(c.f)} is first hydrated to ${fh(c.hyd)}; small and highly charged, it pulls electron density from its bound water, which makes it a <span class="warn">weak acid</span>`;
   }
   const a = sl.a;
   if (!a.K) return `${fh(a.f)} comes from ${fh(a.par)}, a strong acid: <span class="off">spectator</span>`;
@@ -14222,7 +14222,11 @@ function work(sl, Cs) {   // → {html, how, approx: pH or null}
     const P = e.who === 'c' ? (sl.c.k === 'm' ? sl.c.prod : sl.c.b) : e.type === 'base' ? sl.a.cA : sl.a.cB;
     const X = e.type === 'base' ? 'OH^-' : 'H3O^+';
     how = r.ok ? `ICE table, x ≪ C` : 'ICE table, quadratic';
-    o.push(`<div class="gap">${eqHTML(sl, e)}</div>`);
+    if (e.who === 'c' && sl.c.k === 'm') {
+      o.push(`<div class="gap">1. Hydration (goes to completion as it dissolves): ${fh(sl.c.f)} + 6 H<sub>2</sub>O → ${fh(sl.c.hyd)}</div>`);
+      o.push(`<div class="eq">so [${fh(sl.c.hyd)}]<sub>0</sub> = [${fh(sl.c.f)}] — no H<sub>3</sub>O<sup>+</sup> yet</div>`);
+      o.push(`<div class="gap">2. Hydrolysis — one bound H<sub>2</sub>O gives a proton to free water:</div><div class="eq">${eqHTML(sl, e)}</div>`);
+    } else o.push(`<div class="gap">${eqHTML(sl, e)}</div>`);
     o.push(`<div>${conc(e.who)}</div>`);
     o.push(`<div>${Kline(sl, e)}</div>`);
     o.push(ice([`[${fh(R)}]`, `[${fh(P)}]`, `[${fh(X)}]`], fC(C0), 'x'));
@@ -14403,11 +14407,14 @@ function glyph(G, x, y, R, a = 1, hideH = 0) {
   if (G.t === 'oh') { disc(x, y, R * 0.72, C.oh); chargeMark(x, y, R * 0.72, -1); g.globalAlpha = ga; return; }
   if (G.t === 'h3o') { disc(x, y, R * 0.62, C.w); chargeMark(x, y, R * 0.62, 1); if (!hideH) disc(x + Math.cos(-0.8) * R * 0.66, y + Math.sin(-0.8) * R * 0.66, R * 0.36, C.prot); g.globalAlpha = ga; return; }
   const r = G.t === 'c' ? (G.ring ? R * 0.92 : R) : R * 0.95;
-  if (G.ring) {   // six bound water molecules
+  if (G.ring && (G.ringT == null || G.ringT > 0.01)) {   // six bound water molecules (ringT < 1: still coming in — hydration)
+    const T = G.ringT == null ? 1 : G.ringT, d = r * (1.55 + (1 - T) * 2.6);
+    g.globalAlpha = ga * a * T;
     for (let i = 0; i < 6; i++) {
-      const an = i * Math.PI / 3 + 0.3, px = x + Math.cos(an) * r * 1.55, py = y + Math.sin(an) * r * 1.55;
+      const an = i * Math.PI / 3 + 0.3 + (1 - T) * 0.8, px = x + Math.cos(an) * d, py = y + Math.sin(an) * d;
       if (i === 0 && G.ohOn) { disc(px, py, R * 0.42, C.oh); } else disc(px, py, R * 0.36, 'rgba(127,178,255,.85)');
     }
+    g.globalAlpha = ga * a;
   }
   disc(x, y, r, G.t === 'c' ? C.cat : C.an);
   chargeMark(x, y, r, G.q);
@@ -14552,7 +14559,7 @@ function drawMol() {
     const react = isC ? sl.c.k !== 's' : !!sl.a.K;
     const a = react || S.step === 0 ? 1 : specA;
     let G;
-    if (isC) G = gCat(sl.c, r && done);
+    if (isC) { G = gCat(sl.c, r && done); if (G.ring && S.step === 0) G.ringT = ease(clamp((stepProg() - ion.rel - 0.05) / 0.3, 0, 1)); }
     else G = gAn(sl.a, r && done ? (r.e.type === 'base' ? 1 : -1) : 0);
     // while the proton is on its way, hide it on the giver
     let hide = 0;
@@ -14622,7 +14629,10 @@ function cardRows(who) {   // the reaction rows of one ion's card
   const sl = SL, c = sl.c, a = sl.a, W2 = {t: 'w'}, rows = [];
   if (who === 'c') {
     if (c.k === 's') rows.push({lhs: [[gCat(c), c.f], [W2, 'H2O']], none: true});
-    else rows.push({lhs: [[gCat(c, false), nameCat(c, false)], [W2, 'H2O']], rhs: [[gCat(c, true), nameCat(c, true)], [{t: 'h3o'}, 'H3O^+']], give: 0, K: c.Ka, Kn: 'Kₐ', e: effects(sl).find(e => e.who === 'c')});
+    else {
+      if (c.k === 'm') rows.push({lhs: [[{t: 'c', q: c.q, h: 0}, c.f], [W2, '6 H2O']], rhs: [[gCat(c, false), c.hyd]], hyd: true});
+      rows.push({lhs: [[gCat(c, false), nameCat(c, false)], [W2, 'H2O']], rhs: [[gCat(c, true), nameCat(c, true)], [{t: 'h3o'}, 'H3O^+']], give: 0, K: c.Ka, Kn: 'Kₐ', e: effects(sl).find(e => e.who === 'c')});
+    }
     return rows;
   }
   if (!a.K) { rows.push({lhs: [[gAn(a), a.f], [W2, 'H2O']], none: true}); return rows; }
@@ -14674,7 +14684,19 @@ function drawCards(box, Rb) {
       const lab = (s, x) => fitTxt(fu(s), x, cy + R * 2.1 + 6, C.fg, 11, slot * 1.9, 500, 'center', MONO, 7.5);
       const [g0, n0] = row.lhs[0], [g1, n1] = row.lhs[1];
       const ring = g0.ring ? 0.62 : 1;
-      if (row.none) {
+      if (row.hyd) {   // hydration: M³⁺ + 6 H₂O → M(H₂O)₆³⁺, complete as it dissolves
+        const hp = S.step > 0 ? 1 : ease(clamp((p - 0.15) / 0.6, 0, 1));
+        glyph(g0, xs[0], cy, R); lab(n0, xs[0]);
+        txt('+', xs[1], cy, C.mut, 14, 500);
+        for (let i = 0; i < 3; i++) glyph(g1, xs[2] + (i - 1) * R * 0.9, cy + (i === 1 ? -R * 0.5 : R * 0.3), R * 1.2);
+        lab(n1, xs[2]);
+        g.strokeStyle = C.fg; g.lineWidth = 1.3; seg(xs[3] - slot * 0.45, cy, xs[3] + slot * 0.45, cy); seg(xs[3] + slot * 0.3, cy - 5, xs[3] + slot * 0.45, cy); seg(xs[3] + slot * 0.3, cy + 5, xs[3] + slot * 0.45, cy);
+        g.globalAlpha = dim * lerp(0.22, 1, hp);
+        const G2 = Object.assign({}, row.rhs[0][0], {ringT: S.step > 0 ? 1 : Math.max(0.05, hp)});
+        glyph(G2, (xs[4] + xs[6]) / 2 - slot * 0.4, cy, R * 0.62); lab(row.rhs[0][1], (xs[4] + xs[6]) / 2 - slot * 0.4);
+        g.globalAlpha = dim;
+        fitTxt('hydration — every ion, as soon as it dissolves (no H₃O⁺ yet)', box.x + 12, cy + R * 2.1 + 22, C.mut, 10.5, box.w - 24, 500, 'left', MONO, 8);
+      } else if (row.none) {
         glyph(g0, xs[0], cy, R * ring); lab(n0, xs[0]);
         txt('+', xs[1], cy, C.mut, 14, 500); glyph(g1, xs[2], cy, R * 1.5); lab(n1, xs[2]);
         g.strokeStyle = C.mut; g.lineWidth = 1.5; seg(xs[3] - slot * 0.45, cy, xs[3] + slot * 0.45, cy); seg(xs[3] + slot * 0.3, cy - 5, xs[3] + slot * 0.45, cy); seg(xs[3] + slot * 0.3, cy + 5, xs[3] + slot * 0.45, cy);
@@ -14883,9 +14905,10 @@ function renderPick() {
   $('#shSaltNote').innerHTML = n; $('#shSaltNote').hidden = !n;
 }
 function renderMol() {
-  setHTML($('#shSteps'), STEPS.map((s, i) => `<button type="button" data-s="${i}"${i === S.step ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><b>${s.t}</b><small>${s.d}</small></button>`).join(''));
+  const met = SL.c.k === 'm', stepsTxt = STEPS.map((s, i) => !met ? s : i === 0 ? {t: 'Dissolve and hydrate', d: `The crystal breaks up. Each ${fu(SL.c.f)} at once gathers six water molecules: ${fu(SL.c.f)} + 6 H₂O → ${fu(SL.c.hyd)} (hydration — no H₃O⁺ yet).`} : i === 2 ? {t: 'Hydrolysis', d: `One of the six bound water molecules, pulled on by the 3+ charge, gives its proton to a free water molecule: H₃O⁺ forms.`} : s);
+  setHTML($('#shSteps'), stepsTxt.map((s, i) => `<button type="button" data-s="${i}"${i === S.step ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><b>${s.t}</b><small>${s.d}</small></button>`).join(''));
   const sl = SL, c = Cs(), sp = species(sl, c), E = effects(sl), rows = [];
-  rows.push([fh(sl.c.f), roleLine(sl, 'c').replace(/^.*?: /, '') + `<small>${sl.c.k === 's' ? `from ${fh(sl.c.par)} (strong base): its conjugate acid strength is negligible` : sl.c.k === 'wb' ? `${eqHTML(sl, E.find(e => e.who === 'c'))} · K<sub>a</sub> = ${sciH(r2s(sl.c.Ka))}` : `${eqHTML(sl, E.find(e => e.who === 'c'))} · K<sub>a</sub> = ${sciH(sl.c.Ka)}`}</small>`]);
+  rows.push([fh(sl.c.f), roleLine(sl, 'c').replace(/^.*?: /, '') + `<small>${sl.c.k === 's' ? `from ${fh(sl.c.par)} (strong base): its conjugate acid strength is negligible` : sl.c.k === 'wb' ? `${eqHTML(sl, E.find(e => e.who === 'c'))} · K<sub>a</sub> = ${sciH(r2s(sl.c.Ka))}` : `${fh(sl.c.f)} + 6 H<sub>2</sub>O → ${fh(sl.c.hyd)} (hydration)<br>${eqHTML(sl, E.find(e => e.who === 'c'))} · K<sub>a</sub> = ${sciH(sl.c.Ka)} (hydrolysis)`}</small>`]);
   const aE = E.filter(e => e.who === 'a');
   rows.push([fh(sl.a.f), roleLine(sl, 'a').replace(/^.*?: /, '') + `<small>${!sl.a.K ? `from ${fh(sl.a.par)} (strong acid): its conjugate base strength is negligible` : aE.map(e => `${eqHTML(sl, e)} · ${Ksub(e.type)} = ${sciH(r2s(e.K))}`).join('<br>')}</small>`]);
   // how much really reacted
@@ -14969,7 +14992,7 @@ function renderHud() {
 function renderTitle() {
   let t, s, ch = '', cc = '';
   if (S.v === 'mol') {
-    t = `${fu(SL.f)} in water`; s = `${SL.name} · step ${S.step + 1}: ${STEPS[S.step].t}`;
+    t = `${fu(SL.f)} in water`; s = `${SL.name} · step ${S.step + 1}: ${SL.c.k === 'm' && S.step === 0 ? 'Dissolve and hydrate' : SL.c.k === 'm' && S.step === 2 ? 'Hydrolysis' : STEPS[S.step].t}`;
     if (S.step === 3) { const pH = pHof(SL, Cs()), v = verdict(pH); ch = `pH ${fpH(pH)} · ${VW[v]}`; cc = VC[v]; }
     else { ch = mob() ? 'use ‹ › below to step through' : 'use ‹ › (top right) to step through'; cc = ''; }
   } else if (S.v === 'calc') {
