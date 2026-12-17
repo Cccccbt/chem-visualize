@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.90"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.93"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -946,6 +946,11 @@ body.side-off .app > .panel{display:none}
   #shSub{max-width:none}
   #shTitle{font-size:16px}
 }
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.25;margin:1px .12em}
+.fr>span{display:block;padding:0 .2em;white-space:nowrap}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding-bottom:1px}
+.fr>span:last-child{padding-top:1px}
+.fr sub,.fr sup{line-height:0}
 /* ---------- titration ---------- */
 #tiApp [hidden]{display:none!important}
 #tiCanvas{touch-action:pan-y}
@@ -1366,7 +1371,7 @@ header.site.t2 .site-help{padding:0 8px}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.90 · updated 2026-12-17 · see the change history">v1.90</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.93 · updated 2026-12-17 · see the change history">v1.93</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1379,7 +1384,7 @@ header.site.t2 .site-help{padding:0 8px}
       <p class="home-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg><span>Each tool opens with a short tour of its controls. To see it again, use the <b>How to use</b> button at the top right, or press <kbd>?</kbd>.</span></p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.90 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.93 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -2940,7 +2945,7 @@ header.site.t2 .site-help{padding:0 8px}
       </section>
 
       <section aria-label="Which way does it go">
-        <h2 class="sec-h"><span>Which way does it go?</span><span class="mhint">K = Kₐ(acid) ÷ Kₐ(conj. acid)</span></h2>
+        <h2 class="sec-h"><span>Which way does it go?</span><span class="mhint">K = <span class="fr"><span>Kₐ(acid)</span><span>Kₐ(conj. acid)</span></span></span></h2>
         <div class="ocalc" id="abBlCalc"></div>
       </section>
 
@@ -3464,6 +3469,9 @@ header.site.t2 .site-help{padding:0 8px}
     </div>
   </aside>
 </div>
+<script>/* a stacked fraction for the worked equations: FR('K<sub>w</sub>', 'K<sub>a</sub>') */
+function FR(a, b) { return `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
@@ -9964,7 +9972,7 @@ function render(refit) {
   if (!t.ionic) {
     const r = R.rpm.M, pf = Z.M * 4 / 3 * Math.PI * Math.pow(R.M, 3);
     rows.push(['Atomic radius', `${r.toFixed(1)} pm<small>${t.geo}</small>`]);
-    rows.push(['Space filled', `${(pf * 100).toFixed(1)} %<small>${Z.M} × (4/3)πr³ ÷ a³</small>`]);
+    rows.push(['Space filled', `${(pf * 100).toFixed(1)} %<small>${FR(`${Z.M} × (4/3)πr³`, `a³`)}</small>`]);
   } else {
     rows.push(['Ionic radii', `${x.M_[0]} ${x.M_[1]} pm · ${x.X_[0]} ${x.X_[1]} pm<small>r₊ / r₋ = ${(x.M_[1] / x.X_[1]).toFixed(2)}</small>`]);
   }
@@ -9975,7 +9983,7 @@ function render(refit) {
   $('#uCalc').innerHTML =
     `<div class="ucst"><span>Edge</span><b>a = ${x.a} pm = ${sci(acm, 4)} cm</b></div>` +
     `<div class="ucst"><span>Volume</span><b>V = a³ = ${sci(V)} cm³</b></div>` +
-    `<div class="ucst"><span>Mass</span><b>m = ${z} × ${x.M} g/mol ÷ ${sci(NA, 3)} mol⁻¹ = ${sci(m)} g</b></div>` +
+    `<div class="ucst"><span>Mass</span><b>m = ${FR(`${z} × ${x.M} g/mol`, `${sci(NA, 3)} mol⁻¹`)} = ${sci(m)} g</b></div>` +
     `<div class="ucst res"><span>Density</span><b>d = m / V = ${d.toFixed(d < 3 ? 3 : 2)} g/cm³</b></div>` +
     `<p class="ecap" style="margin:8px 0 0">Measured: ${x.d} g/cm³. The ${z} is the number of ${t.ionic ? 'formula units' : 'atoms'} per cell found above.</p>`;
 
@@ -11671,7 +11679,7 @@ function renderCalc() {
   o += `<small>i = ${s.i}: each formula unit of ${s.name} gives ${s.gives}.${dp < -1e-9 ? ' Negative: the left side has more particles, so water flows to the left.' : ''}</small>`;
   const col = Math.abs(dp) * M_PER_ATM;
   o += `<div class="gap"><i>h</i> = Δ<i>Π</i> / <i>ρg</i></div>`;
-  o += `<div class="eq">= ${fP(Math.abs(dp))} × 101 325 Pa ÷ (1000 kg/m³ × 9.81 m/s²) = <b>${fH(col)}</b></div>`;
+  o += `<div class="eq">= ${FR(`${fP(Math.abs(dp))} × 101 325 Pa`, `1000 kg/m³ × 9.81 m/s²`)} = <b>${fH(col)}</b></div>`;
   o += `<small>${col < 1e-6 ? 'No difference in osmolarity, so no column of liquid builds up.'
     : `The height of solution this pressure difference can hold up${col > 6 ? ` — about as tall as a ${Math.round(col / 3)}-storey building` : ''}. Real U-tube demonstrations use very dilute solutions, or measure Π with a pressure gauge.`}</small>`;
   $('#oCalc').innerHTML = o;
@@ -11682,10 +11690,10 @@ function renderMM() {
   const bad = [[g_ > 0, '#oMg'], [V > 0, '#oMv'], [torr > 0, '#oMp'], [Tk > 0, '#oMt']].filter(b => !b[0]);
   if (bad.length) { bad.forEach(b => $(b[1]).setAttribute('aria-invalid', 'true')); $('#oMCalc').innerHTML = '<div class="err">Enter a positive mass, volume and osmotic pressure, and a temperature above absolute zero.</div>'; return; }
   const atm = torr / 760, M = atm / (R * Tk), mol = M * V, mm = g_ / mol;
-  let o = `<div><i>Π</i> = ${torr} torr ÷ 760 = ${sci(atm)} atm</div>`;
-  o += `<div class="gap"><i>M</i> = <i>Π</i> / <i>RT</i></div><div class="eq">= ${sci(atm)} ÷ (0.08206 × ${Tk.toFixed(2)})</div><div class="eq">= ${sci(M)} mol/L</div>`;
+  let o = `<div><i>Π</i> = ${FR(`${torr} torr`, `760`)} = ${sci(atm)} atm</div>`;
+  o += `<div class="gap"><i>M</i> = ${FR(`<i>Π</i>`, `<i>RT</i>`)}</div><div class="eq">= ${FR(`${sci(atm)}`, `0.08206 × ${Tk.toFixed(2)}`)}</div><div class="eq">= ${sci(M)} mol/L</div>`;
   o += `<div class="gap">mol = <i>M</i> × <i>V</i> = ${sci(M)} × ${sci(V)} L</div><div class="eq">= ${sci(mol)} mol</div>`;
-  o += `<div class="gap">molar mass = ${g_} g ÷ ${sci(mol)} mol</div><div class="eq">= <b>${sci(mm)} g/mol</b></div>`;
+  o += `<div class="gap">molar mass = ${FR(`${g_} g`, `${sci(mol)} mol`)}</div><div class="eq">= <b>${sci(mm)} g/mol</b></div>`;
   o += `<small>Assumes a non-electrolyte (i = 1) in a dilute water solution. The same solution would freeze only ${sci(1.86 * M, 2)} °C below pure water (ΔT<sub>f</sub> = K<sub>f</sub>m, molality ≈ molarity), yet its Π holds up ${fH(atm * M_PER_ATM)} of water — which is why osmotic pressure is used to find the molar mass of proteins and polymers.</small>`;
   $('#oMCalc').innerHTML = o;
 }
@@ -13782,11 +13790,11 @@ function renderArr() {
     const gives = {hcl: 'H⁺ + Cl⁻<small>one H⁺ per HCl</small>', ch3cooh: 'H⁺ + CH₃COO⁻<small>one H⁺ per molecule — but only a few at a time</small>',
       naoh: 'Na⁺ + OH⁻<small>one OH⁻ per NaOH</small>', baoh2: 'Ba²⁺ + 2 OH⁻<small>two OH⁻ per Ba(OH)₂</small>', nh3: 'no OH⁻ of its own<small>yet the solution is basic</small>'}[S.arr];
     r.push(['Releases', gives]);
-    if (S.arr === 'ch3cooh') r.push(['Ionized', `${(c.ion * 100).toPrecision(2)} %<small>x = [H⁺] from Kₐ = x² ÷ (C − x)</small>`]);
+    if (S.arr === 'ch3cooh') r.push(['Ionized', `${(c.ion * 100).toPrecision(2)} %<small>x = [H⁺] from Kₐ = ${FR(`x²`, `C − x`)}</small>`]);
     if (S.arr === 'hcl') r.push(['Ionized', '100 %<small>strong acid</small>']);
     if (S.arr === 'nh3') r.push(['Reacted', `${(c.ion * 100).toPrecision(2)} %<small>from K<sub>b</sub> = 1.8 × 10<sup>−5</sup> (NH₃ + H₂O)</small>`]);
     r.push(['[H⁺]', M(c.h)]);
-    r.push(['[OH⁻]', `${M(c.oh)}<small>K<sub>w</sub> ÷ [H⁺]</small>`]);
+    r.push(['[OH⁻]', `${M(c.oh)}<small>${FR(`K<sub>w</sub>`, `[H⁺]`)}</small>`]);
     r.push(['pH', `<span style="color:${c.pH < 7 ? COL.acid : COL.base}">${c.pH.toFixed(2)}</span><small>−log[H⁺]</small>`]);
     r.push(['Arrhenius', S.arr === 'nh3' ? '<span class="off">✗ not a base by this definition</span>' : `<span class="ok">✓ ${['hcl', 'ch3cooh'].includes(S.arr) ? 'acid' : 'base'}</span><small>${['hcl', 'ch3cooh'].includes(S.arr) ? 'it adds H⁺ to water' : 'it adds OH⁻ to water'}</small>`]);
   }
@@ -13841,7 +13849,7 @@ function renderBL() {
   const ka = p => p.strong ? `≈ ${sciH(p.Ka, 2)}` : p.id === 'h3o' ? '1' : p.id === 'h2o' ? '1.0 × 10<sup>−14</sup>' : sciH(p.Ka);
   const eqn = `${fh(PA.ha)} + ${fh(PB.a)} ⇌ ${fh(PA.a)} + ${fh(PB.ha)}`;
   let o = `<div>${eqn}</div><small>K compares the two acids fighting over the proton:</small>`;
-  o += `<div>K = Kₐ(${fh(PA.ha)}) ÷ Kₐ(${fh(PB.ha)})</div><div class="eq">= ${ka(PA)} ÷ ${ka(PB)}</div>`;
+  o += `<div>K = ${FR(`Kₐ(${fh(PA.ha)})`, `Kₐ(${fh(PB.ha)})`)}</div><div class="eq">= ${FR(`${ka(PA)}`, `${ka(PB)}`)}</div>`;
   const bothStrong = PA.strong && PB.strong;
   if (bothStrong) o += `<div class="eq">= ${same ? '<b>1</b>' : '—'}</div><small class="gap">Both are strong acids. In water both are 100 % ionized (water “levels” them), so this comparison can’t be made there.</small>`;
   else {
@@ -13850,9 +13858,9 @@ function renderBL() {
     if (same) o += '<small class="gap">K = 1: the same pair on both sides.</small>';
     else if (K > 1) o += `<small class="gap"><span class="ok">K &gt; 1: products favored.</span> ${fh(PA.ha)} is the stronger acid and ${fh(PB.a)} the stronger base; the weaker pair, ${fh(PB.ha)} and ${fh(PA.a)}, is what’s left.${PA.strong ? ' With a strong acid it goes essentially to completion.' : ''}</small>`;
     else o += `<small class="gap"><span class="no">K &lt; 1: reactants favored.</span> ${fh(PB.ha)} is a stronger acid than ${fh(PA.ha)}, so at equilibrium most of the H⁺ stays on ${fh(PA.ha)}.</small>`;
-    if (S.dir < 0 && !same) o += `<div class="gap">K(reverse) = 1 ÷ K = <b>${PA.strong ? (K > 1 ? '≪ 1' : '≫ 1') : PB.strong ? '≫ 1' : sciH(1 / K)}</b></div>`;
+    if (S.dir < 0 && !same) o += `<div class="gap">K(reverse) = ${FR(`1`, `K`)} = <b>${PA.strong ? (K > 1 ? '≪ 1' : '≫ 1') : PB.strong ? '≫ 1' : sciH(1 / K)}</b></div>`;
     if (PB.id === 'h3o' && !PA.strong && PA.id !== 'h3o' && PA.id !== 'h2o') o += `<small>With water as the base this K is simply Kₐ of ${fh(PA.ha)}.</small>`;
-    if (PA.id === 'h2o' && PB.id !== 'h2o' && PB.id !== 'h3o') o += `<small>With water as the acid this K is K<sub>b</sub> of ${fh(PB.a)} = K<sub>w</sub> ÷ Kₐ(${fh(PB.ha)}).</small>`;
+    if (PA.id === 'h2o' && PB.id !== 'h2o' && PB.id !== 'h3o') o += `<small>With water as the acid this K is K<sub>b</sub> of ${fh(PB.a)} = ${FR(`K<sub>w</sub>`, `Kₐ(${fh(PB.ha)})`)}.</small>`;
     if (PA.id === 'h2o' && PB.id === 'h3o') o += '<small>This K is K<sub>w</sub> itself.</small>';
   }
   if (PA.conv || PB.conv) o += '<small>Kₐ(H₃O⁺) = 1 and Kₐ(H₂O) = K<sub>w</sub> because [H₂O] is left out of K for reactions in water.</small>';
@@ -14189,7 +14197,7 @@ const PRE = [
 const NOTE = {
   'na|ocl': 'Household bleach is about 5–8 % NaOCl; its pH of 11–13 also comes from added NaOH.',
   'na|hco3': 'Baking soda is amphiprotic: HCO₃⁻ can take or give a proton. K<sub>b</sub> beats K<sub>a</sub>, so the solution is mildly basic, about pH 8.3 at any ordinary concentration.',
-  'na|co3': 'Washing soda: carbonate is a much stronger base than bicarbonate — K<sub>b</sub> = K_w ÷ K<sub>a2</sub>.',
+  'na|co3': 'Washing soda: carbonate is a much stronger base than bicarbonate — K<sub>b</sub> = ' + FR('K<sub>w</sub>', 'K<sub>a2</sub>') + '.',
   'nh4|ac': 'K<sub>a</sub> of NH₄⁺ and K<sub>b</sub> of CH₃COO⁻ are both 5.6 × 10⁻¹⁰, so the two reactions cancel and the solution is neutral even though both ions react.',
   'nh4|no3': 'Dissolving it also absorbs heat — that is why it is used in instant cold packs.',
   'al|cl': 'The small, highly charged Al³⁺ pulls electron density out of its bound water, so one of those water molecules gives up a proton easily.',
@@ -14278,10 +14286,10 @@ function Kline(sl, e) {   // how the K of one reaction is found
   const c = sl.c, a = sl.a;
   if (e.who === 'c') {
     if (c.k === 'wb') return c.src ? `K<sub>a</sub>(${fh(c.f)}) = ${sciH(c.Ka)} <small style="display:inline">(appendix)</small>` :
-      `K<sub>a</sub>(${fh(c.f)}) = K<sub>w</sub> ÷ K<sub>b</sub>(${fh(c.b)}) = 1.0 × 10<sup>−14</sup> ÷ ${sciH(c.Kb)} = ${sciH(r2s(KW / r2s(c.Kb)))}`;
+      `K<sub>a</sub>(${fh(c.f)}) = ${FR(`K<sub>w</sub>`, `K<sub>b</sub>(${fh(c.b)})`)} = ${FR(`1.0 × 10<sup>−14</sup>`, `${sciH(c.Kb)}`)} = ${sciH(r2s(KW / r2s(c.Kb)))}`;
     return `K<sub>a</sub>(${fh(c.hyd)}) = ${sciH(c.Ka)}`;
   }
-  if (e.type === 'base') return `K<sub>b</sub>(${fh(a.f)}) = K<sub>w</sub> ÷ K<sub>a</sub>(${fh(a.cA)}) = 1.0 × 10<sup>−14</sup> ÷ ${sciH(a.Kp)} = ${sciH(r2s(KW / a.Kp))}`;
+  if (e.type === 'base') return `K<sub>b</sub>(${fh(a.f)}) = ${FR(`K<sub>w</sub>`, `K<sub>a</sub>(${fh(a.cA)})`)} = ${FR(`1.0 × 10<sup>−14</sup>`, `${sciH(a.Kp)}`)} = ${sciH(r2s(KW / a.Kp))}`;
   return `K<sub>a</sub>(${fh(a.f)}) = ${sciH(a.Ka)}`;
 }
 const Kw2 = e => r2s(e.K);
@@ -14327,7 +14335,7 @@ function work(sl, Cs) {   // → {html, how, approx: pH or null}
     o.push(`<div>${conc(e.who)}</div>`);
     o.push(`<div>${Kline(sl, e)}</div>`);
     o.push(ice([`[${fh(R)}]`, `[${fh(P)}]`, `[${fh(X)}]`], fC(C0), 'x'));
-    o.push(`<div>${Ksub(e.type)} = x² ÷ (${fC(C0)} − x)</div>`);
+    o.push(`<div>${Ksub(e.type)} = ${FR(`x²`, `${fC(C0)} − x`)}</div>`);
     if (r.ok) {
       o.push(`<div class="eq">x ≪ ${fC(C0)}, so x ≈ √(${Ksub(e.type)} · C) = √(${sciH(K)} × ${fC(C0)}) = ${sciH(r.xa, 2)} M</div>`);
       o.push(`<small>x is ${pct(r.xa / C0)} % of ${fC(C0)} M — under 5 %, so dropping it next to C is fine.</small>`);
@@ -16138,15 +16146,15 @@ function hhLines(P, na, nb, pHexact, tagA = 'n', tagB = 'n') {   // Henderson–
   let res;
   if (isA(P)) {
     const lg = Math.log10(nb / na); res = P.pKaR + lg;
-    o.push(`<div>pH = pK<sub>a</sub> + log(${tagB}<sub>${fh(P.b)}</sub> ÷ ${tagA}<sub>${fh(P.ha)}</sub>)</div>`);
-    o.push(`<div class="eq">= ${fpH(P.pKaR)} + log(${fmm(nb)} ÷ ${fmm(na)})</div>`);
+    o.push(`<div>pH = pK<sub>a</sub> + log ${FR(`${tagB}<sub>${fh(P.b)}</sub>`, `${tagA}<sub>${fh(P.ha)}</sub>`)}</div>`);
+    o.push(`<div class="eq">= ${fpH(P.pKaR)} + log ${FR(`${fmm(nb)}`, `${fmm(na)}`)}</div>`);
     o.push(`<div class="eq">= ${fpH(P.pKaR)} + (${sg(lg, 2)}) = <b>${fpH(res)}</b></div>`);
   } else {
     const lg = Math.log10(na / nb), pOH = Math.round((P.pKbR + lg) * 100) / 100; res = 14 - pOH;
-    o.push(`<div>pOH = pK<sub>b</sub> + log(${tagA}<sub>${fh(P.ha)}</sub> ÷ ${tagB}<sub>${fh(P.b)}</sub>)</div>`);
-    o.push(`<div class="eq">= ${fpH(P.pKbR)} + log(${fmm(na)} ÷ ${fmm(nb)}) = ${fpH(pOH)}</div>`);
+    o.push(`<div>pOH = pK<sub>b</sub> + log ${FR(`${tagA}<sub>${fh(P.ha)}</sub>`, `${tagB}<sub>${fh(P.b)}</sub>`)}</div>`);
+    o.push(`<div class="eq">= ${fpH(P.pKbR)} + log ${FR(`${fmm(na)}`, `${fmm(nb)}`)} = ${fpH(pOH)}</div>`);
     o.push(`<div>pH = 14.00 − ${fpH(pOH)} = <b>${fpH(res)}</b></div>`);
-    o.push(`<small>Same thing in one step: pH = pK<sub>a</sub>(${fh(P.ha)}) + log(n<sub>${fh(P.b)}</sub> ÷ n<sub>${fh(P.ha)}</sub>) = ${fpH(P.pKaR)} + log(${fmm(nb)} ÷ ${fmm(na)}).</small>`);
+    o.push(`<small>Same thing in one step: pH = pK<sub>a</sub>(${fh(P.ha)}) + log ${FR(`n<sub>${fh(P.b)}</sub>`, `n<sub>${fh(P.ha)}</sub>`)} = ${fpH(P.pKaR)} + log ${FR(`${fmm(nb)}`, `${fmm(na)}`)}.</small>`);
   }
   if (pHexact != null) o.push(exactNote(res, pHexact, nb / na));
   return o.join('');
@@ -16163,13 +16171,13 @@ function weakAlone(P, form, n, V, pHexact) {   // only one partner present: the 
   const c = n / V, o = [];
   if (form === 'ha') {
     const K = P.Ka, x = Math.sqrt(K * c);
-    o.push(`<div>${fh(P.ha)} on its own is a weak acid: [${fh(P.ha)}] = ${fmm(n)} mmol ÷ ${fx(V, 1)} mL = ${sciH(c, 3)} M</div>`);
+    o.push(`<div>${fh(P.ha)} on its own is a weak acid: [${fh(P.ha)}] = ${FR(`${fmm(n)} mmol`, `${fx(V, 1)} mL`)} = ${sciH(c, 3)} M</div>`);
     o.push(`<div class="eq">[H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub> · C) = √(${sciH(K, 2)} × ${sciH(c, 3)}) = ${sciH(x, 3)} M</div>`);
     o.push(`<div class="eq">pH ≈ <b>${fpH(-Math.log10(x))}</b></div>`);
   } else {
     const K = P.Kb, x = Math.sqrt(K * c);
-    o.push(`<div>${fh(P.b)} on its own is a weak base: [${fh(P.b)}] = ${fmm(n)} mmol ÷ ${fx(V, 1)} mL = ${sciH(c, 3)} M</div>`);
-    o.push(`<div class="eq">K<sub>b</sub> = ${isA(P) ? `K<sub>w</sub> ÷ K<sub>a</sub> = ` : ''}${sciH(K, 2)} → [OH<sup>−</sup>] ≈ √(K<sub>b</sub> · C) = ${sciH(x, 3)} M</div>`);
+    o.push(`<div>${fh(P.b)} on its own is a weak base: [${fh(P.b)}] = ${FR(`${fmm(n)} mmol`, `${fx(V, 1)} mL`)} = ${sciH(c, 3)} M</div>`);
+    o.push(`<div class="eq">K<sub>b</sub> = ${isA(P) ? FR('K<sub>w</sub>', 'K<sub>a</sub>') + ' = ' : ''}${sciH(K, 2)} → [OH<sup>−</sup>] ≈ √(K<sub>b</sub> · C) = ${sciH(x, 3)} M</div>`);
     o.push(`<div class="eq">pOH = ${fpH(-Math.log10(x))} → pH ≈ <b>${fpH(14 + Math.log10(x))}</b></div>`);
   }
   o.push(`<small>Exact: ${fpH(pHexact)}. With only one partner there is nothing to soak up the other kind of addition.</small>`);
@@ -16244,7 +16252,7 @@ function addCalc(P, st) {
     if (x - used > 1e-9) {
       const left = x - used, c = left / V;
       o.push(`<small class="gap">${n++} · ${partner > 1e-9 ? `The ${acidAdd ? baseF : acidF} is used up — the buffer is broken.` : `There is no ${acidAdd ? baseF : acidF} to take it.`} The leftover strong ${acidAdd ? 'acid' : 'base'} sets the pH:</small>`);
-      o.push(`<div>[${who}] = ${fmm(left)} mmol ÷ ${fx(V, 1)} mL = ${sciH(c, 3)} M</div>`);
+      o.push(`<div>[${who}] = ${FR(`${fmm(left)} mmol`, `${fx(V, 1)} mL`)} = ${sciH(c, 3)} M</div>`);
       o.push(acidAdd ? `<div class="eq">pH = −log(${sciH(c, 3)}) = <b>${fpH(-Math.log10(c))}</b></div>` : `<div class="eq">pOH = ${fpH(-Math.log10(c))} → pH = <b>${fpH(14 + Math.log10(c))}</b></div>`);
       o.push(`<small>Exact (the weak ${acidAdd ? 'acid' : 'base'} adds a little): ${fpH(st.pH)}</small>`);
     } else if (r.a > 1e-9 && r.b > 1e-9) {
@@ -16263,7 +16271,7 @@ function addCalc(P, st) {
   if (Math.abs(net) < 1e-9) o.push(`<div>Nothing left over → pH = <b>7.00</b></div>`);
   else {
     const c = Math.abs(net) / V;
-    o.push(`<div>[${net < 0 ? H3O : OH}] = ${fmm(Math.abs(net))} mmol ÷ ${fx(V, 1)} mL = ${sciH(c, 3)} M</div>`);
+    o.push(`<div>[${net < 0 ? H3O : OH}] = ${FR(`${fmm(Math.abs(net))} mmol`, `${fx(V, 1)} mL`)} = ${sciH(c, 3)} M</div>`);
     o.push(`<div class="eq">pH = <b>${fpH(st.w)}</b> — a change of ${sg(st.w - 7, 2)}, against ${sg(st.pH - st.pH0, 2)} for the buffer</div>`);
   }
   return o.join('');
@@ -16302,7 +16310,7 @@ function renderTit() {
     [A ? 'pKₐ' : 'pK<sub>b</sub>', A ? `${fpH(P.pKa)}<small>read off the curve at ${fmL(VT0 / 2)} mL, half-way to equivalence</small>` : `${fpH(P.pKb)}<small>at ${fmL(VT0 / 2)} mL the pH is pKₐ(${fh(P.ha)}) = ${fpH(P.pKa)}, so pK<sub>b</sub> = 14 − ${fpH(P.pKa)}</small>`]
   ];
   setHTML($('#bfTitRead'), rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
-  $('#bfTitHow').innerHTML = {start: A ? 'weak acid: K<sub>a</sub> and an ICE table' : 'weak base: K<sub>b</sub> and an ICE table', buf: 'react, then Henderson–Hasselbalch', half: 'n(acid form) = n(base form)', eq: A ? 'the conjugate base: K<sub>b</sub> = K<sub>w</sub> ÷ K<sub>a</sub>' : 'the conjugate acid: K<sub>a</sub> = K<sub>w</sub> ÷ K<sub>b</sub>', past: 'excess strong ' + (A ? 'base' : 'acid')}[here];
+  $('#bfTitHow').innerHTML = {start: A ? 'weak acid: K<sub>a</sub> and an ICE table' : 'weak base: K<sub>b</sub> and an ICE table', buf: 'react, then Henderson–Hasselbalch', half: 'n(acid form) = n(base form)', eq: A ? 'the conjugate base: K<sub>b</sub> = ' + FR('K<sub>w</sub>', 'K<sub>a</sub>') : 'the conjugate acid: K<sub>a</sub> = ' + FR('K<sub>w</sub>', 'K<sub>b</sub>'), past: 'excess strong ' + (A ? 'base' : 'acid')}[here];
   setHTML($('#bfTitCalc'), titCalc(P, st, here));
   renderInd(P, tc);
 }
@@ -16312,10 +16320,10 @@ function titCalc(P, st, here) {
   if (here === 'start') {
     const K = A ? P.Ka : P.Kb, x0 = Math.sqrt(K * c), pct = x0 / c * 100;
     o.push(`<div>${A ? `${weak} + H<sub>2</sub>O ⇌ ${H3O} + ${conj}` : `${weak} + H<sub>2</sub>O ⇌ ${conj} + ${OH}`}</div>`);
-    o.push(`<div class="eq">${A ? 'K<sub>a</sub>' : 'K<sub>b</sub>'} = x² ÷ (${plain(c, 3)} − x) = ${sciH(K, 2)}</div>`);
+    o.push(`<div class="eq">${A ? 'K<sub>a</sub>' : 'K<sub>b</sub>'} = ${FR(`x²`, `${plain(c, 3)} − x`)} = ${sciH(K, 2)}</div>`);
     let x = x0;
     if (pct <= 5) o.push(`<div class="eq">x ≈ √(${sciH(K, 2)} × ${plain(c, 3)}) = ${sciH(x0, 3)} M</div><small>x is ${plain(pct, 2)} % of C, under 5 %, so dropping it from C − x is fine.</small>`);
-    else { x = (-K + Math.sqrt(K * K + 4 * K * c)) / 2; o.push(`<div class="eq">x ≈ √(K·C) = ${sciH(x0, 3)} is ${plain(pct, 2)} % of C — more than 5 %, so solve the quadratic:</div><div class="eq">x = (−K + √(K² + 4KC)) ÷ 2 = ${sciH(x, 3)} M</div>`); }
+    else { x = (-K + Math.sqrt(K * K + 4 * K * c)) / 2; o.push(`<div class="eq">x ≈ √(K·C) = ${sciH(x0, 3)} is ${plain(pct, 2)} % of C — more than 5 %, so solve the quadratic:</div><div class="eq">x = ${FR(`−K + √(K² + 4KC)`, `2`)} = ${sciH(x, 3)} M</div>`); }
     o.push(A ? `<div>pH = −log(${sciH(x, 3)}) = <b>${fpH(-Math.log10(x))}</b></div>` : `<div>pOH = −log(${sciH(x, 3)}) = ${fpH(-Math.log10(x))} → pH = <b>${fpH(14 + Math.log10(x))}</b></div>`);
   } else if (here === 'buf' || here === 'half') {
     const nT = st.nT, ad = A ? OH : H3O;
@@ -16328,7 +16336,7 @@ function titCalc(P, st, here) {
     const cc = n0 / st.V, K = A ? P.Kb : P.Ka, x = Math.sqrt(K * cc);
     o.push(`<div>All ${fmm(n0)} mmol ${weak} → ${conj}, in ${fx(st.V, 2)} mL:</div><div class="eq">[${conj}] = ${sciH(cc, 3)} M</div>`);
     o.push(`<div>${A ? `${conj} + H<sub>2</sub>O ⇌ ${weak} + ${OH}` : `${conj} + H<sub>2</sub>O ⇌ ${H3O} + ${weak}`}</div>`);
-    o.push(`<div class="eq">${A ? 'K<sub>b</sub>' : 'K<sub>a</sub>'} = K<sub>w</sub> ÷ ${A ? 'K<sub>a</sub>' : 'K<sub>b</sub>'} = ${sciH(K, 2)}</div>`);
+    o.push(`<div class="eq">${A ? 'K<sub>b</sub>' : 'K<sub>a</sub>'} = ${FR('K<sub>w</sub>', A ? 'K<sub>a</sub>' : 'K<sub>b</sub>')} = ${sciH(K, 2)}</div>`);
     o.push(`<div class="eq">[${A ? OH : H3O}] ≈ √(${sciH(K, 2)} × ${sciH(cc, 3)}) = ${sciH(x, 3)} M</div>`);
     o.push(A ? `<div>pOH = ${fpH(-Math.log10(x))} → pH = <b>${fpH(14 + Math.log10(x))}</b></div>` : `<div>pH = −log(${sciH(x, 3)}) = <b>${fpH(-Math.log10(x))}</b></div>`);
     o.push(`<small>${A ? 'Above 7: at equivalence the solution holds a weak base.' : 'Below 7: at equivalence the solution holds a weak acid.'} Exact: ${fpH(st.pH)}.</small>`);
@@ -16381,17 +16389,17 @@ function renderMake() {
   // calculation
   const o = [];
   if (A) {
-    o.push(`<div>pH = pK<sub>a</sub> + log([${baseF}] ÷ [${acidF}])</div>`);
-    o.push(`<div class="eq">log([${baseF}] ÷ [${acidF}]) = ${fpH(S.ph)} − ${fpH(P.pKaR)} = ${sg(d, 2)}</div>`);
+    o.push(`<div>pH = pK<sub>a</sub> + log ${FR(`[${baseF}]`, `[${acidF}]`)}</div>`);
+    o.push(`<div class="eq">log ${FR(`[${baseF}]`, `[${acidF}]`)} = ${fpH(S.ph)} − ${fpH(P.pKaR)} = ${sg(d, 2)}</div>`);
   } else {
     const pOH = 14 - S.ph;
-    o.push(`<div>pOH = 14.00 − ${fpH(S.ph)} = ${fpH(pOH)} = pK<sub>b</sub> + log([${acidF}] ÷ [${baseF}])</div>`);
-    o.push(`<div class="eq">log([${acidF}] ÷ [${baseF}]) = ${fpH(pOH)} − ${fpH(P.pKbR)} = ${sg(pOH - P.pKbR, 2)}</div>`);
+    o.push(`<div>pOH = 14.00 − ${fpH(S.ph)} = ${fpH(pOH)} = pK<sub>b</sub> + log ${FR(`[${acidF}]`, `[${baseF}]`)}</div>`);
+    o.push(`<div class="eq">log ${FR(`[${acidF}]`, `[${baseF}]`)} = ${fpH(pOH)} − ${fpH(P.pKbR)} = ${sg(pOH - P.pKbR, 2)}</div>`);
   }
-  o.push(`<div class="eq">[${baseF}] ÷ [${acidF}] = 10<sup>${sg(d, 2)}</sup> = <b>${plain(ms.r, 3)}</b></div>`);
+  o.push(`<div class="eq">${FR(`[${baseF}]`, `[${acidF}]`)} = 10<sup>${sg(d, 2)}</sup> = <b>${plain(ms.r, 3)}</b></div>`);
   if (!ok) o.push(`<small class="warn">${ms.r > 10 ? `Over 10 : 1 — almost no ${acidF} to take OH⁻.` : `Under 1 : 10 — almost no ${baseF} to take H₃O⁺.`} Pick a pair with pK<sub>a</sub> nearer ${fpH(S.ph)}.</small>`);
   o.push(`<small class="gap">Total ${S.mc.toFixed(2)} M × ${S.mv} mL = ${fmm(ms.nT)} mmol, split ${plain(ms.r, 3)} : 1</small>`);
-  o.push(`<div>n<sub>${acidF}</sub> = ${fmm(ms.nT)} ÷ (1 + ${plain(ms.r, 3)}) = <b>${fmm(ms.na)} mmol</b></div>`);
+  o.push(`<div>n<sub>${acidF}</sub> = ${FR(`${fmm(ms.nT)}`, `1 + ${plain(ms.r, 3)}`)} = <b>${fmm(ms.na)} mmol</b></div>`);
   o.push(`<div>n<sub>${baseF}</sub> = ${fmm(ms.nT)} − ${fmm(ms.na)} = <b>${fmm(ms.nb)} mmol</b></div>`);
   o.push(`<small>Exact pH of this mixture: ${fpH(ms.pH)}${Math.abs(ms.pH - S.ph) > 0.02 ? ' — Henderson–Hasselbalch is a little off here (too dilute or too lopsided)' : ''}.</small>`);
   setHTML($('#bfMakeCalc'), o.join(''));
@@ -17490,7 +17498,7 @@ function iceWeak(K, Cc, isBase, lab) {   // [H₃O⁺] (or [OH⁻]) of a weak ac
   const o = [], x0 = Math.sqrt(K * Cc), pct = x0 / Cc * 100;
   let x = x0;
   if (pct <= 5) o.push(`<div class="eq">x ≈ √(${lab} · C) = √(${sciH(K, 2)} × ${sciH(Cc, 3)}) = ${sciH(x0, 3)} M</div><small>x is ${plain(pct, 2)} % of C, under 5 %, so the shortcut is fine.</small>`);
-  else { x = (-K + Math.sqrt(K * K + 4 * K * Cc)) / 2; o.push(`<div class="eq">√(${lab} · C) = ${sciH(x0, 3)} M is ${plain(Math.min(pct, 999), 2)} % of C — too big, so solve x² ÷ (C − x) = ${lab}:</div><div class="eq">x = ${sciH(x, 3)} M</div>`); }
+  else { x = (-K + Math.sqrt(K * K + 4 * K * Cc)) / 2; o.push(`<div class="eq">√(${lab} · C) = ${sciH(x0, 3)} M is ${plain(Math.min(pct, 999), 2)} % of C — too big, so solve ${FR(`x²`, `C − x`)} = ${lab}:</div><div class="eq">x = ${sciH(x, 3)} M</div>`); }
   o.push(isBase ? `<div>pOH = ${fpH(-Math.log10(x))} → pH = <b>${fpH(14 + Math.log10(x))}</b></div>` : `<div>pH = −log(${sciH(x, 3)}) = <b>${fpH(-Math.log10(x))}</b></div>`);
   return {html: o.join(''), pH: isBase ? 14 + Math.log10(x) : -Math.log10(x)};
 }
@@ -17510,7 +17518,7 @@ function calcHTML(p, v, R) {
       const left = Math.abs(n0 - nt), who = R.r === 'pre' ? an : tit;
       o.push(bca([an, tit], [['before', fmm(n0), fmm(nt)], ['change', MINUS + fmm(Math.min(n0, nt)), MINUS + fmm(Math.min(n0, nt))], ['after', fmm(Math.max(0, n0 - nt)), fmm(Math.max(0, nt - n0))]]));
       const cc = left / V, isH = who === H3O;
-      o.push(`<div>[${who}] = ${fmm(left)} mmol ÷ ${fx(V, 2)} mL = ${sciH(cc, 3)} M</div>`);
+      o.push(`<div>[${who}] = ${FR(`${fmm(left)} mmol`, `${fx(V, 2)} mL`)} = ${sciH(cc, 3)} M</div>`);
       o.push(isH ? `<div class="eq">pH = −log(${sciH(cc, 3)}) = <b>${fpH(-Math.log10(cc))}</b></div>` : `<div class="eq">pOH = ${fpH(-Math.log10(cc))} → pH = <b>${fpH(14 + Math.log10(cc))}</b></div>`);
     } else {
       o.push(`<div>${fmm(n0)} mmol ${an} + ${fmm(nt)} mmol ${tit}: all used up</div><div>Only Na<sup>+</sup>, Cl<sup>−</sup> and water are left — neither ion reacts with water.</div><div class="eq">pH = <b>7.00</b></div>`);
@@ -17527,7 +17535,7 @@ function calcHTML(p, v, R) {
       o.push(exactNote(r.pH, st.pH));
     } else {
       const Kb = KW / A.Ka[j - 1];
-      o.push(`<div>${sp(j)} + ${H2O} ⇌ ${sp(j - 1)} + ${OHm} &nbsp; K<sub>b</sub> = K<sub>w</sub> ÷ K<sub>a${A.n > 1 ? j : ''}</sub> = ${sciH(Kb, 2)}</div>`);
+      o.push(`<div>${sp(j)} + ${H2O} ⇌ ${sp(j - 1)} + ${OHm} &nbsp; K<sub>b</sub> = ${FR(`K<sub>w</sub>`, `K<sub>a${A.n > 1 ? j : ''}</sub>`)} = ${sciH(Kb, 2)}</div>`);
       const r = iceWeak(Kb, Cc, true, 'K<sub>b</sub>'); o.push(r.html, exactNote(r.pH, st.pH));
     }
     return o.join('');
@@ -17541,7 +17549,7 @@ function calcHTML(p, v, R) {
       : bca([tit, ba, ac], [['before', fmm(r), fmm(n0), '0'], ['change', MINUS + fmm(r), MINUS + fmm(r), '+' + fmm(r)], ['after', '0', fmm(nB), fmm(nA)]]));
     const pk = A.pKaR[pr.ka - 1], lg = Math.log10(nB / nA), res = pk + lg, kl = `pK<sub>a${A.n > 1 ? pr.ka : ''}</sub>`;
     o.push(`<small class="gap">Both partners are present — a buffer — so Henderson–Hasselbalch with the amounts:</small>`);
-    o.push(`<div>pH = ${kl} + log(n<sub>${ba}</sub> ÷ n<sub>${ac}</sub>)</div><div class="eq">= ${fpH(pk)} + log(${fmm(nB)} ÷ ${fmm(nA)}) = ${fpH(pk)} + (${sg(lg, 2)}) = <b>${fpH(res)}</b></div>`);
+    o.push(`<div>pH = ${kl} + log ${FR(`n<sub>${ba}</sub>`, `n<sub>${ac}</sub>`)}</div><div class="eq">= ${fpH(pk)} + log ${FR(`${fmm(nB)}`, `${fmm(nA)}`)} = ${fpH(pk)} + (${sg(lg, 2)}) = <b>${fpH(res)}</b></div>`);
     if (R.r === 'half') o.push(`<small class="gap">Half-way the two amounts are equal: log 1 = 0, so pH = ${kl}. Reading the pH here is how pK<sub>a</sub> is measured.</small>`);
     o.push(exactNote(res, st.pH));
     return o.join('');
@@ -17549,7 +17557,7 @@ function calcHTML(p, v, R) {
   if (R.r === 'eq') {
     const m = R.m, sj = acidT ? m : A.k - m, Cc = n0 / V;
     o.push(`<div>${fmm(nt)} mmol ${tit} = ${m > 1 ? m + ' × ' : ''}${fmm(n0)} mmol: every ${acidT ? sp(sj - 1) : sp(sj + 1)} is now ${sp(sj)}</div>`);
-    o.push(`<div class="eq">[${sp(sj)}] = ${fmm(n0)} mmol ÷ ${fx(V, 2)} mL = ${sciH(Cc, 3)} M</div>`);
+    o.push(`<div class="eq">[${sp(sj)}] = ${FR(`${fmm(n0)} mmol`, `${fx(V, 2)} mL`)} = ${sciH(Cc, 3)} M</div>`);
     if (sj > 0 && sj < A.n) {
       const a = A.pKaR[sj - 1], b = A.pKaR[sj], res = (a + b) / 2;
       o.push(`<small class="gap">${sp(sj)} is amphiprotic — it can give or take H<sup>+</sup> — so:</small>`);
@@ -17557,7 +17565,7 @@ function calcHTML(p, v, R) {
       o.push(exactNote(res, st.pH));
     } else if (sj === A.n) {
       const Kb = KW / A.Ka[A.n - 1];
-      o.push(`<div>${sp(sj)} + ${H2O} ⇌ ${sp(sj - 1)} + ${OHm} &nbsp; K<sub>b</sub> = K<sub>w</sub> ÷ K<sub>a${A.n > 1 ? A.n : ''}</sub> = ${sciH(Kb, 2)}</div>`);
+      o.push(`<div>${sp(sj)} + ${H2O} ⇌ ${sp(sj - 1)} + ${OHm} &nbsp; K<sub>b</sub> = ${FR(`K<sub>w</sub>`, `K<sub>a${A.n > 1 ? A.n : ''}</sub>`)} = ${sciH(Kb, 2)}</div>`);
       const r = iceWeak(Kb, Cc, true, 'K<sub>b</sub>'); o.push(r.html, `<small>Above 7: at equivalence the flask holds a weak base.</small>`, exactNote(r.pH, st.pH));
     } else {
       o.push(`<div>${sp(0)} + ${H2O} ⇌ ${H3O} + ${sp(1)} &nbsp; K<sub>a${A.n > 1 ? 1 : ''}</sub> = ${sciH(A.Ka[0], 2)}</div>`);
@@ -17567,7 +17575,7 @@ function calcHTML(p, v, R) {
   }
   // past the last equivalence point
   const ex = nt - A.E * n0, cc = ex / V;
-  o.push(`<div>${tit} left over = ${fmm(nt)} − ${A.E > 1 ? A.E + ' × ' : ''}${fmm(n0)} = ${fmm(ex)} mmol</div><div class="eq">[${tit}] = ${fmm(ex)} ÷ ${fx(V, 2)} mL = ${sciH(cc, 3)} M</div>`);
+  o.push(`<div>${tit} left over = ${fmm(nt)} − ${A.E > 1 ? A.E + ' × ' : ''}${fmm(n0)} = ${fmm(ex)} mmol</div><div class="eq">[${tit}] = ${FR(`${fmm(ex)} mmol`, `${fx(V, 2)} mL`)} = ${sciH(cc, 3)} M</div>`);
   const res = acidT ? 14 + Math.log10(cc) : -Math.log10(cc);
   o.push(acidT ? `<div>pOH = ${fpH(-Math.log10(cc))} → pH = <b>${fpH(res)}</b></div>` : `<div>pH = −log(${sciH(cc, 3)}) = <b>${fpH(res)}</b></div>`);
   o.push(`<small>The weak ${acidT ? 'base' : 'acid'} left from the sample adds a little. ${Math.abs(res - st.pH) < 0.015 ? 'Exact: the same.' : 'Exact: ' + fpH(st.pH) + '.'}</small>`);
@@ -17663,7 +17671,7 @@ function ukResult() {
   o.push(`<small class="gap">From your end point:</small>`);
   o.push(`<div>n(${A.tit}) = ${fx(UCT, 4)} M × ${fmL(v)} mL = ${plain(nT, 4)} mmol</div>`);
   o.push(`<div class="eq">${m > 1 ? `${m} mol ${A.tit} per mol (equivalence point ${m}) → ` : `1 : 1 → `}n = ${plain(nT / m, 4)} mmol</div>`);
-  o.push(`<div class="eq">C = ${plain(nT / m, 4)} mmol ÷ ${fmL(UVA)} mL = <b>${plain(implied, 4)} M</b></div>`);
+  o.push(`<div class="eq">C = ${FR(`${plain(nT / m, 4)} mmol`, `${fmL(UVA)} mL`)} = <b>${plain(implied, 4)} M</b></div>`);
   o.push(`<small class="gap">True concentration: ${fx(uk.ca, 4)} M.</small>`);
   if (isFinite(ans) && ans > 0) {
     const pe = (ans - uk.ca) / uk.ca * 100;
@@ -19177,7 +19185,7 @@ window.CalcCore = (function () {
       {at: 'shBeaker', v: 'mol', t: 'Watch the beaker', d: 'Spectator ions fade; the ion that reacts trades a proton (yellow) with a water molecule, leaving OH⁻ or H₃O⁺. Universal indicator and a pH meter show the result.'},
       {at: 'shCards', v: 'mol', t: 'What each ion does', d: 'Each ion’s reaction with water, or why it has none, with its K. When both ions react, the larger K wins.'},
       {at: 'shChart', v: 'calc', t: 'Drag the concentration', d: 'pH against concentration. Drag along the chart (or use C ÷ 10 and C × 10). The dashed line is the textbook shortcut, where it differs from the exact answer.', try: 'drag to the far left'},
-      {at: '#shCalc', v: 'calc', t: 'Work it out', d: 'K<sub>b</sub> = K<sub>w</sub> ÷ Kₐ (or the other way round), the ICE table, x, pOH and pH — with the numbers on screen.'},
+      {at: '#shCalc', v: 'calc', t: 'Work it out', d: 'K<sub>b</sub> = ' + FR('K<sub>w</sub>', 'Kₐ') + ' (or the other way round), the ICE table, x, pOH and pH — with the numbers on screen.'},
       {at: 'shSpecies', v: 'calc', t: 'Every species', d: 'All the concentrations at equilibrium on a log scale: the product of hydrolysis is tiny next to the salt.'},
       {at: 'shAnswers', v: 'quiz', t: 'Answer', d: () => `${ck()} Acidic, Neutral or Basic. You get the reason, and the salt drops into the rule table.`},
       {at: 'shGrid', v: 'quiz', t: 'The rule table', d: 'Which kind of cation meets which kind of anion. It fills in as you answer — or switch it on from the start in the panel.'}
