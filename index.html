@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.90"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.91"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -947,6 +947,22 @@ body.side-off .app > .panel{display:none}
   #shTitle{font-size:16px}
 }
 /* ---------- titration ---------- */
+#tiHud .tiindb{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#tiHud .tiindb i{width:22px;height:9px;border-radius:5px;border:1px solid rgba(227,230,235,.25);flex:none}
+#tiHud .tiindb small{color:var(--muted);font-size:11px}
+.tiipop{position:absolute;z-index:7;width:300px;max-width:calc(100% - 24px);max-height:min(460px,calc(100% - 24px));overflow-y:auto;background:var(--panel);border:1px solid #2E3644;border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.55);padding:6px}
+.tiipop[hidden]{display:none}
+.tiip-h{display:flex;flex-direction:column;gap:2px;padding:6px 8px 8px;font:600 12.5px var(--f-body);border-bottom:1px solid var(--line);margin-bottom:4px}
+.tiip-h span{font:400 11px var(--f-body);color:var(--muted)}
+.tiipop button{display:grid;grid-template-columns:26px 1fr;gap:1px 9px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:7px;padding:6px 8px;color:var(--fg)}
+.tiipop button:hover{background:var(--raise)}
+.tiipop button[aria-checked="true"]{background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}
+.tiipop button i{grid-row:1 / span 2;width:26px;height:10px;border-radius:5px;border:1px solid rgba(227,230,235,.25)}
+.tiipop button b{font:600 12.5px var(--f-body)}
+.tiipop button b em{font-style:normal;color:#8FD6A8}
+.tiipop button small{font:400 11px var(--f-mono);color:var(--muted)}
+.tiisw{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid rgba(227,230,235,.4);vertical-align:-1px;margin-right:4px}
+
 #tiApp [hidden]{display:none!important}
 #tiCanvas{touch-action:pan-y}
 #tiTitle{font-size:19px;line-height:1.3}
@@ -1366,7 +1382,7 @@ header.site.t2 .site-help{padding:0 8px}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.90 · updated 2026-12-17 · see the change history">v1.90</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.91 · updated 2026-12-17 · see the change history">v1.91</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1379,7 +1395,7 @@ header.site.t2 .site-help{padding:0 8px}
       <p class="home-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg><span>Each tool opens with a short tour of its controls. To see it again, use the <b>How to use</b> button at the top right, or press <kbd>?</kbd>.</span></p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.90 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.91 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -3274,6 +3290,7 @@ header.site.t2 .site-help{padding:0 8px}
       <div class="chip" id="tiChip" role="status"></div>
     </div>
     <div class="hud hud-tr" id="tiHud"></div>
+    <div class="tiipop" id="tiIndPop" role="menu" aria-label="Indicator" hidden></div>
     <div class="hud hud-bl"><div class="legend" id="tiLegend"></div></div>
     <div class="tidock" id="tiDock" role="group" aria-label="Add titrant from the burette" hidden></div>
   </main>
@@ -3314,6 +3331,13 @@ header.site.t2 .site-help{padding:0 8px}
           <label class="sw"><input type="checkbox" id="tiSpc"> Species strip</label>
           <label class="sw" style="grid-column:1 / -1"><input type="checkbox" id="tiCmp"> <span id="tiCmpL"></span></label>
         </div>
+      </section>
+
+      <section aria-label="Indicator">
+        <h2 class="sec-h"><span>Indicator</span><span class="mhint">✓ = changes colour right at an equivalence point</span></h2>
+        <div class="cfuel gfuel" role="radiogroup" aria-label="Indicator" id="tiInd"></div>
+        <div class="ocalc tiihow" id="tiIndHow" style="margin-top:10px"></div>
+        <p class="ecap" id="tiIndNote" style="margin:10px 0 0"></p>
       </section>
 
       <section aria-label="In the flask">
@@ -3363,11 +3387,6 @@ header.site.t2 .site-help{padding:0 8px}
         <div class="ocalc" id="tiCalc"></div>
       </section>
 
-      <section aria-label="Indicator">
-        <h2 class="sec-h"><span>Indicator</span><span class="mhint">✓ = changes colour right at an equivalence point</span></h2>
-        <div class="cfuel gfuel" role="radiogroup" aria-label="Indicator" id="tiInd"></div>
-        <p class="ecap" id="tiIndNote" style="margin:10px 0 0"></p>
-      </section>
 
       <p class="note"><b>The model.</b> Every point is solved exactly from the charge and mass balances, with every K<sub>a</sub> of the acid, K<sub>w</sub> and the dilution as titrant is added; the working uses the standard shortcut for each region. An equivalence point counts as a clear jump when the pH changes by at least 1 unit across ±4 % of the first equivalence volume. The end point is where the indicator is half-way through its colour change. K<sub>a</sub> values are from the exam appendix; K<sub>b</sub> of methylamine and pyridine and the indicator ranges are textbook values. Spectator ions (Na<sup>+</sup>, Cl<sup>−</sup>) don’t affect the pH.</p>
     </div>
@@ -17152,6 +17171,19 @@ function drawBench(B, o) {   // o: {p, c, ve, ind, reading, cap, meter, flaskLab
   g.restore();
   // glass
   g.strokeStyle = C.glass; g.lineWidth = 2; g.lineJoin = 'round'; flaskPath(F, 0); g.stroke();
+  // which indicator is in the flask, and its colour now
+  {
+    const I = INDi[o.ind];
+    if (I && !I.none) {
+      // to the right of the flask's base, shrunk to fit the bench
+      const lx2 = F.cx + F.w / 2 + 22, ly2 = F.bot - 12, nm = I.n.toLowerCase(), room = B.cell.x + B.cell.w - lx2 - 4;
+      let fz = m ? 10 : 11; g.font = `600 ${fz}px ${MONO}`;
+      while (fz > 7.5 && g.measureText(nm).width > room) { fz -= 0.5; g.font = `600 ${fz}px ${MONO}`; }
+      g.beginPath(); g.arc(lx2 - 12, ly2, 5, 0, 7); g.fillStyle = ic[3] > 0.05 ? rgba(ic, Math.max(0.35, ic[3])) : 'rgba(227,230,235,.08)'; g.fill(); g.strokeStyle = 'rgba(227,230,235,.4)'; g.lineWidth = 1; g.stroke();
+      txt(nm, lx2, ly2, C.fg, fz, 600, 'left', 'middle', MONO);
+      txt('indicator', lx2, ly2 - 14, C.mut, m ? 9.5 : 10, 500, 'left', 'middle', MONO);
+    }
+  }
   // titrant on its way: drops and stream
   for (const d of rig.drops) { g.fillStyle = titCol; g.beginPath(); g.moveTo(d.x, d.y - 5.5); g.quadraticCurveTo(d.x + 3.3, d.y + 1, d.x, d.y + 3); g.quadraticCurveTo(d.x - 3.3, d.y + 1, d.x, d.y - 5.5); g.fill(); }
   if (rig.stream > 0 && rig.sT > 0.06) { g.strokeStyle = rgba(isAc(A) ? [183, 148, 246] : [255, 210, 122], 0.85); g.lineWidth = clamp(rig.srate * 0.5, 1.2, 2.6); seg(cx, tip, cx, ly); }
@@ -17580,6 +17612,28 @@ function renderInd(c) {
     return `<button type="button" role="radio" aria-checked="${S.ind === I.id}" data-i="${I.id}"><b>${esc(I.n)}${f ? ' ✓' : ''}</b><small>${range}${esc(I.d)}</small></button>`;
   }).join(''));
   setHTML($('#tiIndNote'), indNote(c, INDi[cur]));
+  setHTML($('#tiIndHow'), indHow(INDi[cur], at(c.p, Math.min(S.x, c.xMax)).pH));
+  setHTML($('#tiIndPop'), `<div class="tiip-h">Indicator in the flask<span>✓ = changes right at an equivalence point</span></div>` + [{id: 'auto', n: 'Best for this curve', d: INDi[autoInd(c)].n}, ...IND].map(I => {
+    const f = I.id !== 'auto' && fits(c, I), sw = I.id === 'auto' ? '' : I.none ? 'transparent' : I.univ ? 'linear-gradient(90deg,#E0303A,#EEDC32,#3BB273,#2E86C1,#6B3FA0)' : `linear-gradient(90deg,${I.c0 ? `rgb(${I.c0})` : 'rgba(227,230,235,.25)'},rgb(${I.c1}))`;
+    return `<button type="button" role="menuitemradio" aria-checked="${S.ind === I.id}" data-i="${I.id}"><i style="background:${sw || 'none'}"></i><b>${esc(I.n)}${f ? ' <em>✓</em>' : ''}</b><small>${I.lo ? `pH ${fx(I.lo, 1)}–${fx(I.hi, 1)} · ` : ''}${esc(I.d)}</small></button>`;
+  }).join(''));
+}
+/* how an indicator works, at the pH in the flask right now */
+function indHow(I, pH) {
+  if (I.none) return '<div style="font-family:var(--f-body)">No indicator in the flask — only the pH meter.</div>';
+  if (I.univ) return '<div style="font-family:var(--f-body)">A universal indicator is a mixture of several indicators, so every pH has its own colour — good for a rough pH, no good for a sharp end point.</div>';
+  const pK = (I.lo + I.hi) / 2, r = Math.pow(10, pH - pK), [ca, cb] = I.d.split(' → ');
+  const pow = e => `10<sup>${neg(fx(e, 2))}</sup>`;
+  const sw = c => c === 'colourless' ? '<i class="tiisw" style="background:none;border-style:dashed"></i>' : `<i class="tiisw" style="background:rgb(${c === ca ? I.c0 : I.c1})"></i>`;
+  let see;
+  if (r < 0.1) see = `mostly HIn → ${sw(ca)}<b>${esc(ca)}</b>`;
+  else if (r > 10) see = `mostly In<sup>−</sup> → ${sw(cb)}<b>${esc(cb)}</b>`;
+  else see = `both forms → <b>in the middle of the change</b>`;
+  return `<div style="font-family:var(--f-body)">An indicator is itself a weak acid whose two forms have different colours:</div>`
+    + `<div class="eq">HIn (${esc(ca)}) + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + In<sup>−</sup> (${esc(cb)})</div>`
+    + `<div>pK<sub>a</sub>(HIn) ≈ ${fx(pK, 1)} · now pH ${fpH(pH)}</div>`
+    + `<div class="eq">[In<sup>−</sup>] ÷ [HIn] = ${pow(pH - pK)} = ${sciH(r, 2)} — ${see}</div>`
+    + `<small>The eye sees one colour once that form is about 10 × the other, so the change runs over about pK<sub>a</sub> ± 1 (here pH ${fx(I.lo, 1)}–${fx(I.hi, 1)}). Only a couple of drops are added, too little to change the pH of the sample.</small>`;
 }
 function indNote(c, I) {
   const A = c.p.A, vis = c.eqs.filter(e => e.vis && e.v <= c.xMax);
@@ -17747,7 +17801,8 @@ function renderHud() {
   let h = '';
   if (S.v === 'curve') {
     const done = S.x >= curveOf(PC()).xMax - 1e-9;
-    h = `<button class="hbtn go" type="button" data-act="play" title="Let the titrant run in by itself, slowing down at the key points">${playing ? IC.pause + 'Pause' : IC.play + (done ? 'Titrate again' : 'Auto-titrate')}</button><button class="hbtn" type="button" data-act="zero">Empty flask</button>`;
+    const ci = INDi[curInd(curveOf(PC()))], sw = ci.none ? 'transparent' : ci.univ ? 'linear-gradient(90deg,#E0303A,#EEDC32,#3BB273,#2E86C1,#6B3FA0)' : `linear-gradient(90deg,${ci.c0 ? `rgb(${ci.c0})` : 'rgba(227,230,235,.25)'},rgb(${ci.c1}))`;
+    h = `<button class="hbtn tiindb" type="button" data-act="ind" aria-haspopup="true" aria-expanded="${!$('#tiIndPop').hidden}" title="Pick the indicator in the flask"><i style="background:${sw}"></i><span>${mob() ? '' : 'Indicator: '}</span>${esc(ci.n)}${S.ind === 'auto' ? ' <small>(best)</small>' : ''} ▾</button>` + `<button class="hbtn go" type="button" data-act="play" title="Let the titrant run in by itself, slowing down at the key points">${playing ? IC.pause + 'Pause' : IC.play + (done ? 'Titrate again' : 'Auto-titrate')}</button><button class="hbtn" type="button" data-act="zero">Empty flask</button>`;
   } else if (S.v === 'uk' && S.uk) {
     const uk = S.uk, ve = uk.x, same = uk.vend != null && Math.abs(uk.vend - ve) < 1e-6;
     const lab = uk.vend == null ? 'Record end point' : same ? 'End point recorded' : 'Move end point here';
@@ -17912,6 +17967,28 @@ function bind() {
   $('#tiUkId').addEventListener('change', e => { if (S.uk) { S.uk.idAns = e.target.value; save(); } });
   $('#tiUkCheck').addEventListener('click', () => { if (!S.uk || S.uk.vend == null) return; S.uk.ans = $('#tiUkAns').value; S.uk.checked = true; changed(); });
   // HUD
+  // the indicator menu in the viewer, under (or on phones above) its button
+  function indPop(open, anchor) {
+    const pop = $('#tiIndPop');
+    pop.hidden = !open;
+    const bt = $('#tiHud [data-act="ind"]'); if (bt) bt.setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    renderInd(curveOf(PC()));
+    const v = $('#tiViewer').getBoundingClientRect(), r = (anchor || bt).getBoundingClientRect();
+    pop.style.left = Math.round(Math.max(12, Math.min(r.left - v.left, v.width - pop.offsetWidth - 12))) + 'px';
+    if (r.top - v.top > v.height / 2) { pop.style.top = ''; pop.style.bottom = Math.round(v.bottom - r.top + 6) + 'px'; }
+    else { pop.style.bottom = ''; pop.style.top = Math.round(r.bottom - v.top + 6) + 'px'; }
+    const on = pop.querySelector('[aria-checked="true"]'); if (on) on.focus({preventScroll: true});
+  }
+  $('#tiIndPop').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; S.ind = b.dataset.i; indPop(false); changed(); const bt = $('#tiHud [data-act="ind"]'); if (bt) bt.focus({preventScroll: true}); });
+  $('#tiIndPop').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); indPop(false); const bt = $('#tiHud [data-act="ind"]'); if (bt) bt.focus(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const bs = [...$('#tiIndPop').querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+    bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus(); e.preventDefault();
+  });
+  document.addEventListener('pointerdown', e => { const pop = $('#tiIndPop'); if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('#tiHud [data-act="ind"]')) indPop(false); });
+  $('#tiMode').addEventListener('click', () => indPop(false));
   $('#tiHud').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !b.dataset.act) return;
     const a = b.dataset.act;
@@ -17920,6 +17997,7 @@ function bind() {
       else { const c = curveOf(PC()); if (S.x >= c.xMax - 1e-9) { S.x = 0; resetRig(); } playing = true; hold = 0; }
       renderHud();
     } else if (a === 'drop') addDrop();
+    else if (a === 'ind') indPop(!!$('#tiIndPop').hidden, b);
     else if (a === 'zero') { playing = false; setX(0); changed(); }
     else if (a === 'new') { newSample(); changed(); }
     else if (a === 'end') {   // record it, then bring the answer form into view
@@ -19197,6 +19275,7 @@ window.CalcCore = (function () {
       {at: 'tiTap', v: 'curve', t: 'Add titrant from the burette', d: () => `${ck()} the burette’s tap for one drop; keep it pressed to let titrant pour in. <b>Space</b> adds a drop and holding <b>↓</b> pours.`, try: () => `${ckl()} the tap a few times`},
       {at: '#tiDock', v: 'curve', t: 'Or add a set amount', d: 'One drop is 0.05 mL. Add millilitres while you’re far from the jump, then single drops near it — the indicator flashes there.'},
       {at: 'tiChart', v: 'curve', t: 'Follow the curve', d: 'Each addition moves the point along the pH curve. Drag along the chart to jump anywhere; half-way (pH = pKₐ) and equivalence are marked.'},
+      {at: '#tiHud [data-act="ind"]', v: 'curve', t: 'Pick an indicator', d: 'Choose what goes in the flask. The band on the chart is its colour-change range; ✓ marks the ones that change right at an equivalence point. The panel shows why it changes colour.', try: 'pick methyl orange'},
       {at: '#tiHud [data-act="play"]', v: 'curve', t: 'Or let it run', d: '<b>Auto-titrate</b> adds titrant for you and pauses at the key points.'},
       {at: '#tiApp section[aria-label="In the flask"]', v: 'curve', t: 'Choose the sample', d: 'Strong, weak and polyprotic acids with NaOH, or bases with HCl. The amounts are just below.'},
       {at: '#tiCalc', v: 'curve', t: 'Work it out', d: 'The calculation for wherever you are on the curve: an ICE table, Henderson–Hasselbalch, or the excess titrant.'},
