@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.85"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.88"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1025,6 +1025,11 @@ header.site.t2 .nav-dd:not(.nav-all) .nav-cur{display:none}
 header.site.tt{gap:12px}
 header.site.tt .site-nav{padding-left:6px}
 header.site.tt .nav-dd:not(.nav-all) > .nav-btn{padding:0 8px}
+.nav-short{display:none}
+header.site.ts .nav-dd:not(.nav-all) .nav-full{display:none}
+header.site.ts .nav-dd:not(.nav-all) .nav-short{display:inline}
+header.site.tb .site-ver{display:none}
+header.site.tb .site-brand span{display:none}
 header.site.t3 .nav-dd:not(.nav-all){display:none}
 header.site.t3 .nav-all{display:flex}
 header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
@@ -1283,7 +1288,7 @@ header.site.t2 .site-help{padding:0 8px}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.85 · updated 2026-12-17 · see the change history">v1.85</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.88 · updated 2026-12-17 · see the change history">v1.88</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1296,7 +1301,7 @@ header.site.t2 .site-help{padding:0 8px}
       <p class="home-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg><span>Each tool opens with a short tour of its controls. To see it again, use the <b>How to use</b> button at the top right, or press <kbd>?</kbd>.</span></p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.85 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.88 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -18803,7 +18808,7 @@ window.CalcCore = (function () {
    To add a tool: add its <div class="app" id="…"> markup, then one entry here. */
 (function () {
   const TOPICS = [
-    {name: 'Atomic structure', blurb: 'Where electrons are, and how that shapes the periodic table', pages: [
+    {name: 'Atomic structure', short: 'Atoms',  blurb: 'Where electrons are, and how that shapes the periodic table', pages: [
       {id: 'orbitals', app: '#elApp', nav: 'Atomic orbitals', title: 'Atomic Orbital Viewer',
        desc: 'Choose any element or ion and see every occupied orbital in 3D, sized with Slater effective charges.',
        tags: ['Lobes', 'Electron cloud', 'Bohr model']},
@@ -18814,7 +18819,7 @@ window.CalcCore = (function () {
        desc: 'The periodic table as a 3D bar chart: compare a property across periods and down groups.',
        tags: ['Radius', 'Ionization energy', 'Electronegativity']}
     ]},
-    {name: 'Chemical bonding', blurb: 'How atoms share electrons', pages: [
+    {name: 'Chemical bonding', short: 'Bonding',  blurb: 'How atoms share electrons', pages: [
       {id: 'lewis', app: '#lApp', nav: 'Lewis structures', title: 'Lewis Structure Viewer', init: () => window.initLewis(),
        desc: 'Type a formula or pick a molecule or ion and get its Lewis structure, built step by step, with formal charges, resonance and VSEPR shape.',
        tags: ['Formal charge', 'Resonance', 'Octet exceptions']},
@@ -18828,7 +18833,7 @@ window.CalcCore = (function () {
        desc: 'MO energy diagrams for two identical atoms — set the valence electrons yourself or pick H₂ to Ne₂ and their ions — fill the levels, read off bond order and magnetism, and see each bonding and antibonding orbital in 3D.',
        tags: ['Bond order', 'Paramagnetism', 'Bonding / antibonding']}
     ]},
-    {name: 'Intermolecular forces', blurb: 'What holds molecules to each other', pages: [
+    {name: 'Intermolecular forces', short: 'IMF',  blurb: 'What holds molecules to each other', pages: [
       {id: 'imf', app: '#iApp', nav: 'Dispersion · dipole · H-bond', title: 'Intermolecular Forces', init: () => window.initIMF(),
        desc: 'Watch London dispersion, dipole–dipole attraction and hydrogen bonding up close, then simulate many molecules to see which substances condense at a given temperature.',
        tags: ['Induced dipoles', 'Polar molecules', 'H-bonds & boiling points']}
@@ -18852,7 +18857,7 @@ window.CalcCore = (function () {
        desc: 'Water crosses a semipermeable membrane toward the more concentrated side. Watch a U-tube’s levels change and the molecules crossing the membrane, push back with a piston to find Π = iMRT or force reverse osmosis, and put red blood cells in hypotonic, isotonic and hypertonic solutions.',
        tags: ['Π = iMRT', 'Reverse osmosis', 'Hypotonic · isotonic · hypertonic']}
     ]},
-    {name: 'Acids and bases', blurb: 'What an acid is, why some salts are acidic or basic, how a buffer holds the pH steady, and how a titration measures it', pages: [
+    {name: 'Acids and bases', short: 'Acids & bases',  blurb: 'What an acid is, why some salts are acidic or basic, how a buffer holds the pH steady, and how a titration measures it', pages: [
       {id: 'acidbase', app: '#abApp', nav: 'Acid–base theories', title: 'Acid–Base Theories', init: () => window.initAcidBase(),
        desc: 'Arrhenius, Brønsted–Lowry and Lewis, each animated molecule by molecule: acids and bases ionizing in water and neutralizing, a proton hopping from acid to base with its conjugate pairs and K, and a lone pair forming a coordinate bond in adducts and complex ions.',
        tags: ['H⁺ / OH⁻ in water', 'Conjugate pairs', 'Electron-pair donors']},
@@ -18866,7 +18871,7 @@ window.CalcCore = (function () {
        desc: 'A burette, a flask on a stirrer and a pH meter. Titrate strong, weak and polyprotic acids with NaOH or bases with HCl, watch the curve, dpH/dV and the species, see the working for every region, pick an indicator and find its end point. Compare curves side by side, then find the concentration of an unknown sample yourself.',
        tags: ['Equivalence point', 'Indicators', 'Polyprotic acids']}
     ]},
-    {name: 'Thermodynamics', blurb: 'The heat a reaction gives off, and whether it goes at all', pages: [
+    {name: 'Thermodynamics', short: 'Thermo',  blurb: 'The heat a reaction gives off, and whether it goes at all', pages: [
       {id: 'calorimeter', app: '#cApp', nav: 'Bomb calorimeter', title: 'Bomb Calorimeter', init: () => window.initCalorimeter(),
        desc: 'Burn a sample at constant volume, watch the water temperature rise and follow the calculation.',
        tags: ['q = C·ΔT', 'ΔU → ΔH', 'Calibration']},
@@ -18893,7 +18898,7 @@ window.CalcCore = (function () {
   const CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
   const item = p => `<a role="menuitem" href="#${p.id}" data-view="${p.id}"><b>${esc(p.title)}</b><small>${esc(p.tags.join(' · '))}</small></a>`;
   $('#siteNav').innerHTML = TOPICS.map((t, i) =>
-    `<div class="nav-dd" data-t="${i}"><button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false"><span>${esc(t.name)}</span><span class="nav-cur"></span>${CHEV}</button>` +
+    `<div class="nav-dd" data-t="${i}"><button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false" title="${esc(t.name)}"><span class="nav-full">${esc(t.name)}</span><span class="nav-short">${esc(t.short || t.name)}</span><span class="nav-cur"></span>${CHEV}</button>` +
     `<div class="nav-menu" role="menu" aria-label="${esc(t.name)}">${t.pages.map(item).join('')}</div></div>`).join('') +
     `<div class="nav-dd nav-all"><button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 14 14" aria-hidden="true" style="width:14px;height:14px;opacity:1;transform:none"><path d="M2 3.5h10M2 7h10M2 10.5h10" stroke="currentColor" stroke-width="1.5"/></svg><span class="nav-all-t">Tools</span><span class="nav-cur"></span></button>` +
     `<div class="nav-menu" role="menu" aria-label="All tools">${TOPICS.map(t => `<h4>${esc(t.name)}</h4>${t.pages.map(item).join('')}`).join('')}</div></div>`;
@@ -18929,9 +18934,9 @@ window.CalcCore = (function () {
   // fold the header step by step until the nav fits (see the .t1–.t3 styles)
   const head = document.querySelector('header.site'), nav = $('#siteNav');
   function fitHeader() {
-    head.classList.remove('t1', 't2', 't3');
-    head.classList.remove('tt');
-    for (const c of ['t1', 't2', 'tt', 't3']) { if (nav.scrollWidth <= nav.clientWidth + 1) break; head.classList.add(c); }
+    head.classList.remove('t1', 't2', 'tt', 'ts', 'tb', 't3');
+    // fold step by step: shorter buttons, short topic names, no brand text — collapse to one "Tools" menu only as the last resort
+    for (const c of ['t1', 't2', 'tt', 'ts', 'tb', 't3']) { if (nav.scrollWidth <= nav.clientWidth + 1) break; head.classList.add(c); }
   }
   window.addEventListener('resize', fitHeader);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
