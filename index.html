@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.85"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.86"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -909,6 +909,32 @@ body.side-off .app > .panel{display:none}
   #bfSub{max-width:none}
   #bfTitle{font-size:16px}
 }
+/* ---------- acid strength ---------- */
+#asApp [hidden]{display:none!important}
+#asCanvas{touch-action:pan-y}
+#asTitle{font-size:19px;line-height:1.3}
+#asSub{white-space:normal;max-width:min(560px,calc(100vw - 520px))}
+#asApp sub,#asApp sup{line-height:0}
+#asApp sub{font-size:.75em;vertical-align:-.25em}
+#asApp sup{font-size:.72em;vertical-align:.42em}
+#asLegend em{font-style:normal}
+#asLegend i.dot{border-radius:50%}
+.asviews{grid-template-columns:1fr}
+.asviews button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:baseline}
+.asviews button b{font-weight:600}
+.asviews button small{grid-column:1 / -1}
+.asviews button em{font:500 11px var(--f-mono);color:var(--muted);font-style:normal;white-space:nowrap}
+.asviews button[aria-checked="true"] em{color:var(--accent)}
+#asSer{grid-template-columns:repeat(var(--n,2),1fr)}
+#asSer button{font-size:12.5px;padding:7px 4px}
+@media (max-width:760px){
+  #asViewer{height:100svh;min-height:860px}
+  #asApp[data-v="conj"] #asViewer{height:86svh;min-height:680px}
+  #asViewer .hud-tr{top:auto;bottom:12px;left:12px;right:12px;justify-content:flex-end;flex-wrap:wrap}
+  #asApp .qtitle{max-width:calc(100vw - 32px)}
+  #asSub{max-width:none}
+  #asTitle{font-size:16px}
+}
 /* ---------- salt hydrolysis ---------- */
 #shApp [hidden]{display:none!important}
 #shCanvas{touch-action:pan-y}
@@ -1283,7 +1309,7 @@ header.site.t2 .site-help{padding:0 8px}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.85 · updated 2026-12-17 · see the change history">v1.85</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.86 · updated 2026-12-17 · see the change history">v1.86</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1296,7 +1322,7 @@ header.site.t2 .site-help{padding:0 8px}
       <p class="home-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg><span>Each tool opens with a short tour of its controls. To see it again, use the <b>How to use</b> button at the top right, or press <kbd>?</kbd>.</span></p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.85 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.86 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -2894,6 +2920,51 @@ header.site.t2 .site-help{padding:0 8px}
     </section>
 
     <p class="note"><b>The model.</b> Molecules are drawn as flat Lewis structures, so 3D shapes are squashed into the page (bonds at right angles stand for tetrahedral ones). Lone pairs are the dot pairs; the small ⊕ and ⊖ are formal charges. Green curved arrows show where an electron pair goes, as in organic chemistry. In the water views only a few particles are drawn and the solvent is a faint background; a weak acid is really about 1 % ionized at 0.10 M, not one molecule in eight. <b>Data.</b> Kₐ values are the ones in the exam appendix (25 °C). For reactions in water, [H<sub>2</sub>O] is left out of K, so Kₐ(H<sub>3</sub>O<sup>+</sup>) = 1 and Kₐ(H<sub>2</sub>O) = K<sub>w</sub> = 1.0 × 10<sup>−14</sup>; HCl and HNO<sub>3</sub> are strong, so their Kₐ is only an order of magnitude.</p>
+  </aside>
+</div>
+<div class="app" id="asApp" data-v="grp" hidden>
+  <main class="viewer" id="asViewer">
+    <canvas id="asCanvas" role="img" aria-label="Acid strength trends"></canvas>
+    <div class="hud hud-tl">
+      <div class="qtitle"><div class="tprop" id="asTitle"></div><div class="qtuple" id="asSub"></div></div>
+      <div class="chip" id="asChip" role="status"></div>
+    </div>
+    <div class="hud hud-tr" id="asHud"></div>
+    <div class="hud hud-bl"><div class="legend" id="asLegend"></div></div>
+  </main>
+
+  <aside class="panel">
+    <header class="brand">
+      <h1>Acid Strength</h1>
+      <p>Why one acid gives up H<sup>+</sup> more easily than another. Five rules of thumb, each shown on a real series of acids with its pK<sub>a</sub>.</p>
+    </header>
+
+    <section aria-label="Rule">
+      <h2 class="sec-h"><span>Which rule</span><span class="mhint">what decides the strength</span></h2>
+      <div class="cfuel asviews" role="radiogroup" aria-label="Rule" id="asMode"></div>
+    </section>
+
+    <section aria-label="Series" id="asSerS">
+      <h2 class="sec-h"><span>Series</span><span class="mhint" id="asSerH"></span></h2>
+      <div class="seg" role="radiogroup" aria-label="Series" id="asSer"></div>
+    </section>
+
+    <section aria-label="Why">
+      <h2 class="sec-h"><span>Why</span><span class="mhint" id="asRule"></span></h2>
+      <div class="ocalc" id="asWhy"></div>
+    </section>
+
+    <section aria-label="Weakest to strongest">
+      <h2 class="sec-h"><span id="asRankH">Weakest → strongest</span><span class="mhint">click to pick one</span></h2>
+      <div class="dsteps" id="asRank"></div>
+    </section>
+
+    <section aria-label="The one you picked">
+      <h2 class="sec-h"><span>The one you picked</span><span class="mhint">0.10 M in water</span></h2>
+      <dl class="readout" id="asRead"></dl>
+    </section>
+
+    <p class="note"><b>The numbers.</b> pKₐ in water at 25 °C. Values marked ≈ are for acids so strong (or so weak) that water can’t measure them directly — they come from other solvents and are approximate; in water HCl, HBr, HI, HNO<sub>3</sub>, HClO<sub>3</sub>, HClO<sub>4</sub> and H<sub>2</sub>SO<sub>4</sub> are all 100 % ionized (the leveling effect). pKₐ of H<sub>2</sub>O is given as 14.0 (15.7 in some books, which count [H<sub>2</sub>O] in K). Kₐ values from the exam appendix where it has them; bond enthalpies are average values, electronegativities Pauling.</p>
   </aside>
 </div>
 <div class="app" id="shApp" data-v="mol" hidden>
@@ -13967,6 +14038,553 @@ window.initAcidBase = function () {
 })();
 </script>
 
+<script id="acidStrength">
+/* ===== acid strength: what makes one acid stronger than another =====
+   grp:  binary acids down a group — bond strength (weaker H–X bond → stronger acid)
+   per:  binary acids across a period — electronegativity of X (more polar H–X → stronger acid)
+   oxo:  oxoacids of one central atom — more terminal O → stronger acid
+   cen:  oxoacids of one structure — more electronegative central atom → stronger acid
+   conj: conjugate bases — Kₐ × K_b = K_w, the weaker the acid the stronger its conjugate base
+   Every view draws the series as molecules, a pKₐ chart against the property, and 0.10 M of the picked acid in water. */
+(() => {
+const $ = s => document.querySelector(s);
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const MINUS = '−';
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {prot: '#FFD27A', w: '#7FB2FF', ok: '#8FD6A8', bad: '#FF8A80', acc: '#A9C1FF', key: '#FFD27A', fg: '#E3E6EB', mut: '#8A93A1',
+  grid: '#1c222c', axis: '#5b6577', acid: '#FF8A80', base: '#7FA8FF', neg: '#B794F6'};
+const MONO = '"IBM Plex Mono",monospace', SANS = '"IBM Plex Sans",sans-serif';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+/* ---------- formulas ---------- */
+const SUBD = '₀₁₂₃₄₅₆₇₈₉', SUPC = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻'};
+function parseF(f) {
+  const out = [], push = (t, k) => { const l = out[out.length - 1]; if (l && l.k === k) l.t += t; else out.push({t, k}); };
+  let i = 0, sub = false;
+  while (i < f.length) {
+    const c = f[i];
+    if (c === '^') { i++; let s = ''; while (i < f.length && /[0-9+\-]/.test(f[i])) s += f[i++]; push(s, 'p'); sub = false; continue; }
+    if (/[0-9]/.test(c) && sub) { push(c, 'b'); i++; continue; }
+    push(c, 'n'); sub = /[A-Za-z)\]]/.test(c); i++;
+  }
+  return out;
+}
+const fh = f => parseF(f).map(p => p.k === 'n' ? esc(p.t) : p.k === 'b' ? `<sub>${p.t}</sub>` : `<sup>${p.t.replace('-', MINUS)}</sup>`).join('');
+const fu = f => parseF(f).map(p => p.k === 'n' ? p.t : p.k === 'b' ? [...p.t].map(d => SUBD[+d]).join('') : [...p.t].map(d => SUPC[d]).join('')).join('');
+const neg = s => String(s).replace(/-/g, MINUS);
+function fx(x, d) { const s = x.toFixed(d); return /^-0(\.0*)?$/.test(s) ? s.slice(1) : neg(s); }
+function plain(x, sig) { if (x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); return neg(x.toFixed(clamp(sig - 1 - e, 0, 12))); }
+function sciParts(x, sig) { let e = Math.floor(Math.log10(Math.abs(x))), m = +(x / Math.pow(10, e)).toPrecision(sig); if (Math.abs(m) >= 10) { m /= 10; e++; } return [neg(m.toFixed(Math.max(0, sig - 1))), e]; }
+function sciH(x, sig = 2) { if (x === 0) return '0'; if (Math.abs(x) >= 0.01 && Math.abs(x) < 1e4) return plain(x, sig); const [m, e] = sciParts(x, sig); return `${m} × 10<sup>${neg(e)}</sup>`; }
+function sciU(x, sig = 2) { if (x === 0) return '0'; if (Math.abs(x) >= 0.01 && Math.abs(x) < 1e4) return plain(x, sig); const [m, e] = sciParts(x, sig); return `${m}×10${[...String(e)].map(c => c === '-' ? '⁻' : SUPC[c]).join('')}`; }
+
+/* ---------- elements: covalent radius (pm), Pauling electronegativity, colour ---------- */
+const EL = {
+  H: {r: 31, en: 2.20, c: '#E3E6EB'}, C: {r: 76, en: 2.55, c: '#9AA5B8'}, N: {r: 71, en: 3.04, c: '#7FA8FF'}, O: {r: 66, en: 3.44, c: '#FF8A80'},
+  F: {r: 57, en: 3.98, c: '#8FD6A8'}, Si: {r: 111, en: 1.90, c: '#C8B79A'}, P: {r: 107, en: 2.19, c: '#F2A25C'}, S: {r: 105, en: 2.58, c: '#F2D16B'},
+  Cl: {r: 102, en: 3.16, c: '#5FD0C0'}, Se: {r: 120, en: 2.55, c: '#E0A060'}, Br: {r: 120, en: 2.96, c: '#C98A5A'}, Te: {r: 138, en: 2.10, c: '#D9A0C0'}, I: {r: 139, en: 2.66, c: '#B794F6'}
+};
+
+/* ---------- the acids ----------
+   bin: X with nH hydrogens; be = H–X bond enthalpy (kJ/mol), bl = bond length (pm).
+   oxo: X with oh O–H groups and ox terminal O. ap: the pKₐ is approximate (too strong or too weak to measure in water). */
+const M = {
+  HF: {f: 'HF', n: 'hydrofluoric acid', X: 'F', k: 'bin', nH: 1, be: 567, bl: 92, pKa: 3.14, base: 'F^-'},
+  HCl: {f: 'HCl', n: 'hydrochloric acid', X: 'Cl', k: 'bin', nH: 1, be: 431, bl: 127, pKa: -6.3, ap: 1, base: 'Cl^-'},
+  HBr: {f: 'HBr', n: 'hydrobromic acid', X: 'Br', k: 'bin', nH: 1, be: 366, bl: 141, pKa: -9, ap: 1, base: 'Br^-'},
+  HI: {f: 'HI', n: 'hydroiodic acid', X: 'I', k: 'bin', nH: 1, be: 299, bl: 161, pKa: -10, ap: 1, base: 'I^-'},
+  H2O: {f: 'H2O', n: 'water', X: 'O', k: 'bin', nH: 2, be: 463, bl: 96, pKa: 14.0, base: 'OH^-', water: 1},
+  H2S: {f: 'H2S', n: 'hydrosulfuric acid', X: 'S', k: 'bin', nH: 2, be: 363, bl: 134, pKa: 7.00, base: 'HS^-'},
+  H2Se: {f: 'H2Se', n: 'hydroselenic acid', X: 'Se', k: 'bin', nH: 2, be: 276, bl: 146, pKa: 3.89, base: 'HSe^-'},
+  H2Te: {f: 'H2Te', n: 'hydrotelluric acid', X: 'Te', k: 'bin', nH: 2, be: 238, bl: 169, pKa: 2.6, base: 'HTe^-'},
+  CH4: {f: 'CH4', n: 'methane', X: 'C', k: 'bin', nH: 4, be: 414, bl: 109, pKa: 50, ap: 1, base: 'CH3^-'},
+  NH3: {f: 'NH3', n: 'ammonia', X: 'N', k: 'bin', nH: 3, be: 389, bl: 101, pKa: 38, ap: 1, base: 'NH2^-'},
+  SiH4: {f: 'SiH4', n: 'silane', X: 'Si', k: 'bin', nH: 4, be: 318, bl: 148, pKa: 35, ap: 1, base: 'SiH3^-'},
+  PH3: {f: 'PH3', n: 'phosphine', X: 'P', k: 'bin', nH: 3, be: 322, bl: 142, pKa: 29, ap: 1, base: 'PH2^-'},
+  HOCl: {f: 'HOCl', n: 'hypochlorous acid', X: 'Cl', k: 'oxo', oh: 1, ox: 0, pKa: 7.46, base: 'OCl^-'},
+  HClO2: {f: 'HClO2', n: 'chlorous acid', X: 'Cl', k: 'oxo', oh: 1, ox: 1, pKa: 1.92, base: 'ClO2^-'},
+  HClO3: {f: 'HClO3', n: 'chloric acid', X: 'Cl', k: 'oxo', oh: 1, ox: 2, pKa: -1, ap: 1, base: 'ClO3^-'},
+  HClO4: {f: 'HClO4', n: 'perchloric acid', X: 'Cl', k: 'oxo', oh: 1, ox: 3, pKa: -10, ap: 1, base: 'ClO4^-'},
+  HNO2: {f: 'HNO2', n: 'nitrous acid', X: 'N', k: 'oxo', oh: 1, ox: 1, pKa: 3.40, base: 'NO2^-'},
+  HNO3: {f: 'HNO3', n: 'nitric acid', X: 'N', k: 'oxo', oh: 1, ox: 2, pKa: -1.4, ap: 1, base: 'NO3^-'},
+  H2SO3: {f: 'H2SO3', n: 'sulfurous acid', X: 'S', k: 'oxo', oh: 2, ox: 1, pKa: 1.82, base: 'HSO3^-'},
+  H2SO4: {f: 'H2SO4', n: 'sulfuric acid', X: 'S', k: 'oxo', oh: 2, ox: 2, pKa: -3, ap: 1, base: 'HSO4^-'},
+  HOBr: {f: 'HOBr', n: 'hypobromous acid', X: 'Br', k: 'oxo', oh: 1, ox: 0, pKa: 8.60, base: 'OBr^-'},
+  HOI: {f: 'HOI', n: 'hypoiodous acid', X: 'I', k: 'oxo', oh: 1, ox: 0, pKa: 10.64, base: 'OI^-'}
+};
+for (const [id, m] of Object.entries(M)) { m.id = id; m.en = EL[m.X].en; }
+
+/* the conjugate pairs, by pKₐ (pK_b = 14 − pKₐ) */
+const PAIRS = [
+  {a: 'HI', b: 'I^-', pKa: -10, ap: 1}, {a: 'HCl', b: 'Cl^-', pKa: -6.3, ap: 1}, {a: 'HNO3', b: 'NO3^-', pKa: -1.4, ap: 1},
+  {a: 'H3O^+', b: 'H2O', pKa: 0.00}, {a: 'HSO4^-', b: 'SO4^2-', pKa: 1.92}, {a: 'HF', b: 'F^-', pKa: 3.14},
+  {a: 'HNO2', b: 'NO2^-', pKa: 3.40}, {a: 'CH3COOH', b: 'CH3COO^-', pKa: 4.74}, {a: 'H2CO3', b: 'HCO3^-', pKa: 6.37},
+  {a: 'HOCl', b: 'OCl^-', pKa: 7.46}, {a: 'HCN', b: 'CN^-', pKa: 9.21}, {a: 'NH4^+', b: 'NH3', pKa: 9.25},
+  {a: 'HCO3^-', b: 'CO3^2-', pKa: 10.25}, {a: 'H2O', b: 'OH^-', pKa: 14.00}
+];
+PAIRS.forEach((p, i) => { p.i = i; p.id = 'p' + i; });
+
+const VIEWS = [
+  {id: 'grp', t: 'Binary acids, same group', rule: 'Bond strength', short: 'weaker H–X bond → stronger acid', ser: [['17', 'Group 17', ['HF', 'HCl', 'HBr', 'HI']], ['16', 'Group 16', ['H2O', 'H2S', 'H2Se', 'H2Te']]],
+   prop: m => m.be, pl: 'H–X bond enthalpy', pu: 'kJ/mol', rev: true},
+  {id: 'per', t: 'Binary acids, same period', rule: 'Electronegativity', short: 'more electronegative X → stronger acid', ser: [['2', 'Period 2', ['CH4', 'NH3', 'H2O', 'HF']], ['3', 'Period 3', ['SiH4', 'PH3', 'H2S', 'HCl']]],
+   prop: m => m.en, pl: 'electronegativity of X', pu: ''},
+  {id: 'oxo', t: 'Oxoacids, same central atom', rule: 'Number of O', short: 'more O → stronger acid', ser: [['Cl', 'Chlorine', ['HOCl', 'HClO2', 'HClO3', 'HClO4']], ['S', 'Sulfur', ['H2SO3', 'H2SO4']], ['N', 'Nitrogen', ['HNO2', 'HNO3']]],
+   prop: m => m.ox, pl: 'O atoms with no H on them', pu: ''},
+  {id: 'cen', t: 'Oxoacids, same structure', rule: 'EN of the center', short: 'more electronegative center → stronger acid', ser: [['HOX', 'H–O–X', ['HOI', 'HOBr', 'HOCl']]],
+   prop: m => m.en, pl: 'electronegativity of X', pu: ''},
+  {id: 'conj', t: 'Conjugate bases', rule: 'Strength of the acid', short: 'weaker acid → stronger conjugate base'}
+];
+const VI = Object.fromEntries(VIEWS.map(v => [v.id, v]));
+const WHY = {
+  grp: [
+    'Going down a group, X gets much bigger. The H–X bond gets longer and weaker, so H<sup>+</sup> comes off more easily.',
+    'The bigger X<sup>−</sup> also spreads its negative charge over more space, so it is more stable once H<sup>+</sup> has left.',
+    'Here bond strength beats electronegativity: F is the most electronegative halogen, yet HF is the weakest hydrohalic acid because the H–F bond is by far the strongest (567 kJ/mol).'
+  ],
+  per: [
+    'Across a period the atoms are about the same size, so the H–X bonds don’t change much in length. What changes is electronegativity.',
+    'A more electronegative X pulls the bonding electrons toward itself: the H–X bond becomes more polar, H more δ+, and X<sup>−</sup> holds the negative charge more comfortably after H<sup>+</sup> leaves.',
+    'So CH<sub>4</sub> (C barely more electronegative than H) is not an acid at all in water, while HF is a weak acid.'
+  ],
+  oxo: [
+    'In an oxoacid the acidic H is always on an O–H. The other O atoms (with no H) are very electronegative and pull electron density away from the central atom — and through it, away from the O–H bond.',
+    'Each extra O makes the O–H more polar, so H<sup>+</sup> leaves more easily.',
+    'The conjugate base also gets more stable: its negative charge is spread by resonance over every O without an H (ClO<sub>4</sub><sup>−</sup>: four O; OCl<sup>−</sup>: one).',
+    'Rule of thumb: pKₐ drops by about 5 for each extra O. Count the O atoms that don’t carry an H — not all of them (H<sub>2</sub>SO<sub>4</sub> has 2 such O, HClO<sub>4</sub> has 3).'
+  ],
+  cen: [
+    'Same structure, H–O–X: only the central atom changes.',
+    'A more electronegative X pulls electron density from the O, the O pulls from the O–H bond, the O–H becomes more polar and H<sup>+</sup> leaves more easily.',
+    'The conjugate base OX<sup>−</sup> is also more stable when X can share the negative charge better.'
+  ],
+  conj: [
+    'K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> = 1.0 × 10<sup>−14</sup> for every conjugate pair, so pKₐ + pK<sub>b</sub> = 14.00 — one goes up exactly as the other goes down.',
+    'A strong acid gives up H<sup>+</sup> eagerly because its conjugate base has almost no pull for H<sup>+</sup>: Cl<sup>−</sup>, Br<sup>−</sup>, I<sup>−</sup>, NO<sub>3</sub><sup>−</sup> are negligible bases (weaker than water).',
+    'A weak acid holds on to H<sup>+</sup> because its conjugate base wants it back: CN<sup>−</sup>, CO<sub>3</sub><sup>2−</sup> and OH<sup>−</sup> are real bases.',
+    'This is also why salts of weak acids are basic — see <a class="ablink" href="#salt">Salt Hydrolysis →</a>'
+  ]
+};
+
+/* ---------- chemistry ---------- */
+const Ka = m => Math.pow(10, -m.pKa);
+function alpha(pKa) {   // fraction ionized at 0.10 M (null: no measurable reaction with water)
+  if (pKa < 0) return 1;
+  if (pKa > 14) return null;
+  const K = Math.pow(10, -pKa), c = 0.1;
+  return (-K + Math.sqrt(K * K + 4 * K * c)) / 2 / c;
+}
+const fpK = m => `${m.ap ? '≈ ' : ''}${fx(m.pKa, m.ap ? (Number.isInteger(m.pKa) ? 0 : 1) : 2)}`;
+const pctS = a => a >= 0.995 ? '≈ 100' : a >= 0.1 ? plain(a * 100, 2) : a >= 1e-4 ? plain(a * 100, 2) : sciU(a * 100, 2);
+
+/* ---------- state ---------- */
+const DEF = {v: 'grp', ser: {grp: '17', per: '2', oxo: 'Cl', cen: 'HOX'}, pick: {}, pp: 7};
+const S = JSON.parse(JSON.stringify(DEF));
+try { const o = JSON.parse(ls.get('aov.acidstr') || '{}'); if (VI[o.v]) S.v = o.v; if (o.ser) for (const v of VIEWS) if (v.ser && v.ser.some(x => x[0] === (o.ser || {})[v.id])) S.ser[v.id] = o.ser[v.id]; if (o.pick && typeof o.pick === 'object') for (const k in o.pick) if (M[o.pick[k]]) S.pick[k] = o.pick[k]; if (PAIRS[o.pp]) S.pp = o.pp; } catch (e) {}
+const save = () => ls.set('aov.acidstr', JSON.stringify(S));
+const V = () => VI[S.v];
+const SER = () => { const v = V(); return v.ser ? v.ser.find(x => x[0] === S.ser[v.id]) : null; };
+const LIST = () => { const s = SER(); return s ? s[2].map(id => M[id]) : []; };
+const PICK = () => { const L = LIST(), key = S.v + ':' + S.ser[S.v], p = S.pick[key]; return L.find(m => m.id === p) || L[L.length - 1]; };
+function pick(id) { S.pick[S.v + ':' + S.ser[S.v]] = id; save(); swapT = 0; renderAll(); }
+
+/* ---------- canvas ---------- */
+let inited = false, cv, g, W = 0, H = 0, dpr = 1, raf = 0, last = 0, LY = null, hudB = 104, clock = 0, swapT = 0, hover = null;
+let pool = null;   // the 20 molecules in the water box
+const mob = () => W < 760;
+function measureHud() { const v = $('#asViewer').getBoundingClientRect(), h = $('#asViewer .hud-tl').getBoundingClientRect(); if (v.height) hudB = Math.max(92, h.bottom - v.top + 14); }
+function area() { const m = mob(), top = Math.max(m ? 92 : 100, hudB), bot = m ? 60 : 46; return {x: 16, y: top, w: Math.max(80, W - 32), h: Math.max(80, H - top - bot)}; }
+function txt(s, x, y, col, size = 12, w = 500, align = 'center', base = 'middle', font = SANS) { g.font = `${w} ${size}px ${font}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function fitTxt(s, x, y, col, size, maxW, w = 500, align = 'center', font = MONO, minS = 8) { let z = size; g.font = `${w} ${z}px ${font}`; while (z > minS && g.measureText(s).width > maxW) { z -= 0.5; g.font = `${w} ${z}px ${font}`; } txt(s, x, y, col, z, w, align, 'middle', font); }
+function seg(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+function rrect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function pill(s, x, y, col, align = 'center', size = 11) {
+  g.font = `600 ${size}px ${MONO}`;
+  const pw = g.measureText(s).width + 10, ph = size + 7;
+  let bx = align === 'left' ? x : align === 'right' ? x - pw : x - pw / 2;
+  bx = clamp(bx, 4, W - pw - 4);
+  rrect(bx, y - ph / 2, pw, ph, 5); g.fillStyle = 'rgba(10,13,18,.9)'; g.fill(); g.strokeStyle = col; g.lineWidth = 1; g.stroke();
+  txt(s, bx + pw / 2, y + 0.5, col, size, 600, 'center', 'middle', MONO);
+}
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const rgba = (c, a) => { const v = typeof c === 'string' ? hex(c) : c; return `rgba(${v[0] | 0},${v[1] | 0},${v[2] | 0},${a})`; };
+function atom(x, y, r, col, label, a = 1) {
+  const ga = g.globalAlpha; g.globalAlpha = ga * a;
+  const gr = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+  gr.addColorStop(0, rgba(col, 1)); gr.addColorStop(1, rgba(hex(col).map(v => v * 0.55), 1));
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill(); g.strokeStyle = 'rgba(10,13,18,.7)'; g.lineWidth = 1; g.stroke();
+  if (label && r >= 7) txt(label, x, y + 0.5, '#0A0D12', clamp(r * 0.85, 8, 15), 700, 'center', 'middle', SANS);
+  g.globalAlpha = ga;
+}
+/* one molecule, centred on (cx, cy); s = px per pm. opts: {hi (picked), tug 0–1 (acidic H pulled away), bondW (draw bond thickness by enthalpy), arrows (oxo pull)} */
+function drawMolecule(m, cx, cy, s, o = {}) {
+  const X = EL[m.X], rX = Math.max(9, X.r * s * 0.5), rH = Math.max(6, 31 * s * 0.5), rO = Math.max(8, 66 * s * 0.5);
+  const ang = d => d * Math.PI / 180;
+  const dEN = m.en - 2.2;
+  if (m.k === 'bin') {
+    const A = {1: [0], 2: [38, 142], 3: [25, 145, 265], 4: [0, 90, 180, 270]}[m.nH];
+    A.forEach((d, i) => {
+      const acid = i === 0, L = m.bl * s * (acid ? 1 + 0.55 * (o.tug || 0) : 1), x = cx + Math.cos(ang(d)) * L, y = cy + Math.sin(ang(d)) * L;
+      // the bond: width by bond enthalpy, a colour gradient by polarity (electron density toward the more electronegative atom)
+      const bw = o.bondW ? 1.2 + (m.be - 230) / 340 * 7 : 3;
+      const gr = g.createLinearGradient(cx, cy, x, y);
+      const pol = clamp(Math.abs(dEN) / 1.8, 0, 1), toX = dEN >= 0;
+      gr.addColorStop(0, rgba(toX ? C.neg : C.prot, 0.35 + 0.55 * pol)); gr.addColorStop(1, rgba(toX ? C.prot : C.neg, 0.35 + 0.55 * (toX ? pol * 0.4 : pol)));
+      g.strokeStyle = gr; g.lineWidth = bw; g.lineCap = 'round';
+      if (acid && o.tug > 0.85) g.setLineDash([3, 4]);
+      seg(cx, cy, x, y); g.setLineDash([]); g.lineCap = 'butt';
+      atom(x, y, rH, EL.H.c, '');
+      if (acid && o.hi) { g.beginPath(); g.arc(x, y, rH + 4, 0, 7); g.strokeStyle = rgba(C.prot, 0.85); g.lineWidth = 1.6; g.stroke(); }
+      if (acid && o.charges) txt(dEN > 0.05 ? 'δ+' : dEN < -0.05 ? 'δ−' : '', x + Math.cos(ang(d)) * (rH + 11), y + Math.sin(ang(d)) * (rH + 11) - 2, C.prot, 11, 600, 'center', 'middle', SANS);
+    });
+    atom(cx, cy, rX, X.c, m.X);
+    if (o.charges && dEN > 0.05) txt('δ−', cx - rX - 9, cy - rX * 0.7, C.neg, 11, 600);
+    return;
+  }
+  // oxoacid: X in the middle, O–H groups first, then terminal O
+  const n = m.oh + m.ox, slots = {1: [180], 2: [180, 0], 3: m.oh === 2 ? [180, 60, -60] : [180, -60, 60], 4: m.oh === 2 ? [180, 90, -90, 0] : [180, -90, 0, 90]}[n];
+  const dXO = 150 * s;
+  slots.forEach((d, i) => {
+    const isOH = i < m.oh, ox = cx + Math.cos(ang(d)) * dXO, oy = cy + Math.sin(ang(d)) * dXO;
+    g.strokeStyle = 'rgba(200,206,216,.55)'; g.lineWidth = 2.4;
+    if (isOH) seg(cx, cy, ox, oy);
+    else { const nx = -Math.sin(ang(d)) * 2.6, ny = Math.cos(ang(d)) * 2.6; seg(cx + nx, cy + ny, ox + nx, oy + ny); seg(cx - nx, cy - ny, ox - nx, oy - ny); }
+    if (!isOH && o.arrows) {   // electron density pulled toward the terminal O
+      const t = (clock * 0.9 + i * 0.3) % 1, px = lerp(cx, ox, 0.25 + 0.5 * t), py = lerp(cy, oy, 0.25 + 0.5 * t), a = Math.atan2(oy - cy, ox - cx);
+      g.fillStyle = rgba(C.neg, 0.9 * Math.sin(t * Math.PI)); g.beginPath(); g.moveTo(px + Math.cos(a) * 5, py + Math.sin(a) * 5); g.lineTo(px + Math.cos(a + 2.5) * 5, py + Math.sin(a + 2.5) * 5); g.lineTo(px + Math.cos(a - 2.5) * 5, py + Math.sin(a - 2.5) * 5); g.closePath(); g.fill();
+    }
+    if (isOH) {
+      const acid = i === 0, dd = d + (Math.abs(d) === 180 ? 55 : -55), L = 96 * s * (acid ? 1 + 0.55 * (o.tug || 0) : 1);
+      const hx = ox + Math.cos(ang(dd)) * L, hy = oy + Math.sin(ang(dd)) * L;
+      // the O–H bond: more polar with more pull from the rest of the molecule
+      const pull = clamp((m.ox + (m.en - 2.5)) / 3.5, 0, 1);
+      g.strokeStyle = rgba(C.prot, 0.35 + 0.6 * pull); g.lineWidth = 2.4 + 2 * pull;
+      if (acid && o.tug > 0.85) g.setLineDash([3, 4]);
+      seg(ox, oy, hx, hy); g.setLineDash([]);
+      atom(hx, hy, rH, EL.H.c, '');
+      if (acid && o.hi) { g.beginPath(); g.arc(hx, hy, rH + 4, 0, 7); g.strokeStyle = rgba(C.prot, 0.85); g.lineWidth = 1.6; g.stroke(); }
+      if (acid && o.charges) txt('δ+', hx + Math.cos(ang(dd)) * (rH + 11), hy + Math.sin(ang(dd)) * (rH + 11) - 2, C.prot, 11 + 3 * pull, 600);
+    }
+    atom(ox, oy, rO, EL.O.c, 'O');
+  });
+  atom(cx, cy, rX, X.c, m.X);
+}
+
+/* ---------- layout ---------- */
+function layout() {
+  const k = area(), m = mob(), land = k.w >= 700;
+  if (S.v === 'conj') return {mode: 'conj', k};
+  const L = LIST(), n = L.length, gap = m ? 8 : 14, cols = m && n > 2 ? 2 : n, rows = Math.ceil(n / cols);   // phones: a 2 × 2 grid so the molecules stay big
+  const ch = m ? clamp(k.h * 0.24, 150, 180) : clamp(k.h * (land ? 0.42 : 0.36), 170, 260), cw = Math.min(land ? 240 : 999, (k.w - gap * (cols - 1)) / cols);
+  const x0 = k.x + (k.w - (cw * cols + gap * (cols - 1))) / 2;
+  const cards = L.map((mm, i) => ({m: mm, x: x0 + (i % cols) * (cw + gap), y: k.y + Math.floor(i / cols) * (ch + gap), w: cw, h: ch}));
+  const gh = rows * ch + (rows - 1) * gap, by = k.y + gh + 46, bh = k.y + k.h - by;
+  let chart, water;
+  if (land) { const cw2 = k.w * 0.56; chart = {x: k.x + 50, y: by + 8, w: cw2 - 64, h: bh - 40}; water = {x: k.x + cw2 + 10, y: by, w: k.w - cw2 - 10, h: bh}; }
+  else { const wh = clamp(bh * 0.42, 170, 230), h1 = bh - wh - 8; chart = {x: k.x + 46, y: by + 8, w: k.w - 56, h: Math.max(90, h1 - 44)}; water = {x: k.x, y: by + h1 + 8, w: k.w, h: wh}; }
+  return {mode: 'ser', k, cards, chart, water, arrowY: k.y + gh + 20};
+}
+
+/* ---------- series views ---------- */
+function drawSeries() {
+  const Y = LY, v = V(), L = LIST(), P = PICK(), m = mob();
+  // scale: the biggest molecule must fit every card
+  // extent of each molecule in pm (width, height), so the largest fills its card
+  const ext = mm => mm.k === 'bin' ? ({1: [mm.bl * 1.55 + EL[mm.X].r + 70, EL[mm.X].r * 1.2 + 40], 2: [mm.bl * 1.6 + 60, mm.bl * 0.62 + EL[mm.X].r + 50], 3: [mm.bl * 1.9 + 60, mm.bl * 1.5 + 50], 4: [mm.bl * 2 + 70, mm.bl * 2 + 70]}[mm.nH]) : [150 * 2 + 96 * 1.6 + 60, mm.oh + mm.ox >= 3 ? 150 * 2 + 90 : 96 * 1.6 + 120];
+  const cw = Y.cards[0].w, chh = Y.cards[0].h;
+  const rsv = m ? 70 : 86, s = Math.min(...L.map(mm => { const [ew, eh] = ext(mm); return Math.min((cw - 16) / ew, (chh - rsv) / eh); }));
+  for (const c of Y.cards) {
+    const mm = c.m, sel = mm === P, hov = hover === mm.id;
+    rrect(c.x, c.y, c.w, c.h, 10); g.fillStyle = sel ? 'rgba(169,193,255,.08)' : hov ? 'rgba(255,255,255,.04)' : 'rgba(20,26,36,.7)'; g.fill();
+    g.strokeStyle = sel ? C.acc : '#232a36'; g.lineWidth = sel ? 1.6 : 1; g.stroke();
+    const a = alpha(mm.pKa), str = a == null ? 0 : a >= 0.995 ? 1 : clamp(0.25 + Math.log10(Math.max(a, 1e-6)) / 8, 0.05, 0.85);
+    const tug = sel && !calm ? str * Math.pow(Math.max(0, Math.sin(clock * 2.2)), 2) : 0;
+    const ox = mm.k === 'bin' && mm.nH === 1 ? -mm.bl * s * 0.45 : mm.k === 'bin' && mm.nH === 2 ? 0 : 0, oy = mm.k === 'bin' && mm.nH === 2 ? -mm.bl * s * 0.25 : 0;
+    drawMolecule(mm, c.x + c.w / 2 + ox, c.y + (m ? 22 : 26) + (c.h - rsv) / 2 + oy, s, {hi: sel, tug, bondW: v.id === 'grp', arrows: v.id === 'oxo' || v.id === 'cen', charges: true});
+    // the deciding property as a bar, scaled across the series
+    const vals = L.map(v.prop), lo = Math.min(...vals), hi2 = Math.max(...vals), f = hi2 > lo ? (v.prop(mm) - lo) / (hi2 - lo) : 1;
+    const bx = c.x + 14, bwid = c.w - 28, byy = c.y + c.h - 12;
+    rrect(bx, byy - 3, bwid, 6, 3); g.fillStyle = '#141A24'; g.fill();
+    rrect(bx, byy - 3, Math.max(6, bwid * (0.12 + 0.88 * f)), 6, 3); g.fillStyle = v.id === 'grp' ? rgba(C.neg, 0.85) : v.id === 'oxo' ? rgba(EL.O.c, 0.85) : rgba(C.acc, 0.85); g.fill();
+    txt(fu(mm.f), c.x + c.w / 2, c.y + c.h - 46, sel ? C.fg : '#c9ced6', m ? 14 : 16, 600, 'center', 'middle', SANS);
+    // the property and pKₐ
+    const pv = v.id === 'grp' ? `${mm.be} kJ/mol` : v.id === 'oxo' ? `${mm.ox} O without H` : `EN(${mm.X}) ${mm.en.toFixed(2)}`;
+    fitTxt(pv, c.x + c.w / 2, c.y + c.h - 27, C.mut, 11, c.w - 10, 500, 'center', MONO, 8);
+    pill(`pKₐ ${fpK(mm)}`, c.x + c.w / 2, c.y + 14, mm.pKa < 0 ? C.acid : mm.pKa > 14 ? C.mut : C.key, 'center', m ? 10 : 11);
+  }
+  // the trend arrow under the cards
+  const c0 = Y.cards[0], c1 = Y.cards[Y.cards.length - 1], ay = Y.arrowY, ax0 = c0.x + 10, ax1 = c1.x + c1.w - 10;
+  const gr = g.createLinearGradient(ax0, 0, ax1, 0); gr.addColorStop(0, 'rgba(255,138,128,.15)'); gr.addColorStop(1, 'rgba(255,138,128,.9)');
+  g.strokeStyle = gr; g.lineWidth = 2.5; seg(ax0, ay, ax1 - 8, ay);
+  g.fillStyle = C.acid; g.beginPath(); g.moveTo(ax1, ay); g.lineTo(ax1 - 11, ay - 6); g.lineTo(ax1 - 11, ay + 6); g.closePath(); g.fill();
+  const lbl = v.id === 'grp' ? 'weaker H–X bond  ·  stronger acid' : v.id === 'per' ? 'more electronegative X  ·  stronger acid' : v.id === 'oxo' ? 'more O  ·  stronger acid' : 'more electronegative center  ·  stronger acid';
+  g.font = `600 ${m ? 11 : 12}px ${SANS}`; const tw = g.measureText(lbl).width + 16;
+  rrect((ax0 + ax1) / 2 - tw / 2, ay - 10, tw, 20, 10); g.fillStyle = '#0A0D12'; g.fill();
+  txt(lbl, (ax0 + ax1) / 2, ay + 0.5, C.acid, m ? 11 : 12, 600);
+  drawChart(Y.chart);
+  drawWater(Y.water, P);
+}
+function drawChart(k) {
+  const v = V(), m = mob(), all = v.ser.map(s => s[2].map(id => M[id])), cur = SER()[0];
+  const xs = all.flat().map(v.prop), ys = all.flat().map(mm => mm.pKa);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs); const px = (x1 - x0) * 0.12 || 0.5; x0 -= px; x1 += px;
+  if (v.id === 'oxo') { x0 = -0.4; x1 = 3.4; }
+  let y0 = Math.min(...ys) - 2, y1 = Math.max(...ys) + 3;
+  const X = x => v.rev ? k.x + (x1 - x) / (x1 - x0) * k.w : k.x + (x - x0) / (x1 - x0) * k.w, Yp = p => k.y + (p - y0) / (y1 - y0) * k.h;   // low pKa (strong) at the top
+  g.lineWidth = 1;
+  const yst = (y1 - y0) > 30 ? 10 : 4;
+  for (let p = Math.ceil(y0 / yst) * yst; p <= y1; p += yst) { g.strokeStyle = C.grid; seg(k.x, Yp(p), k.x + k.w, Yp(p)); txt(fx(p, 0), k.x - 8, Yp(p), C.mut, 10.5, 500, 'right', 'middle', MONO); }
+  const xst = v.id === 'oxo' ? 1 : v.id === 'grp' ? 100 : x1 - x0 < 1.2 ? 0.2 : 0.5;
+  for (let x = Math.ceil(x0 / xst) * xst; x <= x1 + 1e-9; x += xst) { g.strokeStyle = C.grid; seg(X(x), k.y, X(x), k.y + k.h); txt(v.id === 'grp' ? String(Math.round(x)) : v.id === 'oxo' ? String(Math.round(x)) : x.toFixed(1), X(x), k.y + k.h + 12, C.mut, 10.5, 500, 'center', 'middle', MONO); }
+  g.strokeStyle = C.axis; seg(k.x, k.y, k.x, k.y + k.h); seg(k.x, k.y + k.h, k.x + k.w, k.y + k.h);
+  txt(`${v.pl}${v.pu ? ` (${v.pu})` : ''}${v.rev ? '  ← stronger bond' : ''}`, k.x + k.w / 2, k.y + k.h + 28, C.mut, 11, 500);
+  g.save(); g.translate(k.x - 36, k.y + k.h / 2); g.rotate(-Math.PI / 2); txt('pKₐ  (stronger acid ↑)', 0, 0, C.mut, 11, 500); g.restore();
+  if (y0 < 0 && y1 > 0) { g.setLineDash([3, 4]); g.strokeStyle = 'rgba(255,138,128,.35)'; seg(k.x, Yp(0), k.x + k.w, Yp(0)); g.setLineDash([]); txt('strong in water above this line', k.x + k.w - 4, Yp(0) - 8, 'rgba(255,138,128,.7)', 10, 500, 'right'); }
+  if (y0 < 14 && y1 > 14) { g.setLineDash([3, 4]); g.strokeStyle = 'rgba(138,147,161,.35)'; seg(k.x, Yp(14), k.x + k.w, Yp(14)); g.setLineDash([]); txt('no acid in water below this line', k.x + k.w - 4, Yp(14) + 9, C.mut, 10, 500, 'right'); }
+  const P = PICK();
+  v.ser.forEach(([sid], si) => {
+    const L = all[si], on = sid === cur, col = on ? C.acc : 'rgba(138,147,161,.45)';
+    g.strokeStyle = col; g.lineWidth = on ? 2 : 1.2; g.beginPath(); L.forEach((mm, i) => { const x = X(v.prop(mm)), y = Yp(mm.pKa); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+    for (const mm of L) {
+      const x = X(v.prop(mm)), y = Yp(mm.pKa), sel = on && mm === P;
+      g.beginPath(); g.arc(x, y, sel ? 6.5 : 4.5, 0, 7);
+      if (mm.ap) { g.fillStyle = '#0A0D12'; g.fill(); g.strokeStyle = on ? C.acc : col; g.lineWidth = 1.6; g.stroke(); } else { g.fillStyle = on ? C.acc : col; g.fill(); }
+      if (sel) { g.strokeStyle = C.key; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.stroke(); }
+      if (on || !m) txt(fu(mm.f), x + 9, y - 9, on ? C.fg : C.mut, on ? 11.5 : 10, 600, 'left', 'middle', MONO);
+    }
+  });
+}
+function buildPool(P) {
+  const a = alpha(P.pKa), n = 20, ion = a == null ? 0 : Math.round(a * n);
+  pool = {id: P.id, a, list: Array.from({length: n}, (_, i) => ({on: i < ion, t: 1}))};
+  for (let i = n - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pool.list[i], pool.list[j]] = [pool.list[j], pool.list[i]]; }
+}
+function drawWater(k, P) {
+  const m = mob();
+  if (!pool || pool.id === P.id && false || pool.id !== P.id) buildPool(P);
+  rrect(k.x, k.y, k.w, k.h, 10); g.fillStyle = 'rgba(20,26,36,.6)'; g.fill(); g.strokeStyle = '#232a36'; g.lineWidth = 1; g.stroke();
+  const a = pool.a, X = EL[P.X];
+  txt(`0.10 M ${fu(P.f)} in water`, k.x + 12, k.y + 16, C.fg, 12.5, 600, 'left');
+  const eqS = P.water ? `${fu('H2O')} + ${fu('H2O')} ⇌ ${fu('H3O^+')} + ${fu('OH^-')}` : `${fu(P.f)} + H₂O ⇌ ${fu('H3O^+')} + ${fu(P.base)}`;
+  fitTxt(eqS, k.x + 12, k.y + 34, C.mut, 11.5, k.w - 24, 500, 'left', MONO, 8);
+  // 20 molecules: intact (X with its H) or ionized (X⁻ and a separate H₃O⁺)
+  const cols = 5, rows = 4, gx = k.x + 14, gy = k.y + 50, gw = k.w - 28, gh = Math.max(40, k.h - 50 - 42), cw = gw / cols, chh = gh / rows, r = clamp(Math.min(cw, chh) * 0.2, 5, 11);
+  // dynamic equilibrium: every so often one ionized molecule takes its H⁺ back and another gives one away
+  pool.list.forEach((p, i) => {
+    const x = gx + (i % cols + 0.5) * cw, y = gy + (Math.floor(i / cols) + 0.5) * chh, t = ease(clamp(p.t, 0, 1)), on = p.on ? t : 1 - t;
+    const hx = lerp(x + r * 1.15, x + r * 2.6, on), hy = lerp(y - r * 0.35, y - r * 1.1, on);
+    atom(x, y, r, X.c, '');
+    if (on > 0.6) { g.strokeStyle = '#0A0D12'; g.lineWidth = 1.6; seg(x - r * 0.4, y, x + r * 0.4, y); }
+    if (on > 0.05) atom(hx + r * 0.5, hy + r * 0.25, r * 0.75 * on, C.w, '', on);
+    atom(hx, hy, r * 0.42, C.prot, '');
+  });
+  const ion = Math.round((a || 0) * 20);
+  const line = a == null ? `${P.water ? 'water itself: only 2 molecules in 10⁹ are ionized' : 'no measurable reaction — far too weak an acid'}` : a >= 0.995 ? `all 20 give up H⁺ — 100 % ionized (strong acid)` : ion >= 1 ? `about ${ion} of 20 ionized at any moment · ${pctS(a)} %` : `${pctS(a)} % ionized — about 1 molecule in ${Math.round(1 / a / (1 / a > 100 ? 10 : 1)) * (1 / a > 100 ? 10 : 1)}`;
+  if (a != null && a < 0.995 && ion < 1) txt('the flicker: H⁺ comes off and goes straight back', k.x + 12, k.y + k.h - 33, C.mut, 10.5, 500, 'left');
+  fitTxt(line, k.x + 12, k.y + k.h - 16, a == null ? C.mut : a >= 0.995 ? C.acid : C.key, 11.5, k.w - 24, 600, 'left', MONO, 8);
+}
+function stepPool(dt) {
+  if (!pool) return;
+  for (const p of pool.list) p.t = Math.min(1, p.t + dt / 0.6);
+  const a = pool.a;
+  if (a == null || a >= 0.995 || calm) return;
+  swapT += dt;
+  if (swapT > 1.4) {
+    swapT = 0;
+    const on = pool.list.filter(p => p.on && p.t >= 1), off = pool.list.filter(p => !p.on && p.t >= 1);
+    if (on.length && off.length) { const x = on[Math.random() * on.length | 0], y = off[Math.random() * off.length | 0]; x.on = false; x.t = 0; y.on = true; y.t = 0; }
+    else if (off.length) { const y = off[Math.random() * off.length | 0]; y.on = true; y.t = 0; setTimeout(() => { if (pool && pool.list.includes(y)) { y.on = false; y.t = 0; } }, 700); }   // a weak acid: one gives H⁺ away briefly, then takes it back
+  }
+}
+
+/* ---------- conjugate bases ---------- */
+function drawConj() {
+  const k = LY.k, m = mob(), sel = PAIRS[S.pp];
+  const top = k.y + 34, bot = k.y + k.h - 60, p0 = -11, p1 = 15.5, Yp = p => top + (p - p0) / (p1 - p0) * (bot - top);
+  const xa = k.x + (m ? 70 : k.w * 0.28), xb = k.x + k.w - (m ? 70 : k.w * 0.28), bw = 12;
+  txt('ACIDS', xa, k.y + 4, C.acid, 12, 700); txt('CONJUGATE BASES', xb, k.y + 4, C.base, 12, 700, m ? 'right' : 'center');
+  // two scales: acid strength up the left, base strength down the right
+  for (let i = 0; i < bot - top; i += 2) {
+    const p = p0 + i / (bot - top) * (p1 - p0), sa = clamp(1 - (p + 2) / 16, 0, 1), sb = clamp((p - 0) / 15, 0, 1);
+    g.fillStyle = rgba(C.acid, 0.15 + 0.75 * sa); g.fillRect(xa - bw / 2, top + i, bw, 2.5);
+    g.fillStyle = rgba(C.base, 0.15 + 0.75 * sb); g.fillRect(xb - bw / 2, top + i, bw, 2.5);
+  }
+  for (let p = -10; p <= 14; p += 2) {
+    txt(fx(p, 0), xa - bw / 2 - 6, Yp(p), C.mut, 10, 500, 'right', 'middle', MONO);
+    txt(fx(14 - p, 0), xb + bw / 2 + 6, Yp(p), C.mut, 10, 500, 'left', 'middle', MONO);
+  }
+  txt('pKₐ', xa - bw / 2 - 6, top - 8, C.mut, 10.5, 600, 'right'); txt('pKb', xb + bw / 2 + 6, top - 8, C.mut, 10.5, 600, 'left');
+  txt('stronger acid ↑', xa, bot + 18, C.acid, 11, 600); txt('stronger base ↓', xb, bot + 18, C.base, 11, 600);
+  // bands
+  g.fillStyle = 'rgba(255,138,128,.05)'; g.fillRect(xa + 30, Yp(p0), xb - xa - 60, Yp(0) - Yp(p0));
+  g.fillStyle = 'rgba(127,168,255,.05)'; g.fillRect(xa + 30, Yp(14), xb - xa - 60, Yp(p1) - Yp(14));
+  if (!m) {
+    txt('strong acids → negligible conjugate bases', (xa + xb) / 2, Yp(p0) + 10, 'rgba(255,138,128,.75)', 11, 500);
+    txt('weaker acid than water → strong base (OH⁻)', (xa + xb) / 2, Yp(p1) - 8, 'rgba(127,168,255,.8)', 11, 500);
+  }
+  // labels, pushed apart where pKₐ values are close
+  const L = PAIRS.map(p => ({p, y: Yp(p.pKa)}));
+  for (let it = 0; it < 30; it++) for (let i = 1; i < L.length; i++) { const d = L[i].y - L[i - 1].y, need = m ? 17 : 19; if (d < need) { L[i].y += (need - d) / 2; L[i - 1].y -= (need - d) / 2; } }
+  LY.rows = [];
+  for (const o of L) {
+    const p = o.p, on = p === sel, hov = hover === p.id, ty = Yp(p.pKa);
+    const la = xa + bw / 2 + 24, lb = xb - bw / 2 - 24;
+    g.strokeStyle = on ? C.key : hov ? 'rgba(227,230,235,.45)' : 'rgba(227,230,235,.16)'; g.lineWidth = on ? 1.8 : 1;
+    seg(xa + bw / 2, ty, la - 4, o.y); seg(xb - bw / 2, ty, lb + 4, o.y);
+    g.setLineDash(on ? [] : [2, 4]); seg(la + 64, o.y, lb - 64, o.y); g.setLineDash([]);
+    txt(fu(p.a), la, o.y, on ? C.fg : C.acid, on ? 13 : 12, 600, 'left', 'middle', MONO);
+    txt(fu(p.b), lb, o.y, on ? C.fg : C.base, on ? 13 : 12, 600, 'right', 'middle', MONO);
+    if (!m) {
+      const mid = (la + lb) / 2;
+      txt(p.pKa < 0 ? 'negligible base' : p.pKa >= 14 ? 'strong base' : `Kb ${sciU(Math.pow(10, p.pKa - 14))}`, mid + 40, o.y, on ? C.base : 'rgba(127,168,255,.55)', 10.5, 500, 'left', 'middle', MONO);
+      txt(`Ka ${p.ap ? '≈ ' : ''}${sciU(Math.pow(10, -p.pKa))}`, mid - 40, o.y, on ? C.acid : 'rgba(255,138,128,.55)', 10.5, 500, 'right', 'middle', MONO);
+    }
+    LY.rows.push({id: p.id, i: p.i, y: o.y, x0: xa, x1: xb});
+  }
+  // the picked pair: Ka × Kb = Kw
+  const ka = Math.pow(10, -sel.pKa), kb = Math.pow(10, sel.pKa - 14);
+  const s = sel.pKa < 0 ? `${fu(sel.a)} is strong — ${fu(sel.b)} is a negligible base (Kb ≈ ${sciU(kb)})` : `Ka × Kb = ${sciU(ka)} × ${sciU(kb)} = 1.0×10⁻¹⁴`;
+  pill(s, (xa + xb) / 2, bot + 42, C.key, 'center', m ? 10.5 : 12);
+}
+
+function draw() {
+  if (!g || !W || !LY) return;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  g.lineCap = 'butt'; g.globalAlpha = 1;
+  if (S.v === 'conj') drawConj(); else drawSeries();
+}
+
+/* ---------- panel ---------- */
+const setHTML = (el, s) => { if (el.innerHTML !== s) el.innerHTML = s; };
+const dd = rows => rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+function renderPanel() {
+  const v = V();
+  $('#asApp').dataset.v = S.v;
+  setHTML($('#asMode'), VIEWS.map(x => `<button type="button" role="radio" aria-checked="${x.id === S.v}" data-v="${x.id}"><b>${esc(x.t)}</b><em>${esc(x.rule)}</em><small>${esc(x.short)}</small></button>`).join(''));
+  $('#asSerS').hidden = !v.ser || v.ser.length < 2;
+  if (v.ser) {
+    $('#asSer').style.setProperty('--n', v.ser.length);
+    setHTML($('#asSer'), v.ser.map(([id, t]) => `<button type="button" role="radio" aria-checked="${id === S.ser[v.id]}" data-s="${id}">${esc(t)}</button>`).join(''));
+    $('#asSerH').textContent = v.id === 'oxo' ? 'one central atom' : v.id === 'grp' ? 'one column of the table' : 'one row of the table';
+  }
+  $('#asRule').textContent = v.short;
+  setHTML($('#asWhy'), WHY[v.id].map((t, i) => `<div${i ? ' class="gap"' : ''} style="font-family:var(--f-body)">${t}</div>`).join(''));
+  if (v.id === 'conj') {
+    $('#asRankH').textContent = 'Strongest acid → strongest base';
+    setHTML($('#asRank'), PAIRS.map((p, i) => `<button type="button" data-p="${i}"${i === S.pp ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><b>${fh(p.a)} / ${fh(p.b)}</b><small>${p.pKa < 0 ? 'strong acid · negligible base' : p.pKa >= 14 ? 'very weak acid · strong base' : `pK<sub>b</sub> = 14.00 − ${fx(p.pKa, 2)} = ${fx(14 - p.pKa, 2)}`}</small><span class="h">pKₐ ${p.ap ? '≈ ' : ''}${fx(p.pKa, p.ap ? 1 : 2)}</span></button>`).join(''));
+    const p = PAIRS[S.pp], ka = Math.pow(10, -p.pKa), kb = Math.pow(10, p.pKa - 14);
+    setHTML($('#asRead'), dd([
+      ['Pair', `<span style="font-family:var(--f-body)">${fh(p.a)} / ${fh(p.b)}</span>`],
+      ['K<sub>a</sub>', `${p.ap ? '≈ ' : ''}${sciH(ka)}<small>pKₐ = ${p.ap ? '≈ ' : ''}${fx(p.pKa, p.ap ? 1 : 2)}</small>`],
+      ['K<sub>b</sub>', `${sciH(kb)}<small>K<sub>w</sub> ÷ K<sub>a</sub> · pK<sub>b</sub> = ${fx(14 - p.pKa, 2)}</small>`],
+      ['So', p.pKa < 0 ? `${fh(p.b)} is a negligible base<small>it doesn’t take H<sup>+</sup> from water, so it doesn’t change the pH</small>` : p.pKa >= 14 ? `${fh(p.b)} is a strong base<small>the acid is weaker than water</small>` : `${fh(p.b)} is a weak base<small>its salts with Na<sup>+</sup> are ${p.a === 'H3O^+' ? '—' : 'basic in water'}</small>`]
+    ]));
+    return;
+  }
+  $('#asRankH').textContent = 'Weakest → strongest';
+  const L = LIST(), P = PICK();
+  setHTML($('#asRank'), L.map((m, i) => `<button type="button" data-m="${m.id}"${m === P ? ' aria-current="step"' : ''}><span class="n">${i + 1}</span><b>${fh(m.f)}</b><small>${esc(m.n)} · ${v.id === 'grp' ? `H–${m.X} ${m.be} kJ/mol, ${m.bl} pm` : v.id === 'oxo' ? `${m.ox} O without H` : `EN(${m.X}) = ${m.en.toFixed(2)}`}</small><span class="h">pKₐ ${fpK(m)}</span></button>`).join(''));
+  const a = alpha(P.pKa);
+  setHTML($('#asRead'), dd([
+    ['Acid', `<span style="font-family:var(--f-body)">${fh(P.f)}</span><small>${esc(P.n)}</small>`],
+    [v.pl[0].toUpperCase() + v.pl.slice(1), `${v.id === 'grp' ? `${P.be} kJ/mol` : v.id === 'oxo' ? `${P.ox}` : P.en.toFixed(2)}<small>${v.id === 'grp' ? `bond length ${P.bl} pm · EN(${P.X}) ${P.en.toFixed(2)}` : v.id === 'oxo' ? `${P.oh} O–H, ${P.ox} other O` : `EN(H) = 2.20`}</small>`],
+    ['K<sub>a</sub>', `${P.ap ? '≈ ' : ''}${sciH(Ka(P))}<small>pKₐ = ${fpK(P)}${P.water ? ' (15.7 in some books)' : ''}</small>`],
+    ['In water', a == null ? `${P.water ? 'it is the solvent' : 'no reaction'}<small>${P.water ? '[H<sub>3</sub>O<sup>+</sup>] = 1.0 × 10<sup>−7</sup> M from water alone' : 'a weaker acid than water itself'}</small>` : a >= 0.995 ? `<span class="off">100 % ionized</span><small>strong acid: ${fh(P.f)} → H<sub>3</sub>O<sup>+</sup> + ${fh(P.base)}</small>` : `${pctS(a)} % ionized<small>pH = ${fx(-Math.log10(a * 0.1), 2)} at 0.10 M</small>`],
+    ['Conj. base', `${fh(P.base)}<small>${P.pKa < 0 ? 'negligible base' : P.pKa > 14 ? 'strong base' : `K<sub>b</sub> = ${sciH(Math.pow(10, P.pKa - 14))}`}</small>`]
+  ]));
+}
+function renderHud() {
+  let h;
+  if (S.v === 'conj') h = `<button class="hbtn" type="button" data-act="prev" title="Stronger acid (←)">‹</button><button class="hbtn" type="button" data-act="next" title="Weaker acid (→)">›</button>`;
+  else h = `<button class="hbtn" type="button" data-act="prev" title="Weaker acid (←)">‹ weaker</button><button class="hbtn" type="button" data-act="next" title="Stronger acid (→)">stronger ›</button>`;
+  setHTML($('#asHud'), h);
+  const it = (c, t) => `<span><i class="dot" style="background:${c}"></i><em>${t}</em></span>`;
+  let lg;
+  if (S.v === 'conj') lg = [it(C.acid, 'acid · Kₐ'), it(C.base, 'conjugate base · K<sub>b</sub>')];
+  else if (S.v === 'grp') lg = [it(C.prot, 'acidic H (δ+)'), `<span><i style="background:${C.neg};height:5px;width:16px;border-radius:2px"></i><em>bond width ∝ bond strength</em></span>`];
+  else lg = [it(C.prot, 'acidic H (δ+)'), it(C.neg, 'electron density pulled away')];
+  setHTML($('#asLegend'), lg.join(''));
+  renderTitle();
+}
+function renderTitle() {
+  const v = V();
+  let t, s, ch, cc;
+  if (S.v === 'conj') { const p = PAIRS[S.pp]; t = 'The weaker the acid, the stronger its conjugate base'; s = 'Kₐ × K_b = K_w — click a pair'.replace('K_b', 'Kb').replace('K_w', 'Kw'); ch = `${fu(p.a)} / ${fu(p.b)}`; cc = C.key; }
+  else { const P = PICK(), ser = SER(); t = `${v.t}: ${v.short}`; s = `${ser[1]} · ${mob() ? 'tap' : 'click'} a molecule`; ch = `${fu(P.f)} · pKₐ ${fpK(P)}`; cc = C.key; }
+  $('#asTitle').textContent = t; $('#asSub').textContent = s;
+  const c = $('#asChip'); c.textContent = ch; c.style.color = cc;
+  $('#asCanvas').setAttribute('aria-label', `${t}. ${s}. ${ch}`);
+  measureHud();
+}
+function renderAll() { renderPanel(); renderHud(); }
+function stepPick(d) {
+  if (S.v === 'conj') { S.pp = clamp(S.pp + d, 0, PAIRS.length - 1); save(); renderAll(); return; }
+  const L = LIST(), i = L.indexOf(PICK()), j = clamp(i + d, 0, L.length - 1);
+  if (j !== i) pick(L[j].id);
+}
+
+/* ---------- loop & events ---------- */
+function frame(now) {
+  raf = 0;
+  if ($('#asApp').hidden) return;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0)); last = now;
+  clock += calm ? 0 : dt;
+  stepPool(dt);
+  LY = layout(); draw();
+  raf = requestAnimationFrame(frame);
+}
+function resize() {
+  const r = $('#asViewer').getBoundingClientRect(); if (!r.width) return;
+  dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  measureHud(); LY = layout(); draw();
+}
+function eventPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function hitAt(x, y) {
+  if (!LY) return null;
+  if (LY.mode === 'ser') { const c = LY.cards.find(c => x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h); return c ? c.m.id : null; }
+  if (LY.rows) { let b = null, bd = 12; for (const r of LY.rows) { const d = Math.abs(y - r.y); if (x > r.x0 - 30 && x < r.x1 + 30 && d < bd) { bd = d; b = r; } } return b ? b.id : null; }
+  return null;
+}
+{
+  const GA = window.GUIDE_AT = window.GUIDE_AT || {};
+  const pr = (x, y, w, h) => { const r = cv.getBoundingClientRect(); return {left: r.left + x, top: r.top + y, width: w, height: h}; };
+  GA.asCards = () => LY && LY.mode === 'ser' ? (() => { const a = LY.cards[0], b = LY.cards[LY.cards.length - 1]; return pr(a.x - 4, a.y - 4, b.x + b.w - a.x + 8, a.h + 40); })() : null;
+  GA.asChart = () => LY && LY.mode === 'ser' ? pr(LY.chart.x - 46, LY.chart.y - 8, LY.chart.w + 54, LY.chart.h + 44) : null;
+  GA.asWater = () => LY && LY.mode === 'ser' ? pr(LY.water.x - 2, LY.water.y - 2, LY.water.w + 4, LY.water.h + 4) : null;
+  GA.asLadder = () => LY && LY.mode === 'conj' ? pr(LY.k.x, LY.k.y, LY.k.w, LY.k.h) : null;
+}
+function bind() {
+  cv = $('#asCanvas'); g = cv.getContext('2d');
+  $('#asMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.v === S.v) return; S.v = b.dataset.v; pool = null; save(); renderAll(); LY = layout(); });
+  $('#asSer').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.ser[S.v] = b.dataset.s; pool = null; save(); renderAll(); LY = layout(); });
+  $('#asRank').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) pick(b.dataset.m); else { S.pp = +b.dataset.p; save(); renderAll(); } });
+  $('#asHud').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stepPick(b.dataset.act === 'next' ? 1 : -1); });
+  document.addEventListener('keydown', e => {
+    if ($('#asApp').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+    if (document.querySelector('#guide:not([hidden])')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepPick(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPick(-1); }
+  });
+  cv.addEventListener('pointerdown', e => {
+    const id = hitAt(...eventPos(e)); if (!id) return;
+    if (S.v === 'conj') { S.pp = +id.slice(1); save(); renderAll(); } else pick(id);
+  });
+  cv.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; hover = hitAt(...eventPos(e)); cv.style.cursor = hover ? 'pointer' : 'default'; });
+  cv.addEventListener('pointerleave', () => { hover = null; });
+  new ResizeObserver(resize).observe($('#asViewer'));
+}
+window.initAcidStrength = function () {
+  if (!inited) { inited = true; bind(); }
+  resize(); renderAll(); LY = layout();
+  if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+};
+})();
+</script>
+
 <script id="saltHydrolysis">
 /* ===== salt hydrolysis: which ions of a salt react with water, and the pH that results =====
    View "mol":  a salt dissolves; spectator ions do nothing, the conjugate acid / base reacts with water (proton moves),
@@ -18852,10 +19470,13 @@ window.CalcCore = (function () {
        desc: 'Water crosses a semipermeable membrane toward the more concentrated side. Watch a U-tube’s levels change and the molecules crossing the membrane, push back with a piston to find Π = iMRT or force reverse osmosis, and put red blood cells in hypotonic, isotonic and hypertonic solutions.',
        tags: ['Π = iMRT', 'Reverse osmosis', 'Hypotonic · isotonic · hypertonic']}
     ]},
-    {name: 'Acids and bases', blurb: 'What an acid is, why some salts are acidic or basic, how a buffer holds the pH steady, and how a titration measures it', pages: [
+    {name: 'Acids and bases', blurb: 'What an acid is, what makes one stronger than another, why some salts are acidic or basic, how a buffer holds the pH steady, and how a titration measures it', pages: [
       {id: 'acidbase', app: '#abApp', nav: 'Acid–base theories', title: 'Acid–Base Theories', init: () => window.initAcidBase(),
        desc: 'Arrhenius, Brønsted–Lowry and Lewis, each animated molecule by molecule: acids and bases ionizing in water and neutralizing, a proton hopping from acid to base with its conjugate pairs and K, and a lone pair forming a coordinate bond in adducts and complex ions.',
        tags: ['H⁺ / OH⁻ in water', 'Conjugate pairs', 'Electron-pair donors']},
+      {id: 'acidstrength', app: '#asApp', nav: 'Acid strength', title: 'Acid Strength', init: () => window.initAcidStrength(),
+       desc: 'Why HI is stronger than HF, HF stronger than H₂O, HClO₄ stronger than HOCl and HOCl stronger than HOI — five rules (bond strength, electronegativity, number of O, central atom, conjugate bases) each on a real series of acids with pKₐ, a chart and the acid in water.',
+       tags: ['Bond strength', 'Electronegativity', 'Oxoacids · conjugate bases']},
       {id: 'salt', app: '#shApp', nav: 'Salt hydrolysis', title: 'Salt Hydrolysis', init: () => window.initSalt(),
        desc: 'Why NaCl is neutral but sodium acetate is basic and NH₄Cl or AlCl₃ is acidic. Dissolve any cation–anion pair and watch the ion that reacts trade a proton with water, work out the pH with an ICE table, and predict acidic, neutral or basic yourself.',
        tags: ['Conjugate acids & bases', 'Kₐ × Kb = Kw', 'Acidic · neutral · basic']},
@@ -19072,6 +19693,15 @@ window.CalcCore = (function () {
       {at: '#abViewer', t: 'Watch it molecule by molecule', d: 'The animation plays the reaction; ‹ › (top right) steps through it, with Pause and Replay.'},
       {at: '#abArrSteps, #abBlSteps, #abLwSteps', t: 'Step by step', d: () => `${ck()} a step to play just that one.`},
       {at: '#abFit', t: 'Which theories cover it?', d: 'Nested sets show which definitions this example fits.'}
+    ]},
+    acidstrength: {steps: [
+      {at: '#asMode', t: 'Pick a rule', d: 'Five rules for comparing acids: bond strength down a group, electronegativity across a period, the number of O in an oxoacid, the central atom of an oxoacid, and conjugate bases.'},
+      {at: '#asSer', t: 'Pick a series', d: 'Some rules have more than one series — group 17 or 16, period 2 or 3, chlorine, sulfur or nitrogen oxoacids.'},
+      {at: 'asCards', t: 'Compare the molecules', d: () => `Weakest acid on the left, strongest on the right, each with its pKₐ. ${ck()} one to pick it; its acidic H (yellow ring) tugs away harder the stronger the acid. ‹ › at the top right or ← → step through.`, try: 'pick the strongest one'},
+      {at: 'asChart', t: 'pKₐ against the property', d: 'The same series on a chart: stronger acids higher up. Hollow dots are approximate — too strong (or too weak) to measure in water. The faint line is the other series.'},
+      {at: 'asWater', t: 'In water', d: '0.10 M of the acid you picked, 20 molecules: how many give their H⁺ to water. Weak acids keep trading it back and forth.'},
+      {at: '#asWhy', t: 'Why', d: 'The reason behind the rule, in a few sentences.'},
+      {at: 'asLadder', t: 'Acids and their conjugate bases', d: () => `Each pair sits at one height: pKₐ on the left, pK<sub>b</sub> = 14 − pKₐ on the right. ${ck()} a pair to see Kₐ × K<sub>b</sub> = K<sub>w</sub>.`}
     ]},
     salt: {steps: [
       {at: '#shMode', t: 'Three views', d: '<b>Molecules</b>: watch a salt dissolve and its ions meet water. <b>Calculate pH</b>: the ICE table for any concentration. <b>Predict</b>: acidic, neutral or basic — test yourself.'},
