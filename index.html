@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.89"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.90"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1225,7 +1225,8 @@ header.site.t3 .nav-all > .nav-menu{max-height:calc(100vh - 64px);overflow:auto}
 .site-help + .site-pt{margin-left:8px}
 header.site.t1 .site-pt span{display:none}
 header.site.t1 .site-pt{padding:0 8px}
-.ptf{width:min(760px,calc(100vw - 16px))}
+.ptf{width:min(430px,calc(100vw - 16px))}
+.ptf.big{width:min(760px,calc(100vw - 16px))}
 .ptf .cf-bar b{flex:1}
 .ptf-mode button{padding:3px 8px;font-size:11.5px}
 .ptf-main{padding:8px 10px 10px;overflow-y:auto;min-height:0;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px}
@@ -1236,18 +1237,40 @@ header.site.t1 .site-pt{padding:0 8px}
 .ptf-legend span{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);white-space:nowrap;cursor:default}
 .ptf-legend i{width:9px;height:9px;border-radius:2px;background:var(--bk);box-shadow:inset 0 2px 0 var(--bkc);border:1px solid var(--line)}
 .ptf-scroll{overflow-x:auto;overscroll-behavior-x:contain}
-.ptf-grid{display:grid;grid-template-columns:repeat(18,minmax(32px,1fr));gap:2px;min-width:620px}
+.ptf-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:1.5px}
+.ptf.big .ptf-grid{grid-template-columns:repeat(18,minmax(32px,1fr));gap:2px;min-width:620px}
 .ptf-grid .gap{height:6px;grid-column:1 / -1}
-.ptf-c{position:relative;aspect-ratio:1/1.08;border:1px solid var(--line);border-radius:3px;background:var(--bk);box-shadow:inset 0 2px 0 var(--bkc);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;min-width:0;color:var(--fg);transition:opacity .12s;cursor:pointer}
-.ptf-c .z{position:absolute;top:2px;left:3px;font:500 7.5px/1 var(--f-mono);color:var(--muted)}
-.ptf-c .s{font:700 13px/1 var(--f-display);font-stretch:85%;margin-top:4px}
-.ptf-c .m{font:400 7px/1.1 var(--f-mono);color:var(--muted);letter-spacing:-.03em;margin-top:1px;max-width:100%;overflow:hidden;white-space:nowrap}
+.ptf-c{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:3px;background:var(--bk);box-shadow:inset 0 2px 0 var(--bkc);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;min-width:0;color:var(--fg);transition:opacity .12s;cursor:pointer}
+.ptf-c .z,.ptf-c .m{display:none}
+.ptf-c .s{font:700 11px/1 var(--f-display);font-stretch:85%}
+.ptf.big .ptf-c{aspect-ratio:1/1.08}
+.ptf.big .ptf-c .z{display:block;position:absolute;top:2px;left:3px;font:500 7.5px/1 var(--f-mono);color:var(--muted)}
+.ptf.big .ptf-c .s{font-size:13px;margin-top:4px}
+.ptf.big .ptf-c .m{display:block;font:400 7px/1.1 var(--f-mono);color:var(--muted);letter-spacing:-.03em;margin-top:1px;max-width:100%;overflow:hidden;white-space:nowrap}
 .ptf-c.unk{border-style:dashed}
 .ptf-c:hover{border-color:var(--accent)}
 .ptf-c[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--bk-on)}
 .ptf-grid.hl .ptf-c:not(.on){opacity:.16}
-.ptf-ph{border:1px dashed var(--line);border-radius:3px;display:grid;place-items:center;font:500 7.5px/1.15 var(--f-mono);color:var(--muted);text-align:center}
+.ptf-ph{border:1px dashed var(--line);border-radius:3px;display:grid;place-items:center;font:500 7.5px/1.15 var(--f-mono);color:var(--muted);text-align:center;overflow:hidden}
+.ptf:not(.big) .ptf-ph{font-size:0}
+.ptf:not(.big) .ptf-legend{display:none}
+.ptf:not(.big) .ptf-grid .gap{height:4px}
 .ptf-card{display:flex;gap:12px;min-height:118px}
+/* compact: one tight block instead of the big tile */
+.ptf:not(.big) .ptf-card{min-height:0;gap:10px;align-items:flex-start}
+.ptf:not(.big) .ptf-card .pc-tile{width:64px;padding:4px 6px}
+.ptf:not(.big) .ptf-card .pc-tile .sym{font-size:24px}
+.ptf:not(.big) .ptf-card .pc-tile .nm{font-size:10.5px;margin-top:2px}
+.ptf:not(.big) .ptf-card .pc-tile .m{display:none}
+.ptf:not(.big) .ptf-card .pc-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px}
+.ptf:not(.big) .ptf-card .pc-facts dt{font-size:9.5px}
+.ptf:not(.big) .ptf-card .pc-facts dd{font-size:11px}
+.ptf:not(.big) .ptf-card .pc-facts .wide{grid-column:span 2}
+.ptf:not(.big) .ptf-card .pc-facts .opt{display:none}
+.ptf:not(.big) .ptf-acts{margin-top:2px}
+.ptf:not(.big) .ptf-acts button{height:23px;font-size:11px;padding:0 7px}
+.ptf:not(.big) .ptf-main{gap:6px;padding:6px 8px 8px}
+.ptf:not(.big) .ptf-find input{height:25px;flex-basis:100%}
 .ptf-card .pc-tile{width:104px}
 .ptf-card .pc-tile .sym{font-size:34px}
 .ptf-card .pc-facts{gap:3px 14px}
@@ -1257,7 +1280,9 @@ header.site.t1 .site-pt{padding:0 8px}
 .ptf-acts button:hover{border-color:var(--accent)}
 .ptf-acts code{font:500 11.5px var(--f-mono);color:var(--accent)}
 @media (max-width:760px){
-  .ptf{width:auto}
+  .ptf,.ptf.big{width:auto}
+  .ptf:not(.big){max-height:62svh}
+  .ptf.big .ptf-grid{min-width:620px}
   .ptf .cf-bar{height:auto;min-height:34px;flex-wrap:wrap;padding:4px 5px 4px 10px}
   .ptf-legend{flex-basis:100%;gap:2px 10px}
   .ptf-find input{flex:1 1 auto}
@@ -1341,7 +1366,7 @@ header.site.t2 .site-help{padding:0 8px}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.89 · updated 2026-12-17 · see the change history">v1.89</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.90 · updated 2026-12-17 · see the change history">v1.90</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1354,7 +1379,7 @@ header.site.t2 .site-help{padding:0 8px}
       <p class="home-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg><span>Each tool opens with a short tour of its controls. To see it again, use the <b>How to use</b> button at the top right, or press <kbd>?</kbd>.</span></p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.89 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.90 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -1472,6 +1497,7 @@ header.site.t2 .site-help{padding:0 8px}
     <svg class="grip" viewBox="0 0 10 14" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.1"/><circle cx="7" cy="3" r="1.1"/><circle cx="3" cy="7" r="1.1"/><circle cx="7" cy="7" r="1.1"/><circle cx="3" cy="11" r="1.1"/><circle cx="7" cy="11" r="1.1"/></g></svg>
     <b>Periodic table</b>
     <div class="pt-mode ptf-mode" id="ptfMode" role="group" aria-label="Colour cells by"><button type="button" data-m="cat">Category</button><button type="button" data-m="block">Block</button><button type="button" data-m="state">Phase</button></div>
+    <button type="button" class="cf-ico" id="ptfSize" aria-pressed="false" title="Bigger" aria-label="Bigger periodic table"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8.5 1.75h3.75V5.5M5.5 12.25H1.75V8.5M12.25 1.75 8 6M1.75 12.25 6 8"/></svg></button>
     <button type="button" class="cf-ico" id="ptfClose" title="Close (Esc)" aria-label="Close the periodic table"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
   </div>
   <div class="ptf-main">
@@ -19451,8 +19477,8 @@ const $ = s => document.querySelector(s);
 const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const SUPD = s => String(s).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
-const S = {open: false, pos: null, mode: 'cat', Z: 6};
-try { const o = JSON.parse(ls.get('aov.ptf') || '{}'); S.open = !!o.open; if (o.pos && isFinite(o.pos.x) && isFinite(o.pos.y)) S.pos = o.pos; if (['cat', 'block', 'state'].includes(o.mode)) S.mode = o.mode; if (o.Z >= 1 && o.Z <= 118) S.Z = o.Z | 0; } catch (e) {}
+const S = {open: false, pos: null, mode: 'cat', Z: 6, big: false};
+try { const o = JSON.parse(ls.get('aov.ptf') || '{}'); S.open = !!o.open; if (o.pos && isFinite(o.pos.x) && isFinite(o.pos.y)) S.pos = o.pos; if (['cat', 'block', 'state'].includes(o.mode)) S.mode = o.mode; if (o.Z >= 1 && o.Z <= 118) S.Z = o.Z | 0; S.big = !!o.big; } catch (e) {}
 const save = () => ls.set('aov.ptf', JSON.stringify(S));
 
 /* ---------- element facts ---------- */
@@ -19525,14 +19551,14 @@ function card() {
   $('#ptfCard').innerHTML = `<div class="pc-tile" style="--bk:${bk};--bkc:${bkc}"><span class="z">${z}</span><span class="sym">${SYM[z - 1]}</span><span class="nm">${esc(EN[z - 1])}</span><span class="m">${m}${exact ? ' g/mol' : ''}</span></div>`
     + `<dl class="pc-facts">`
     + `<div class="wide"><dt>Category</dt><dd>${CATS[catOf(z)].name}${z >= 104 ? ' · properties predicted' : ''}</dd></div>`
+    + `<div><dt>Molar mass</dt><dd>${exact ? m + ' g/mol' : m + ' (mass no.)'}</dd></div>`
     + `<div><dt>Group · Period · Block</dt><dd>${g == null ? '—' : g} · ${period(z)} · ${block(z)}</dd></div>`
-    + `<div><dt>Phase (25 °C)</dt><dd>${PHASES[stateOf(z)].name}</dd></div>`
+    + `<div class="opt"><dt>Phase (25 °C)</dt><dd>${PHASES[stateOf(z)].name}</dd></div>`
     + `<div class="wide"><dt>Electron configuration</dt><dd>${cfg(z)}</dd></div>`
     + `<div><dt>Electronegativity</dt><dd>${fmt(en, 2)}</dd></div>`
-    + `<div><dt>1st ionization energy</dt><dd>${ie == null ? '—' : `${ie.toFixed(2)} eV · ${Math.round(ie * 96.485)} kJ/mol`}</dd></div>`
+    + `<div><dt>1st ionization energy</dt><dd>${ie == null ? '—' : S.big ? `${ie.toFixed(2)} eV · ${Math.round(ie * 96.485)} kJ/mol` : `${Math.round(ie * 96.485)} kJ/mol`}</dd></div>`
     + `<div><dt>Covalent radius</dt><dd>${fmt(rc, 0, 'pm')}</dd></div>`
-    + `<div><dt>Molar mass</dt><dd>${exact ? m + ' g/mol' : m + ' (mass no.)'}</dd></div>`
-    + `<div class="ptf-acts">${exact ? `<button type="button" data-act="copy" title="Copy the molar mass">Copy ${m}</button><button type="button" data-act="calc" title="Put M(${SYM[z - 1]}) into the calculator">Use <code>M(${SYM[z - 1]})</code> in the calculator</button>` : ''}</div>`
+    + `<div class="ptf-acts">${exact ? `<button type="button" data-act="copy" title="Copy the molar mass">Copy ${m}</button><button type="button" data-act="calc" title="Put M(${SYM[z - 1]}) into the calculator"><code>M(${SYM[z - 1]})</code> → calculator</button>` : ''}</div>`
     + `</dl>`;
 }
 function select(z, focus) {
@@ -19547,9 +19573,21 @@ const phone = window.matchMedia('(max-width:760px)');
 function place() {
   if (phone.matches) { fl.style.left = ''; fl.style.top = ''; return; }
   const w = fl.offsetWidth, h = fl.offsetHeight, W = window.innerWidth, H = window.innerHeight, top = 54;
-  const p = S.pos || {x: Math.max(8, (W - w) / 2), y: 64};
+  let p = S.pos;
+  if (!p) {   // default: the bottom-right corner, beside the calculator when it is open there
+    p = {x: W - w - 18, y: H - h - 18};
+    const c = $('#calcFloat');
+    if (c && !c.hidden) { const r = c.getBoundingClientRect(); if (r.left > W / 2) p.x = r.left - w - 10; }
+  }
   fl.style.left = Math.round(Math.min(Math.max(8, p.x), Math.max(8, W - w - 8))) + 'px';
   fl.style.top = Math.round(Math.min(Math.max(top, p.y), Math.max(top, H - h - 8))) + 'px';
+}
+function size(v) {
+  S.big = v; save();
+  fl.classList.toggle('big', v);
+  const b = $('#ptfSize'); b.setAttribute('aria-pressed', String(v)); b.title = v ? 'Smaller' : 'Bigger'; b.setAttribute('aria-label', v ? 'Smaller periodic table' : 'Bigger periodic table');
+  b.innerHTML = v ? '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12.25 5.25H8.75V1.75M1.75 8.75h3.5v3.5M8.75 5.25l3.5-3.5M5.25 8.75l-3.5 3.5"/></svg>' : '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8.5 1.75h3.75V5.5M5.5 12.25H1.75V8.5M12.25 1.75 8 6M1.75 12.25 6 8"/></svg>';
+  card(); if (!fl.hidden) place();
 }
 function front() { fl.style.zIndex = 26; const c = $('#calcFloat'); if (c) c.style.zIndex = 25; }
 function setOpen(v) {
@@ -19564,11 +19602,12 @@ function setOpen(v) {
   }
 }
 btn.addEventListener('click', () => setOpen(!S.open));
+$('#ptfSize').addEventListener('click', () => size(!S.big));
 $('#ptfClose').addEventListener('click', () => { setOpen(false); btn.focus(); });
 fl.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); if ($('#ptfQ').value && document.activeElement === $('#ptfQ')) { $('#ptfQ').value = ''; find(''); return; } setOpen(false); btn.focus(); } });
 fl.addEventListener('pointerdown', front);
 $('#calcFloat').addEventListener('pointerdown', () => { $('#calcFloat').style.zIndex = 26; fl.style.zIndex = 25; });
-$('#calcBtn').addEventListener('click', () => { if (phone.matches && S.open) setOpen(false); else if (!$('#calcFloat').hidden) { $('#calcFloat').style.zIndex = 26; fl.style.zIndex = 25; } });
+$('#calcBtn').addEventListener('click', () => { if (phone.matches && S.open) setOpen(false); else if (!$('#calcFloat').hidden) { $('#calcFloat').style.zIndex = 26; fl.style.zIndex = 25; if (S.open && !S.pos) setTimeout(place, 0); } });   // calculator opened in the same corner: move aside
 let drag = null;
 bar.addEventListener('pointerdown', e => {
   if (phone.matches || e.button > 0 || e.target.closest('a,button')) return;
@@ -19631,6 +19670,7 @@ $('#ptfCard').addEventListener('click', e => {
   }
 });
 
+size(S.big);
 paint();
 if (S.open) setOpen(true);
 })();
