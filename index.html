@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="version" content="1.94"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="version" content="1.95"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Chem Visualize</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -743,6 +743,41 @@ body.side-off .app > .panel{display:none}
 #sSubs button i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
 .sbk{display:block;width:100%;height:170px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
 @media (max-width:760px){ #sViewer{height:62svh;min-height:380px} }
+/* ---------- ideal gas law ---------- */
+#gasApp [hidden]{display:none!important}
+#gasLaw button[data-l="all"]{grid-column:1 / -1}
+#gasLaw button i,#gasCalc i,.gas-row em.gv,#gasRead i,#gasSolve i,#gasSub i,#gasApp .brand i{font-family:var(--f-body);font-style:italic}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+.gas-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px 6px;background:var(--bg);transition:border-color .15s}
+.gas-row[data-role="in"]{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.gas-row .gas-tag{white-space:nowrap;font:500 10px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 5px;margin-left:6px}
+.gas-row[data-role="in"] .gas-tag{color:var(--c);border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.gas-row[data-role="calc"] .gas-tag{color:var(--nucleus);border-color:color-mix(in srgb,var(--nucleus) 45%,transparent)}
+.gas-row[data-role="calc"] input{opacity:.6}
+.gas-row[data-role="calc"] output{color:var(--nucleus)}
+.gas-row label{align-items:center;gap:6px}
+.gas-row label > span{flex-wrap:wrap;row-gap:3px;min-width:0}
+.gas-row output{white-space:nowrap}
+.gas-row label small{font-size:11px;color:var(--muted);margin-left:2px}
+.gas-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.gas-chips button{border:1px solid var(--line);background:var(--raise);border-radius:6px;padding:5px 2px 6px;font:600 14px/1.15 var(--f-mono);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.gas-chips button small{font:500 10px var(--f-mono);color:var(--muted)}
+.gas-chips button sub{font-size:.72em;vertical-align:-.2em;line-height:0}
+.gas-chips button:hover{border-color:var(--accent)}
+.gas-chips button[aria-checked="true"]{border-color:var(--accent);background:var(--sel)}
+#gasTry button[aria-pressed="true"]{border-color:var(--accent);background:var(--sel)}
+#gasTry button:disabled{opacity:.45;cursor:default}
+#gasTry button:disabled:hover{border-color:var(--line)}
+#gasCalc sub,#gasRead sub,#gasSub sub,#gasChip sub{font-size:.72em;vertical-align:-.25em;line-height:0}
+#gasCalc sup,#gasRead sup{font-size:.72em;vertical-align:.4em;line-height:0}
+.gas-valve{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;transform:translateY(-50%)}
+.gas-valve[hidden]{display:none}
+.gas-valve button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--glass);color:var(--fg);font:600 16px/1 var(--f-mono);padding:0;display:grid;place-items:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.gas-valve button:hover{border-color:#8FD6A8}
+.gas-valve button:disabled{opacity:.35;cursor:not-allowed}
+.gas-valve button:disabled:hover{border-color:var(--line)}
+.gas-valve span{font:500 11px var(--f-mono);color:var(--muted)}
+@media (max-width:760px){ #gasApp .viewer{height:70svh;min-height:470px} #gasSub{display:none} #gasApp .hud-tl{right:86px} #gasTitle{font-size:18px} }
 /* ---------- osmosis ---------- */
 #oApp [hidden]{display:none!important}
 .ocol{display:flex;flex-direction:column;gap:22px}
@@ -1413,7 +1448,7 @@ header.site.t2 .site-help{padding:0 8px}
 
 <header class="site">
   <a class="site-brand" href="#home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="3.4"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg><span>Chem Visualize</span></a>
-  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.94 · updated 2026-12-17 · see the change history">v1.94</a>
+  <a class="site-ver" id="siteVer" href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener" title="Version 1.95 · updated 2026-12-17 · see the change history">v1.95</a>
   <nav class="site-nav" id="siteNav" aria-label="Tools"></nav>
   <button type="button" class="site-calc" id="calcBtn" aria-pressed="false" aria-controls="calcFloat" title="Open the calculator over this tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.75" y="1.25" width="10.5" height="13.5" rx="1.75"/><rect x="4.75" y="3.25" width="6.5" height="2.75" rx=".6"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="8.6" r=".8"/><circle cx="8" cy="8.6" r=".8"/><circle cx="10.5" cy="8.6" r=".8"/><circle cx="5.5" cy="11.6" r=".8"/><circle cx="8" cy="11.6" r=".8"/><circle cx="10.5" cy="11.6" r=".8"/></g></svg><span>Calculator</span></button>
 </header>
@@ -1426,7 +1461,7 @@ header.site.t2 .site-help{padding:0 8px}
       <p class="home-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M6.1 6.2a1.95 1.95 0 1 1 2.9 1.7c-.6.35-1 .8-1 1.5v.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/></svg><span>Each tool opens with a short tour of its controls. To see it again, use the <b>How to use</b> button at the top right, or press <kbd>?</kbd>.</span></p>
     </header>
     <div id="homeTopics"></div>
-    <p class="home-ver">Version 1.94 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
+    <p class="home-ver">Version 1.95 · updated 2026-12-17 · <a href="https://github.com/Cccccbt/chem-visualize/commits/main" target="_blank" rel="noopener">change history</a></p>
   </div>
 </main>
 
@@ -2631,6 +2666,78 @@ header.site.t2 .site-help{padding:0 8px}
 
     <p class="note" id="sHow"></p>
     <p class="note"><b>Data.</b> Approximate values (g per 100 g H<sub>2</sub>O) as drawn on the standard textbook solubility chart, from CRC Handbook data; NH<sub>3</sub> is a gas at 1 atm. Curves above 150 g are cut off, as on the chart.</p>
+  </aside>
+</div>
+<div class="app" id="gasApp" hidden>
+  <main class="viewer" id="gasViewer">
+    <canvas id="gasCanvas" role="img" aria-label="Ideal gas law: a cylinder of gas with a piston, a thermometer and a pressure gauge, beside a graph of the law"></canvas>
+    <div class="hud hud-tl">
+      <div class="qtitle"><div class="tprop" id="gasTitle"></div><div class="qtuple" id="gasSub"></div></div>
+      <div class="chip" id="gasChip" role="status"></div>
+    </div>
+    <div class="hud hud-tr">
+      <button class="hbtn" id="gasPlay" type="button">Pause</button>
+    </div>
+    <div class="gas-valve" id="gasValve" role="group" aria-label="Gas valve">
+      <button type="button" id="gasIn" title="Pump gas in (hold to keep pumping)" aria-label="Pump gas in">+</button>
+      <button type="button" id="gasOut" title="Let gas out (hold to keep going)" aria-label="Let gas out">−</button>
+      <span>gas</span>
+    </div>
+  </main>
+
+  <aside class="panel">
+    <header class="brand">
+      <h1>Ideal Gas Law</h1>
+      <p>Pressure, volume, amount and temperature of a gas are tied together by <i>PV</i> = <i>nRT</i>. Hold two of them constant and you get Boyle’s, Charles’s, Gay-Lussac’s and Avogadro’s laws.</p>
+    </header>
+
+    <section aria-label="Gas law">
+      <h2 class="sec-h"><span>Gas law</span><span class="mhint">what is held constant</span></h2>
+      <div class="cfuel" role="radiogroup" aria-label="Gas law" id="gasLaw"></div>
+    </section>
+
+    <section aria-label="Solve for" id="gasSolveS">
+      <h2 class="sec-h"><span>Solve for</span><span class="mhint">the other three are yours to set</span></h2>
+      <div class="seg four" role="radiogroup" aria-label="Solve for" id="gasSolve">
+        <button type="button" role="radio" data-k="P"><i>P</i></button>
+        <button type="button" role="radio" data-k="V"><i>V</i></button>
+        <button type="button" role="radio" data-k="n"><i>n</i></button>
+        <button type="button" role="radio" data-k="T"><i>T</i></button>
+      </div>
+    </section>
+
+    <section aria-label="Pressure, volume, amount and temperature" class="ctl" id="gasCtl"></section>
+
+    <section aria-label="Try">
+      <h2 class="sec-h"><span>Try</span><span class="mhint" id="gasTryH"></span></h2>
+      <div class="bulk" id="gasTry"></div>
+    </section>
+
+    <section aria-label="Gas and units" class="ctl">
+      <h2 class="sec-h" style="margin-bottom:0"><span>Which gas</span><span class="mhint">PV = nRT is the same for every gas</span></h2>
+      <div class="gas-chips" role="radiogroup" aria-label="Gas" id="gasGas"></div>
+      <div>
+        <h3 class="dh3">Pressure unit</h3>
+        <div class="seg three" role="radiogroup" aria-label="Pressure unit" id="gasUnit">
+          <button type="button" role="radio" data-u="atm">atm</button>
+          <button type="button" role="radio" data-u="kPa">kPa</button>
+          <button type="button" role="radio" data-u="mmHg">mmHg (torr)</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="State of the gas">
+      <h2 class="sec-h">State of the gas</h2>
+      <dl class="readout" id="gasRead"></dl>
+    </section>
+
+    <section aria-label="Work it out">
+      <h2 class="sec-h"><span>Work it out</span><span class="mhint" id="gasCalcH"></span></h2>
+      <div class="ocalc" id="gasCalc"></div>
+    </section>
+
+    <p class="note" id="gasHow"></p>
+    <p class="note"><b>The model.</b> An ideal gas: the particles take up no room and do not attract each other, so they only bounce off the walls. Each dot stands for about 1/30 mol and they move millions of times slower than real molecules. Real gases follow <i>PV</i> = <i>nRT</i> closely near room conditions but deviate at high pressure and low temperature, where the molecules’ own size and attractions start to matter.</p>
   </aside>
 </div>
 <div class="app" id="oApp" hidden>
@@ -11254,6 +11361,573 @@ window.initSolubility = function () {
 };
 })();
 </script>
+<script id="gaslaw">
+/* ===== ideal gas law page: a cylinder of gas (piston, thermometer, pressure gauge, valve) beside a graph of the law =====
+   Five modes: Boyle (V → P), Charles (T → V), Gay-Lussac (T → P), Avogadro (n → V) hold two variables constant;
+   "Ideal gas law" lets you set any three and solves for the fourth. State 1 is a snapshot for the before/after form. */
+(() => {
+const $ = s => document.querySelector(s);
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const MINUS = '−';
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RL = 0.082057;   // L·atm/(mol·K)
+const COL = {P: '#FF8A80', V: '#7FB2FF', n: '#8FD6A8', T: '#F2A25C', key: '#FFD27A', fg: '#E3E6EB', muted: '#8A93A1', grid: '#1c222c', grid2: '#283040', axis: '#5b6577', warn: '#FFD27A'};
+const MONO = '"IBM Plex Mono",monospace', SANS = '"IBM Plex Sans",sans-serif';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const KEYS = ['P', 'V', 'n', 'T'];
+const RANGE = {P: [0.1, 40], V: [4, 50], n: [0.1, 4], T: [50, 1000]};   // atm, L, mol, K
+const STEP = {P: 0.01, V: 0.1, n: 0.01, T: 1};
+const NAME = {P: 'Pressure', V: 'Volume', n: 'Amount', T: 'Temperature'};
+const UNITS = {
+  atm: {f: 1, R: '0.08206', Ru: 'L·atm/(mol·K)', d: 3},
+  kPa: {f: 101.325, R: '8.314', Ru: 'L·kPa/(mol·K)', d: 3},
+  mmHg: {f: 760, R: '62.36', Ru: 'L·mmHg/(mol·K)', d: 3}
+};
+const GASES = [
+  {id: 'he', f: 'He', t: 'He', M: 4.003, c: '#FFD27A', r: 2.4},
+  {id: 'ne', f: 'Ne', t: 'Ne', M: 20.18, c: '#FF9EC4', r: 2.7},
+  {id: 'ar', f: 'Ar', t: 'Ar', M: 39.95, c: '#C9A8FF', r: 3},
+  {id: 'n2', f: 'N<sub>2</sub>', t: 'N₂', M: 28.01, c: '#7FB2FF', r: 3},
+  {id: 'o2', f: 'O<sub>2</sub>', t: 'O₂', M: 32.00, c: '#8FD6A8', r: 3},
+  {id: 'co2', f: 'CO<sub>2</sub>', t: 'CO₂', M: 44.01, c: '#DCE1E9', r: 3.4}
+];
+const LAWS = {
+  boyle: {name: 'Boyle’s law', rel: '<i>P</i> ∝ 1/<i>V</i>', fixT: '<i>n</i>, <i>T</i> constant', ind: 'V', dep: 'P', eq: '<i>P</i><sub>1</sub><i>V</i><sub>1</sub> = <i>P</i><sub>2</sub><i>V</i><sub>2</sub>'},
+  charles: {name: 'Charles’s law', rel: '<i>V</i> ∝ <i>T</i>', fixT: '<i>n</i>, <i>P</i> constant', ind: 'T', dep: 'V', eq: `<span class="fr"><span><i>V</i><sub>1</sub></span><span><i>T</i><sub>1</sub></span></span> = <span class="fr"><span><i>V</i><sub>2</sub></span><span><i>T</i><sub>2</sub></span></span>`},
+  gay: {name: 'Gay-Lussac’s law', rel: '<i>P</i> ∝ <i>T</i>', fixT: '<i>n</i>, <i>V</i> constant', ind: 'T', dep: 'P', eq: `<span class="fr"><span><i>P</i><sub>1</sub></span><span><i>T</i><sub>1</sub></span></span> = <span class="fr"><span><i>P</i><sub>2</sub></span><span><i>T</i><sub>2</sub></span></span>`},
+  avog: {name: 'Avogadro’s law', rel: '<i>V</i> ∝ <i>n</i>', fixT: '<i>P</i>, <i>T</i> constant', ind: 'n', dep: 'V', eq: `<span class="fr"><span><i>V</i><sub>1</sub></span><span><i>n</i><sub>1</sub></span></span> = <span class="fr"><span><i>V</i><sub>2</sub></span><span><i>n</i><sub>2</sub></span></span>`},
+  all: {name: 'Ideal gas law', rel: '<i>PV</i> = <i>nRT</i>', fixT: 'set any three', ind: null, dep: null}
+};
+// exponent of each variable in X = (…) for the before/after form: P = nRT/V etc.
+const EXP = {P: {n: 1, T: 1, V: -1}, V: {n: 1, T: 1, P: -1}, n: {P: 1, V: 1, T: -1}, T: {P: 1, V: 1, n: -1}};
+
+/* ---------- state ---------- */
+const DEF = {law: 'boyle', solve: 'P', P: 1, V: 24.47, n: 1, T: 298.15, gas: 'n2', pu: 'atm', ref: null};
+const S = Object.assign({}, DEF);
+try { Object.assign(S, JSON.parse(ls.get('aov.gas') || '{}')); } catch (e) {}
+if (!LAWS[S.law]) S.law = DEF.law;
+if (!KEYS.includes(S.solve)) S.solve = DEF.solve;
+if (!GASES.some(g => g.id === S.gas)) S.gas = DEF.gas;
+if (!UNITS[S.pu]) S.pu = DEF.pu;
+for (const k of KEYS) S[k] = typeof S[k] === 'number' && isFinite(S[k]) ? clamp(S[k], ...RANGE[k]) : DEF[k];
+if (!S.ref || !KEYS.every(k => typeof S.ref[k] === 'number' && isFinite(S.ref[k]) && S.ref[k] > 0)) S.ref = null;
+const save = () => ls.set('aov.gas', JSON.stringify(S));
+const gas = () => GASES.find(g => g.id === S.gas);
+const law = () => LAWS[S.law];
+const dep = () => S.law === 'all' ? S.solve : law().dep;
+const role = k => k === dep() ? 'calc' : S.law === 'all' || k === law().ind ? 'in' : 'fix';
+function solveFor(k, o) {
+  if (k === 'P') return o.n * RL * o.T / o.V;
+  if (k === 'V') return o.n * RL * o.T / o.P;
+  if (k === 'n') return o.P * o.V / (RL * o.T);
+  return o.P * o.V / (o.n * RL);
+}
+let limHit = '';   // which way a change was stopped, for the chip
+function setVar(k, v) {
+  limHit = '';
+  S[k] = clamp(v, ...RANGE[k]);
+  const d = dep(); let x = solveFor(d, S); const [lo, hi] = RANGE[d];
+  if (x < lo || x > hi) {
+    S[d] = clamp(x, lo, hi);
+    S[k] = clamp(solveFor(k, S), ...RANGE[k]);
+    x = solveFor(d, S);
+    limHit = `${NAME[d].toLowerCase()} can’t go ${x >= hi - 1e-9 ? 'higher' : 'lower'} on this demo`;
+  }
+  S[d] = x;
+  if (role(k) === 'fix' || !S.ref) setRef();
+}
+function setRef() { S.ref = {P: S.P, V: S.V, n: S.n, T: S.T}; }
+function fixDep() {   // after a mode change: make the calculated variable consistent, within range
+  const d = dep(), first = KEYS.find(k => k !== d && role(k) === 'in') || KEYS.find(k => k !== d);
+  setVar(first, S[first]);
+}
+fixDep(); if (!S.ref) setRef();
+
+/* ---------- formatting ---------- */
+const sig = (x, n = 3) => {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const d = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x)) + 1e-9));
+  return x.toFixed(Math.min(d, 6)).replace(/^-/, MINUS);
+};
+const U = () => UNITS[S.pu];
+const pv = p => p * U().f;                          // atm → current unit
+const fP = p => `${sig(pv(p), 3)} ${S.pu}`;
+const fV = v => `${sig(v, 3)} L`;
+const fn = n => `${sig(n, 3)} mol`;
+const tStr = t => Math.abs(t - Math.round(t)) < 0.005 ? String(Math.round(t)) : t.toFixed(2);
+const fT = t => `${tStr(t)} K`;
+const fC = t => { const c = t - 273.15; return `${(Math.abs(c - Math.round(c)) < 0.005 ? String(Math.round(c)) : c.toFixed(1)).replace(/^-/, MINUS)} °C`; };
+const FMT = {P: fP, V: fV, n: fn, T: fT};
+const SYM = {P: '<i>P</i>', V: '<i>V</i>', n: '<i>n</i>', T: '<i>T</i>'};
+const sym = (k, i) => `<i>${k}</i>${i ? `<sub>${i}</sub>` : ''}`;
+const setHTML = (el, s) => { if (el.innerHTML !== s) el.innerHTML = s; };
+function niceCeil(x) { const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
+function niceStep(span, n) { const raw = span / n, e = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }
+
+/* ---------- the particles ---------- */
+const PER_MOL = 30, KSPD = 38;   // dots per mole; px/s per sqrt(K·mol/g)
+const SIM = {parts: [], hits: 0, rate: 0, acc: 0, flashes: [], pump: 0};
+const vis = {V: S.V, T: S.T, M: gas().M};   // animated values the drawing follows
+const gauss = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185 * Math.random()); };
+function newPart(atValve) {
+  const p = {ux: gauss() * 0.8, uy: gauss() * 0.8, x: 0, y: 0};
+  if (atValve && G) { p.x = G.cw - 6; p.y = 8 + Math.random() * 10; p.ux = -Math.abs(p.ux) - 0.6; }
+  else if (G) { p.x = 4 + Math.random() * (G.cw - 8); p.y = 4 + Math.random() * Math.max(1, gasH() - 8); }
+  return p;
+}
+function syncCount(fromValve) {
+  const N = clamp(Math.round(S.n * PER_MOL), 1, 130);
+  while (SIM.parts.length < N) SIM.parts.push(newPart(fromValve));
+  if (SIM.parts.length > N) {
+    // let out the ones nearest the valve (bottom right)
+    SIM.parts.sort((a, b) => (b.x - b.y * 2) - (a.x - a.y * 2));
+    SIM.parts.splice(0, SIM.parts.length - N);
+  }
+}
+const gasH = () => G ? vis.V / RANGE.V[1] * G.maxH : 100;
+function simStep(dt) {
+  if (!G) return;
+  const r = gas().r, w = G.cw, h = gasH(), spd = KSPD * Math.sqrt(vis.T / vis.M);
+  const n = Math.max(1, Math.ceil(dt * spd * 3 / 8)), d = dt / n;
+  for (let s = 0; s < n; s++) for (const p of SIM.parts) {
+    p.x += p.ux * spd * d; p.y += p.uy * spd * d;
+    if (p.x < r) { p.x = 2 * r - p.x; p.ux = Math.abs(p.ux); hit(0, p.y); }
+    else if (p.x > w - r) { p.x = 2 * (w - r) - p.x; p.ux = -Math.abs(p.ux); hit(1, p.y); }
+    if (p.y < r) { p.y = 2 * r - p.y; p.uy = Math.abs(p.uy); hit(2, p.x); }
+    else if (p.y > h - r) { p.y = Math.max(r, 2 * (h - r) - p.y); p.uy = -Math.abs(p.uy); hit(3, p.x); }
+  }
+  SIM.acc += dt;
+  if (SIM.acc >= 0.5) { const now = SIM.hits / SIM.acc; SIM.rate = SIM.rate ? SIM.rate * 0.6 + now * 0.4 : now; SIM.hits = 0; SIM.acc = 0; }
+  for (const f of SIM.flashes) f.t += dt;
+  SIM.flashes = SIM.flashes.filter(f => f.t < 0.35);
+}
+function hit(side, at) { SIM.hits++; if (SIM.flashes.length < 80) SIM.flashes.push({side, at, t: 0}); }
+
+/* ---------- canvas ---------- */
+let cv, g, W = 0, H = 0, dpr = 1, G = null, raf = 0, last = 0, playing = !calm, inited = false, uiT = 0;
+let drag = null, hover = '', yMax = null, gMax = null, gTop = 1, dragSeen = ls.get('aov.gas.drag') === '1';
+function geometry() {
+  const wide = W >= 640 && W / H > 1.05;
+  let Rb, Rg;
+  if (wide) {
+    Rb = {x: 12, y: 122, w: W * 0.5 - 12, h: H - 122 - 14};
+    Rg = {x: W * 0.5 + 14, y: 64, w: W * 0.5 - 14 - 22, h: H - 64 - 26};
+  } else {
+    const top = W < 520 ? 96 : 112, bh = Math.max(200, (H - top) * 0.56);
+    Rb = {x: 6, y: top, w: W - 12, h: bh};
+    Rg = {x: 8, y: top + bh + 8, w: W - 16, h: H - top - bh - 16};
+  }
+  const cw = clamp(Rb.w - 230, 96, 230);
+  const total = 34 + 16 + cw + 64 + 70;
+  const x0 = Rb.x + Math.max(0, (Rb.w - total) / 2);
+  const xT = x0 + 14, xC = x0 + 34 + 16;            // thermometer centre, container inner left
+  const yb = Rb.y + Rb.h - 22;                      // bottom of the gas
+  const maxH = Math.max(60, yb - (Rb.y + 46));
+  const xR = xC + cw;                               // container inner right
+  const pipeY = yb - 10, gx = xR + 40, gr = clamp(maxH * 0.13, 20, 30), gy = Math.max(Rb.y + gr + 4, pipeY - 30 - gr);
+  return {wide, Rb, Rg, cw, xT, xC, xR, yb, maxH, pipeY, gx, gy, gr, vx: xR + 76,
+    plot: {x: Rg.x + 52, y: Rg.y + 42, w: Math.max(60, Rg.w - 52 - 14), h: Math.max(50, Rg.h - 42 - 38)}};
+}
+function resize() {
+  const r = $('#gasViewer').getBoundingClientRect();
+  dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const old = G; G = geometry();
+  if (old && old.cw !== G.cw) for (const p of SIM.parts) p.x *= G.cw / old.cw;
+  if (!SIM.parts.length) syncCount(false);
+  placeValve(); draw();
+}
+function placeValve() { if (!G) return; const v = $('#gasValve'); v.style.left = G.vx + 'px'; v.style.top = G.pipeY + 'px'; }
+
+const heatCol = t => {   // blue (cold) → dull → orange-red (hot)
+  const u = clamp((t - 50) / 950, 0, 1);
+  const a = [70, 120, 230], b = [120, 110, 120], c = [255, 110, 60];
+  const m = u < 0.3 ? a.map((v, i) => v + (b[i] - v) * u / 0.3) : b.map((v, i) => v + (c[i] - v) * (u - 0.3) / 0.7);
+  return `rgb(${m.map(Math.round).join(',')})`;
+};
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function txt(s, x, y, col, font, al = 'left', bl = 'alphabetic') { g.fillStyle = col; g.font = font; g.textAlign = al; g.textBaseline = bl; g.fillText(s, x, y); }
+
+function drawCylinder() {
+  const {xC, xR, yb, maxH, cw, xT, pipeY, gx, gy, gr} = G, gh = gasH(), yTop = yb - gh, L = law(), d = dep();
+  const vIn = role('V') === 'in', tIn = role('T') === 'in', pFix = (S.law === 'charles' || S.law === 'avog') || (S.law === 'all' && d === 'V');
+  const vLock = S.law === 'gay';
+  // heater plate
+  const hc = heatCol(vis.T), glow = clamp((vis.T - 50) / 950, 0, 1);
+  g.save(); g.shadowColor = hc; g.shadowBlur = 6 + 18 * glow;
+  rr(xC - 6, yb + 6, cw + 12, 8, 3); g.fillStyle = hc; g.fill(); g.restore();
+  txt(vis.T >= 373 ? 'heater' : vis.T < 260 ? 'cooler' : '', xC + cw / 2, yb + 26, COL.muted, `500 10px ${MONO}`, 'center');
+  // container walls (glass)
+  g.fillStyle = 'rgba(127,178,255,.035)'; g.fillRect(xC, yb - maxH - 8, cw, maxH + 8);
+  g.fillStyle = gas().c + '14'; g.fillRect(xC, yTop, cw, gh);
+  g.strokeStyle = '#4a5568'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(xC - 1, yb - maxH - 12); g.lineTo(xC - 1, yb + 1); g.lineTo(xR + 1, yb + 1); g.lineTo(xR + 1, yb - maxH - 12); g.stroke();
+  // wall-hit flashes
+  for (const f of SIM.flashes) {
+    const a = 1 - f.t / 0.35; g.strokeStyle = `rgba(255,210,122,${0.55 * a})`; g.lineWidth = 2; g.beginPath();
+    if (f.side === 0) { g.moveTo(xC, yb - f.at - 4); g.lineTo(xC, yb - f.at + 4); }
+    else if (f.side === 1) { g.moveTo(xR, yb - f.at - 4); g.lineTo(xR, yb - f.at + 4); }
+    else if (f.side === 2) { g.moveTo(xC + f.at - 4, yb); g.lineTo(xC + f.at + 4, yb); }
+    else { g.moveTo(xC + f.at - 4, yTop); g.lineTo(xC + f.at + 4, yTop); }
+    g.stroke();
+  }
+  // particles
+  const gs = gas(); g.fillStyle = gs.c;
+  for (const p of SIM.parts) { g.beginPath(); g.arc(xC + p.x, yb - Math.min(p.y, gh - 1), gs.r, 0, 6.2832); g.fill(); }
+  // piston
+  const pt = yTop - 12;
+  g.fillStyle = '#2a3240'; g.strokeStyle = (hover === 'piston' || (drag && drag.k === 'piston')) ? COL.V : '#6b7689'; g.lineWidth = 1.5;
+  rr(xC + 1, pt, cw - 2, 12, 2); g.fill(); g.stroke();
+  if (vIn) {   // a handle to drag
+    g.strokeStyle = '#6b7689'; g.lineWidth = 3; g.beginPath(); g.moveTo(xC + cw / 2, pt); g.lineTo(xC + cw / 2, pt - 22); g.stroke();
+    g.fillStyle = (hover === 'piston' || (drag && drag.k === 'piston')) ? COL.V : '#8794a8'; rr(xC + cw / 2 - 26, pt - 30, 52, 9, 4); g.fill();
+    if (!dragSeen) txt('↕ drag', xC + cw / 2 + 32, pt - 22, COL.V, `600 11px ${MONO}`, 'left', 'middle');
+  } else if (pFix) {   // weights: a free piston, pressure set from outside
+    const bw = Math.min(cw - 30, 110);
+    g.fillStyle = '#3a4352'; rr(xC + cw / 2 - bw / 2, pt - 22, bw, 22, 3); g.fill();
+    txt(`P = ${fP(S.P)}`, xC + cw / 2, pt - 11, COL.P, `600 10.5px ${MONO}`, 'center', 'middle');
+    txt('free piston', xC + cw / 2, pt - 30, COL.muted, `500 10px ${MONO}`, 'center');
+  } else if (vLock) {   // pins through the wall
+    g.fillStyle = COL.warn;
+    for (const x of [xC - 9, xR + 1]) g.fillRect(x, pt + 3, 8, 6);
+    txt('locked', xR + 12, pt + 6, COL.warn, `500 10px ${MONO}`, 'left', 'middle');
+  } else {
+    g.strokeStyle = '#6b7689'; g.lineWidth = 3; g.beginPath(); g.moveTo(xC + cw / 2, pt); g.lineTo(xC + cw / 2, pt - 14); g.stroke();
+  }
+  // labels inside the cylinder
+  txt(fV(vis.V), xC + 6, Math.max(yTop + 14, yb - gh + 14), COL.V, `600 11.5px ${MONO}`);
+  if (gh > 34) txt(`${sig(S.n, 3)} mol ${gs.t}`, xC + 6, yb - 6, COL.n, `500 10.5px ${MONO}`);
+  // thermometer
+  const tb = yb - 2, tt = yb - maxH * 0.85, fr = clamp(vis.T / 1000, 0, 1), tIn2 = tIn, hot = hover === 'thermo' || (drag && drag.k === 'thermo');
+  g.fillStyle = '#141922'; g.strokeStyle = hot ? COL.T : '#4a5568'; g.lineWidth = 1.5;
+  rr(xT - 5, tt - 4, 10, tb - tt + 4, 5); g.fill(); g.stroke();
+  g.beginPath(); g.arc(xT, tb + 2, 9, 0, 6.2832); g.fillStyle = COL.T; g.fill();
+  g.fillStyle = COL.T; g.fillRect(xT - 2.5, tb - (tb - tt) * fr, 5, (tb - tt) * fr);
+  g.font = `500 9px ${MONO}`; g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (const k of [0, 200, 400, 600, 800, 1000]) { const y = tb - (tb - tt) * k / 1000; g.fillStyle = COL.muted; g.fillRect(xT + 5, y, 4, 1); }
+  txt(fT(S.T), xT - 10, tt - 12, COL.T, `600 11px ${MONO}`, 'left');
+  if (tIn2 && !dragSeen) txt('↕', xT + 13, tt + 8, COL.T, `600 11px ${MONO}`, 'left', 'middle');
+  // pipe, gauge and valve
+  g.strokeStyle = '#4a5568'; g.lineWidth = 5; g.beginPath(); g.moveTo(xR + 2, pipeY); g.lineTo(G.vx - 4, pipeY); g.moveTo(gx, pipeY); g.lineTo(gx, gy + gr); g.stroke();
+  g.fillStyle = '#141922'; g.strokeStyle = '#6b7689'; g.lineWidth = 2; g.beginPath(); g.arc(gx, gy, gr, 0, 6.2832); g.fill(); g.stroke();
+  const pu = pv(S.P), mt = gMax || 1, a0 = Math.PI * 0.75, a1 = Math.PI * 2.25;
+  g.lineWidth = 1; g.strokeStyle = COL.muted;
+  for (let i = 0; i <= 10; i++) { const a = a0 + (a1 - a0) * i / 10, r1 = gr - (i % 5 ? 4 : 7); g.beginPath(); g.moveTo(gx + Math.cos(a) * (gr - 2), gy + Math.sin(a) * (gr - 2)); g.lineTo(gx + Math.cos(a) * r1, gy + Math.sin(a) * r1); g.stroke(); }
+  const an = a0 + (a1 - a0) * clamp(pu / mt, 0, 1.02);
+  g.strokeStyle = COL.P; g.lineWidth = 2; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + Math.cos(an) * (gr - 6), gy + Math.sin(an) * (gr - 6)); g.stroke();
+  g.fillStyle = COL.P; g.beginPath(); g.arc(gx, gy, 2.5, 0, 6.2832); g.fill();
+  txt(`0–${+gTop.toPrecision(3)}`, gx, gy + gr * 0.55, COL.muted, `500 8.5px ${MONO}`, 'center', 'middle');
+  txt(fP(S.P), gx, gy - gr - 8, COL.P, `600 11px ${MONO}`, 'center');
+  // gas going in / out of the valve
+  if (SIM.pump) {
+    const dir = SIM.pump > 0 ? -1 : 1, ph = (performance.now() / 300) % 1;
+    g.fillStyle = gs.c;
+    for (let i = 0; i < 3; i++) { const u = (ph + i / 3) % 1, x = dir < 0 ? G.vx - 6 - u * (G.vx - xR - 10) : xR + 4 + u * (G.vx - xR - 10); g.globalAlpha = 0.8; g.beginPath(); g.arc(x, pipeY, 2.2, 0, 6.2832); g.fill(); }
+    g.globalAlpha = 1;
+  }
+}
+
+function graphSpec() {
+  if (S.law === 'all') return {x: 'V', y: 'P', lo: 0, hi: 50};
+  const L = law();
+  return {x: L.ind, y: L.dep, lo: 0, hi: L.ind === 'T' ? 1000 : L.ind === 'n' ? 4 : 50};
+}
+const AXL = {P: () => `P (${S.pu})`, V: () => 'V (L)', n: () => 'n (mol)', T: () => 'T (K)'};
+const disp = (k, v) => k === 'P' ? pv(v) : v;
+function curveY(spec, xv, base) { const o = Object.assign({}, base, {[spec.x]: xv}); return solveFor(spec.y, o); }
+function yTarget(spec) {
+  const lin = spec.x !== 'V';
+  const xs = lin ? spec.hi : RANGE.V[0];
+  let m = Math.max(curveY(spec, xs, S), S[spec.y], S.ref ? S.ref[spec.y] : 0);
+  if (S.law === 'all' && S.ref) m = Math.max(m, curveY(spec, xs, S.ref));
+  m = Math.min(m, RANGE[spec.y][1] * (lin ? 1.05 : 1));
+  return niceCeil(disp(spec.y, m) * 1.04);
+}
+function drawGraph() {
+  const spec = graphSpec(), {plot: p} = G, yk = spec.y, xk = spec.x;
+  if (!(yMax > 0)) yMax = yTarget(spec);
+  if (!(gMax > 0)) { gTop = niceCeil(Math.max(pv(S.P) * 1.25, pv(1))); gMax = gTop; }
+  const X = v => p.x + (v - spec.lo) / (spec.hi - spec.lo) * p.w, Y = v => p.y + p.h - v / yMax * p.h;
+  const L = law();
+  // title
+  const ttl = S.law === 'all' ? `P against V at ${fT(S.T)}, ${fn(S.n)}` : `${yk} against ${xk} · ${L.fixT.replace(/<\/?i>/g, '')}`;
+  txt(ttl, p.x, G.Rg.y + 12, COL.fg, `600 12px ${SANS}`);
+  // grid + ticks
+  g.lineWidth = 1; g.font = `500 10px ${MONO}`;
+  const xs = niceStep(spec.hi - spec.lo, Math.max(3, Math.round(p.w / 80))), ys = niceStep(yMax, Math.max(3, Math.round(p.h / 46)));
+  if (!(xs > 0) || !(ys > 0)) return;
+  for (let v = 0; v <= spec.hi + 1e-9; v += xs) { const x = X(v); g.strokeStyle = COL.grid; g.beginPath(); g.moveTo(x, p.y); g.lineTo(x, p.y + p.h); g.stroke(); txt(String(+v.toPrecision(6)), x, p.y + p.h + 14, COL.muted, `500 10px ${MONO}`, 'center'); }
+  for (let v = 0; v <= yMax + 1e-9; v += ys) { const y = Y(v); g.strokeStyle = COL.grid; g.beginPath(); g.moveTo(p.x, y); g.lineTo(p.x + p.w, y); g.stroke(); txt(String(+v.toPrecision(4)), p.x - 6, y, COL.muted, `500 10px ${MONO}`, 'right', 'middle'); }
+  g.strokeStyle = COL.axis; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x, p.y + p.h); g.lineTo(p.x + p.w, p.y + p.h); g.stroke();
+  txt(AXL[xk](), p.x + p.w, p.y + p.h + 30, COL[xk], `600 11px ${MONO}`, 'right');
+  txt(AXL[yk](), p.x - 2, p.y - 10, COL[yk], `600 11px ${MONO}`, 'left');
+  // curve(s)
+  g.save(); g.beginPath(); g.rect(p.x, p.y - 2, p.w + 2, p.h + 4); g.clip();
+  const line = (base, col, alpha, dashOut) => {
+    const [vlo, vhi] = RANGE[xk], N = 160;
+    const seg = (a, b, dash) => {
+      if (b <= a) return;
+      g.setLineDash(dash ? [4, 4] : []); g.strokeStyle = col; g.globalAlpha = alpha; g.lineWidth = dash ? 1.3 : 2.2; g.beginPath();
+      for (let i = 0; i <= N; i++) { const xv = a + (b - a) * i / N, yv = disp(yk, curveY({x: xk, y: yk}, Math.max(xv, 1e-6), base)); const yy = Y(Math.min(yv, yMax * 3)); i ? g.lineTo(X(xv), yy) : g.moveTo(X(xv), yy); }
+      g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+    };
+    if (xk === 'V') { seg(spec.lo + 0.5, vlo, true); seg(vlo, vhi, false); }
+    else { if (dashOut) seg(0, vlo, true); seg(vlo, vhi, false); }
+  };
+  if (S.law === 'all' && S.ref && Math.abs(S.ref.n * S.ref.T - S.n * S.T) > 1e-6) line(S.ref, COL.muted, 0.6, false);
+  line(S, COL[yk], 1, true);
+  g.restore();
+  if (xk === 'T') txt('0 K = −273.15 °C', X(0) + 4, Y(0) - 8, COL.muted, `500 10px ${MONO}`, 'left');
+  // points: state 1 (ring) and now (dot)
+  const pt = (o, solid, lab) => {
+    const x = X(o[xk]), y = Y(Math.min(disp(yk, o[yk]), yMax * 1.02));
+    if (solid) {
+      g.setLineDash([2, 3]); g.strokeStyle = 'rgba(227,230,235,.35)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, p.y + p.h); g.moveTo(x, y); g.lineTo(p.x, y); g.stroke(); g.setLineDash([]);
+      const big = hover === 'graph' || (drag && drag.k === 'graph');
+      g.fillStyle = COL.key; g.beginPath(); g.arc(x, y, big ? 7 : 5.5, 0, 6.2832); g.fill();
+    } else { g.strokeStyle = COL.fg; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, 5.5, 0, 6.2832); g.stroke(); }
+    txt(lab, x + 8, y - 9, solid ? COL.key : COL.fg, `600 11px ${MONO}`);
+  };
+  const same = S.ref && KEYS.every(k => Math.abs(S.ref[k] - S[k]) / S[k] < 1e-4);
+  if (S.ref && !same) pt(S.ref, false, '1');
+  pt(S, true, same ? '1 = 2' : '2');
+  if (role(xk) === 'in' && !dragSeen) txt('drag the point ↔', p.x + p.w - 4, p.y + 10, COL.key, `500 10.5px ${MONO}`, 'right');
+}
+function draw() {
+  if (!G || !g) return;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  drawCylinder(); drawGraph();
+}
+
+/* ---------- panel ---------- */
+function rowHTML(k) {
+  const r = role(k), tag = r === 'in' ? 'you change' : r === 'fix' ? 'held constant' : 'calculated';
+  return `<div class="slider dsl gas-row" data-k="${k}" data-role="${r}" style="--c:${COL[k]}">
+    <label for="gas${k}"><span><i></i>${NAME[k]} <em class="gv">${k}</em><span class="gas-tag">${tag}</span></span><output id="gas${k}Out"></output></label>
+    <input type="range" id="gas${k}" min="${RANGE[k][0]}" max="${RANGE[k][1]}" step="${STEP[k]}"${r === 'calc' ? ' disabled' : ''} aria-describedby="gas${k}Out"></div>`;
+}
+function renderCtl() {
+  const d = dep();
+  // the one you change first, then the held-constant ones, then the calculated one
+  const order = [...KEYS.filter(k => role(k) === 'in'), ...KEYS.filter(k => role(k) === 'fix'), d];
+  const key = order.join('') + KEYS.map(role).join('');
+  const box = $('#gasCtl');
+  if (box.dataset.key !== key) { box.innerHTML = `<h2 class="sec-h" style="margin-bottom:0"><span>${S.law === 'all' ? `Set three, get <i>${d}</i>` : `Change <i>${law().ind}</i>, watch <i>${d}</i>`}</span><span class="mhint">or drag in the picture</span></h2>` + order.map(rowHTML).join(''); box.dataset.key = key; }
+  for (const k of KEYS) {
+    const el = $('#gas' + k); if (document.activeElement !== el) el.value = S[k];
+    $(`#gas${k}Out`).textContent = k === 'P' ? (S.pu === 'atm' ? fP(S.P) : `${fP(S.P)} · ${sig(S.P, 3)} atm`) : k === 'T' ? `${fT(S.T)} · ${fC(S.T)}` : FMT[k](S[k]);
+  }
+}
+function renderModes() {
+  $('#gasLaw').innerHTML = Object.entries(LAWS).map(([id, L]) => `<button type="button" role="radio" aria-checked="${id === S.law}" data-l="${id}">${L.name}<small>${L.rel.replace(/<\/?i>/g, '')} · ${L.fixT.replace(/<\/?i>/g, '')}</small></button>`).join('');
+  $('#gasSolveS').hidden = S.law !== 'all';
+  document.querySelectorAll('#gasSolve button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === S.solve)));
+  $('#gasGas').innerHTML = GASES.map(q => `<button type="button" role="radio" aria-checked="${q.id === S.gas}" data-g="${q.id}"><span>${q.f}</span><small>${q.M < 10 ? q.M.toFixed(2) : q.M.toFixed(1)}</small></button>`).join('');
+  document.querySelectorAll('#gasUnit button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.u === S.pu)));
+  renderTry(); renderCtl(); renderValve();
+}
+function renderTry() {
+  const ind = S.law === 'all' ? null : law().ind;
+  const isAt = (o) => KEYS.every(k => Math.abs(S[k] - o[k]) / o[k] < 2e-3);
+  const STP = {P: 1, V: RL * 273.15, n: 1, T: 273.15}, RT = {P: 1, V: RL * 298.15, n: 1, T: 298.15};
+  let h = '';
+  if (ind) {
+    const can = f => { const v = S[ind] * f; return v >= RANGE[ind][0] - 1e-9 && v <= RANGE[ind][1] + 1e-9; };
+    h += `<button type="button" data-a="x2"${can(2) ? '' : ' disabled'}>${ind} × 2</button><button type="button" data-a="x05"${can(0.5) ? '' : ' disabled'}>${ind} × ½</button>`;
+  }
+  const atRef = S.ref && isAt(S.ref);
+  h += `<button type="button" data-a="ref" title="Make the current numbers state 1 for the before-and-after calculation"${atRef ? ' disabled' : ''}>Set as state 1</button>`;
+  h += `<button type="button" data-a="back"${S.ref && !atRef ? '' : ' disabled'}>Back to state 1</button>`;
+  h += `<button type="button" data-a="stp" aria-pressed="${isAt(STP)}" title="0 °C and 1 atm, 1 mol">STP · 0 °C, 1 atm</button><button type="button" data-a="room" aria-pressed="${isAt(RT)}" title="25 °C and 1 atm, 1 mol">25 °C, 1 atm</button>`;
+  setHTML($('#gasTry'), h);
+  $('#gasTryH').textContent = ind ? `double or halve ${ind}` : '';
+}
+function renderValve() {
+  const ok = role('n') === 'in';
+  ['#gasIn', '#gasOut'].forEach(id => { const b = $(id); b.disabled = !ok; });
+  $('#gasIn').title = ok ? 'Pump gas in (hold to keep pumping)' : `n is ${role('n') === 'fix' ? 'held constant' : 'calculated'} in this mode`;
+  $('#gasOut').title = ok ? 'Let gas out (hold to keep going)' : $('#gasIn').title;
+}
+function renderCalc() {
+  const u = U(), d = dep(), o = S, Rv = RL * u.f, fmtP = p => `${sig(pv(p), 4)} ${S.pu}`;
+  const val = {P: o => fmtP(o.P), V: o => `${sig(o.V, 4)} L`, n: o => `${sig(o.n, 4)} mol`, T: o => `${tStr(o.T)} K`};
+  const Rs = `${u.R} ${u.Ru}`;
+  const FRm = (a, b) => FR(a, b);
+  const symF = {P: FRm('<i>nRT</i>', '<i>V</i>'), V: FRm('<i>nRT</i>', '<i>P</i>'), n: FRm('<i>PV</i>', '<i>RT</i>'), T: FRm('<i>PV</i>', '<i>nR</i>')}[d];
+  const numF = {
+    P: FRm(`${val.n(o)} × ${Rs} × ${val.T(o)}`, val.V(o)),
+    V: FRm(`${val.n(o)} × ${Rs} × ${val.T(o)}`, val.P(o)),
+    n: FRm(`${val.P(o)} × ${val.V(o)}`, `${Rs} × ${val.T(o)}`),
+    T: FRm(`${val.P(o)} × ${val.V(o)}`, `${val.n(o)} × ${Rs}`)
+  }[d];
+  let h = `<div><i>PV</i> = <i>nRT</i> &nbsp;→&nbsp; ${SYM[d]} = ${symF}</div>`;
+  h += `<div class="eq">= ${numF}</div>`;
+  h += `<div class="eq">= <b>${val[d](o)}</b>${d === 'T' ? ` = ${fC(o.T)}` : ''}</div>`;
+  h += `<small><i>R</i> = ${Rs}${S.pu !== 'atm' ? ` — the value of R that matches pressure in ${S.pu}` : ''}. Temperature must be in kelvins: <i>T</i> (K) = <i>t</i> (°C) + 273.15.</small>`;
+  // before → after
+  const r = S.ref;
+  if (r) {
+    const others = S.law === 'all' ? Object.keys(EXP[d]) : [law().ind];
+    const fac = others.map(k => EXP[d][k] > 0 ? FRm(sym(k, 2), sym(k, 1)) : FRm(sym(k, 1), sym(k, 2))).join(' × ');
+    const facN = others.map(k => EXP[d][k] > 0 ? FRm(val[k](o), val[k](r)) : FRm(val[k](r), val[k](o))).join(' × ');
+    const x2 = others.reduce((x, k) => x * Math.pow(o[k] / r[k], EXP[d][k]), r[d]);
+    h += `<div class="gap">${S.law === 'all' ? `Combined gas law: ${FRm('<i>P</i><sub>1</sub><i>V</i><sub>1</sub>', '<i>n</i><sub>1</sub><i>T</i><sub>1</sub>')} = ${FRm('<i>P</i><sub>2</sub><i>V</i><sub>2</sub>', '<i>n</i><sub>2</sub><i>T</i><sub>2</sub>')}` : `${law().name}: ${law().eq}`}</div>`;
+    h += `<div class="eq">${sym(d, 2)} = ${sym(d, 1)} × ${fac}</div>`;
+    h += `<div class="eq">= ${val[d](r)} × ${facN}</div>`;
+    h += `<div class="eq">= <b>${val[d]({...o, [d]: x2})}</b></div>`;
+    const same = KEYS.every(k => Math.abs(r[k] - o[k]) / o[k] < 1e-4);
+    h += `<small>${same ? 'State 2 is still the same as state 1 — change something to compare.' : `State 1 is ${KEYS.map(k => `${k} = ${k === 'P' ? fP(r.P) : FMT[k](r[k])}`).join(', ')}. Same answer as <i>PV</i> = <i>nRT</i>: ${S.law === 'all' ? 'R cancels when you divide one state by the other.' : `with ${law().fixT.replace(/<\/?i>/g, '').replace(' constant', '')} the same in both states they cancel.`}`}${(S.law === 'charles' || S.law === 'gay' || S.law === 'all') && !same ? ' Use kelvins in the ratio — in °C the ratio would be wrong (and 0 °C would give infinity).' : ''}</small>`;
+  }
+  setHTML($('#gasCalc'), h);
+  $('#gasCalcH').textContent = S.law === 'all' ? 'PV = nRT · combined gas law' : `PV = nRT · ${law().name.toLowerCase()}`;
+}
+function renderRead() {
+  const gs = gas(), Tk = S.T, M = gs.M, Vm = S.V / S.n, dns = S.P * M / (RL * Tk), urms = Math.sqrt(3 * 8.314 * Tk / (M / 1000));
+  const ideal = Vm >= 10 && Tk >= 150, near = Vm >= 4 && Tk >= 100;
+  const rows = [
+    ['Pressure <i>P</i>', `${fP(S.P)}<small>${['atm', 'kPa', 'mmHg'].filter(u => u !== S.pu).map(u => `${sig(S.P * UNITS[u].f, 3)} ${u}`).join(' · ')}</small>`],
+    ['Volume <i>V</i>', `${fV(S.V)}<small>${sig(S.V * 1000, 3)} mL</small>`],
+    ['Amount <i>n</i>', `${fn(S.n)}<small>${sig(S.n * M, 3)} g of ${gs.t} · ${sig(S.n * 6.022, 3)} × 10<sup>23</sup> molecules</small>`],
+    ['Temperature <i>T</i>', `${fT(Tk)}<small>${fC(Tk)}</small>`],
+    ['Molar volume <i>V</i>/<i>n</i>', `${sig(Vm, 3)} L/mol<small>22.4 L/mol at STP for any ideal gas</small>`],
+    ['Density', `${sig(dns, 3)} g/L<small><i>d</i> = <i>PM</i>/<i>RT</i> — this one depends on the gas (M = ${M} g/mol)</small>`],
+    ['Particle speed', `${sig(urms, 3)} m/s<small>u<sub>rms</sub> = √(3<i>RT</i>/<i>M</i>): lighter and hotter means faster</small>`],
+    ['Wall hits on screen', `${Math.round(SIM.rate)} per second<small>more hits, or harder hits, mean more pressure</small>`],
+    ['Ideal?', `<span style="color:${ideal ? COL.n : near ? COL.warn : COL.P}">${ideal ? 'Close to ideal' : near ? 'Roughly' : 'Real gases deviate here'}</span><small>${ideal ? 'low pressure, warm: molecules are far apart' : 'high pressure or low temperature: the molecules’ own size and attractions start to matter'}</small>`]
+  ];
+  setHTML($('#gasRead'), rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+}
+function renderInfo(force) {
+  const now = performance.now();
+  if (!force && now - uiT < 250) return;
+  uiT = now;
+  const L = law(), d = dep(), r = S.ref;
+  $('#gasTitle').innerHTML = `${L.name} <span style="color:var(--muted);font-weight:400">· ${L.rel}</span>`;
+  setHTML($('#gasSub'), KEYS.map(k => `${SYM[k]} = <b style="color:${COL[k]}">${k === 'P' ? fP(S.P) : FMT[k](S[k])}</b>`).join(' · '));
+  let chip, cc = COL.muted;
+  if (limHit) { chip = `Stopped: ${limHit}`; cc = COL.warn; }
+  else if (r && S.law !== 'all') {
+    const k = L.ind, f = S[k] / r[k], fd = S[d] / r[d];
+    chip = Math.abs(f - 1) < 1e-4 ? `${L.fixT.replace(/<\/?i>/g, '')} · change ${k} to see ${d} respond` : `${k} × ${sig(f, 3)} → ${d} × ${sig(fd, 3)}`;
+    cc = Math.abs(f - 1) < 1e-4 ? COL.muted : COL[d];
+  } else chip = `PV/nT = ${sig(S.P * S.V / (S.n * S.T), 4)} L·atm/(mol·K) = R, always`;
+  $('#gasChip').textContent = chip; $('#gasChip').style.color = cc;
+  renderRead();
+}
+function renderNotes() {
+  const why = {
+    boyle: '<b>Boyle’s law.</b> Squeeze the gas into half the volume and the particles reach the walls twice as often, so the pressure doubles: <i>P</i> and <i>V</i> are inversely proportional and <i>PV</i> stays constant. The graph is a hyperbola.',
+    charles: '<b>Charles’s law.</b> Heat the gas and its particles move faster and hit harder. The piston is free, so the gas pushes it up until the pressure is back to the outside pressure: <i>V</i>/<i>T</i> stays constant. Follow the line down and it reaches zero volume at 0 K (−273.15 °C), which is where the kelvin scale starts.',
+    gay: '<b>Gay-Lussac’s law.</b> With the piston locked, hotter particles hit the walls more often and harder, so the pressure rises in proportion to the kelvin temperature: <i>P</i>/<i>T</i> stays constant. That is why a sealed can can burst in a fire.',
+    avog: '<b>Avogadro’s law.</b> Pump in more gas at the same temperature and pressure and it needs more room: <i>V</i>/<i>n</i> stays constant. Equal volumes of any gas at the same <i>T</i> and <i>P</i> hold the same number of moles — 22.4 L per mole at STP, whatever the gas.',
+    all: '<b>The ideal gas law.</b> Set any three of <i>P</i>, <i>V</i>, <i>n</i> and <i>T</i> and the fourth follows from <i>PV</i> = <i>nRT</i>. The four named laws are this one equation with two variables held still. Comparing two states, <i>R</i> cancels and you get the combined gas law.'
+  }[S.law];
+  setHTML($('#gasHow'), `${why} <b>Why pressure at all?</b> Pressure is the force of particles hitting each bit of wall. More particles, faster particles or less room all mean more hits — try it and watch the flashes on the walls.`);
+}
+function changed(full) {
+  save();
+  if (full) renderModes(); else { renderCtl(); renderTry(); }
+  syncCount(SIM.pump > 0); renderCalc(); renderInfo(true); if (!playing) draw();
+}
+
+/* ---------- loop & events ---------- */
+function frame(now) {
+  raf = 0;
+  if ($('#gasApp').hidden) return;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0)); last = now;
+  const k = 1 - Math.exp(-dt / 0.18);
+  vis.V += (S.V - vis.V) * k; vis.T += (S.T - vis.T) * k; vis.M += (gas().M - vis.M) * k;
+  const spec = graphSpec(), yt = yTarget(spec);
+  yMax = yMax == null ? yt : yMax + (yt - yMax) * (1 - Math.exp(-dt / 0.3));
+  const gt = niceCeil(Math.max(pv(S.P) * 1.25, pv(1))); gTop = gt;
+  gMax = gMax == null ? gt : gMax + (gt - gMax) * (1 - Math.exp(-dt / 0.3));
+  if (playing) simStep(dt);
+  draw(); renderInfo(false);
+  raf = requestAnimationFrame(frame);
+}
+function bind() {
+  cv = $('#gasCanvas'); g = cv.getContext('2d');
+  $('#gasLaw').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b || b.dataset.l === S.law) return; S.law = b.dataset.l; limHit = ''; fixDep(); setRef(); renderNotes(); changed(true); });
+  $('#gasSolve').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b || b.dataset.k === S.solve) return; S.solve = b.dataset.k; limHit = ''; fixDep(); setRef(); changed(true); });
+  $('#gasCtl').addEventListener('input', e => { const el = e.target.closest('input[type=range]'); if (!el) return; setVar(el.id.slice(3), +el.value); changed(false); });
+  $('#gasGas').addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if (!b) return; S.gas = b.dataset.g; changed(true); });
+  $('#gasUnit').addEventListener('click', e => { const b = e.target.closest('button[data-u]'); if (!b) return; S.pu = b.dataset.u; changed(true); });
+  $('#gasTry').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if (!b || b.disabled) return; const a = b.dataset.a;
+    if (a === 'x2' || a === 'x05') { const k = law().ind; setVar(k, S[k] * (a === 'x2' ? 2 : 0.5)); }
+    else if (a === 'ref') { setRef(); limHit = ''; }
+    else if (a === 'back' && S.ref) { Object.assign(S, S.ref); limHit = ''; }
+    else if (a === 'stp' || a === 'room') { const T = a === 'stp' ? 273.15 : 298.15; Object.assign(S, {P: 1, n: 1, T, V: RL * T}); setRef(); limHit = ''; }
+    changed(false);
+  });
+  $('#gasPlay').addEventListener('click', () => { playing = !playing; $('#gasPlay').textContent = playing ? 'Pause' : 'Play'; });
+  // valve: hold to keep pumping
+  let pumpT = 0;
+  const pumpGo = dir => {
+    if (role('n') !== 'in') return;
+    const step = () => { const before = S.n; setVar('n', Math.round((S.n + dir * 0.05) * 100) / 100); SIM.pump = S.n !== before ? dir : 0; changed(false); };
+    step(); clearInterval(pumpT); pumpT = setInterval(step, 140);
+  };
+  const pumpStop = () => { clearInterval(pumpT); pumpT = 0; SIM.pump = 0; };
+  [['#gasIn', 1], ['#gasOut', -1]].forEach(([id, dir]) => {
+    const b = $(id);
+    b.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); b.setPointerCapture(e.pointerId); pumpGo(dir); });
+    b.addEventListener('pointerup', pumpStop); b.addEventListener('pointercancel', pumpStop); b.addEventListener('lostpointercapture', pumpStop);
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) pumpGo(dir); } });
+    b.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') pumpStop(); });
+  });
+  // drag on the picture: the piston (V), the thermometer (T) or the point on the graph
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const what = (x, y) => {
+    if (!G) return '';
+    const {xC, cw, yb, maxH, xT} = G, top = yb - gasH() - 12;
+    if (role('V') === 'in' && x >= xC - 6 && x <= xC + cw + 6 && y >= top - 36 && y <= top + 20) return 'piston';
+    if (role('T') === 'in' && Math.abs(x - xT) <= 16 && y >= yb - maxH * 0.85 - 20 && y <= yb + 14) return 'thermo';
+    const p = G.plot, spec = graphSpec();
+    if (role(spec.x) === 'in' && x >= p.x - 8 && x <= p.x + p.w + 8 && y >= p.y - 8 && y <= p.y + p.h + 8) return 'graph';
+    return '';
+  };
+  const apply = (k, x, y) => {
+    const {xC, yb, maxH} = G;
+    if (k === 'piston') setVar('V', Math.round(clamp((yb - (y - drag.off)) / maxH * RANGE.V[1], ...RANGE.V) * 10) / 10);
+    else if (k === 'thermo') setVar('T', Math.round(clamp((yb - 2 - y) / (maxH * 0.85 - 2) * 1000, ...RANGE.T)));
+    else { const spec = graphSpec(), p = G.plot, v = spec.lo + (x - p.x) / p.w * (spec.hi - spec.lo), st = STEP[spec.x]; setVar(spec.x, Math.round(clamp(v, ...RANGE[spec.x]) / st) * st); }
+    changed(false);
+  };
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0) return; const [x, y] = pos(e), k = what(x, y); if (!k) return;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    const top = G.yb - gasH();
+    drag = {k, id: e.pointerId, off: k === 'piston' ? y - top : 0};
+    if (!dragSeen) { dragSeen = true; ls.set('aov.gas.drag', '1'); }
+    if (k !== 'piston') apply(k, x, y);
+  });
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = pos(e);
+    if (drag && e.pointerId === drag.id) { apply(drag.k, x, y); return; }
+    hover = e.pointerType === 'touch' ? '' : what(x, y);
+    cv.style.cursor = hover === 'piston' || hover === 'thermo' ? 'ns-resize' : hover === 'graph' ? 'ew-resize' : '';
+  });
+  const end = e => { if (drag && e.pointerId === drag.id) drag = null; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('pointerleave', () => { hover = ''; });
+  const GA = window.GUIDE_AT = window.GUIDE_AT || {};
+  const at = (x, y, w, h) => { const r = cv.getBoundingClientRect(); return {left: r.left + x, top: r.top + y, width: w, height: h}; };
+  GA.gasPiston = () => { if (!G) return null; const top = G.yb - gasH() - 12; return at(G.xC - 10, top - 40, G.cw + 20, 60); };
+  GA.gasThermo = () => G ? at(G.xT - 16, G.yb - G.maxH * 0.85 - 26, 32, G.maxH * 0.85 + 40) : null;
+  GA.gasGraph = () => G ? at(G.Rg.x, G.Rg.y, G.Rg.w, G.Rg.h) : null;
+  GA.gasValve = () => { if (!G) return null; return at(G.vx - 40, G.pipeY - 22, 120, 44); };
+  new ResizeObserver(resize).observe($('#gasViewer'));
+}
+window.initGas = function () {
+  if (!inited) { inited = true; bind(); renderNotes(); renderModes(); renderCalc(); $('#gasPlay').textContent = playing ? 'Pause' : 'Play'; }
+  resize(); syncCount(false); renderInfo(true);
+  if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+};
+})();
+</script>
 <script id="osmosis">
 /* ===== osmosis page: a U-tube split by a semipermeable membrane (with a close-up of the molecules), and red blood cells ===== */
 (() => {
@@ -19064,6 +19738,11 @@ window.CalcCore = (function () {
        desc: 'MO energy diagrams for two identical atoms — set the valence electrons yourself or pick H₂ to Ne₂ and their ions — fill the levels, read off bond order and magnetism, and see each bonding and antibonding orbital in 3D.',
        tags: ['Bond order', 'Paramagnetism', 'Bonding / antibonding']}
     ]},
+    {name: 'Gases', blurb: 'How the pressure, volume, amount and temperature of a gas are tied together', pages: [
+      {id: 'gas', app: '#gasApp', nav: 'Ideal gas law', title: 'Ideal Gas Law', init: () => window.initGas(),
+       desc: 'A cylinder of gas with a piston, a thermometer, a pressure gauge and a valve. Push the piston, heat it or pump gas in and see Boyle’s, Charles’s, Gay-Lussac’s and Avogadro’s laws on a live graph, or set any three of P, V, n and T and solve PV = nRT for the fourth, with the before-and-after working.',
+       tags: ['PV = nRT', 'Boyle · Charles · Gay-Lussac', 'Avogadro · STP']}
+    ]},
     {name: 'Intermolecular forces', short: 'IMF',  blurb: 'What holds molecules to each other', pages: [
       {id: 'imf', app: '#iApp', nav: 'Dispersion · dipole · H-bond', title: 'Intermolecular Forces', init: () => window.initIMF(),
        desc: 'Watch London dispersion, dipole–dipole attraction and hydrogen bonding up close, then simulate many molecules to see which substances condense at a given temperature.',
@@ -19259,6 +19938,15 @@ window.CalcCore = (function () {
       {at: '#mDiag', t: () => `${ck()} a level`, d: () => `${ck()} any orbital in the diagram to draw it in 3D. Bonding orbitals gather between the nuclei; antibonding ones have a node there.`},
       {at: '#mRead', t: 'Bond order and magnetism', d: 'Bond order = ½ (bonding − antibonding electrons). Unpaired electrons make the molecule paramagnetic.'},
       {at: '#mViewer', t: 'Turn the orbital', d: ROT3}
+    ]},
+    gas: {hint: 'Drag the piston, the thermometer or the point on the graph', steps: [
+      {at: '#gasLaw', t: 'Pick a gas law', d: 'Boyle, Charles, Gay-Lussac and Avogadro each hold two things constant. <b>Ideal gas law</b> lets you set any three of P, V, n and T and solves for the fourth.'},
+      {at: 'gasPiston', t: 'Push the piston', d: 'In Boyle’s law (and the ideal gas law) drag the piston handle to change the volume and watch the gauge. In Charles’s and Avogadro’s laws the piston is free and moves by itself.', try: 'squeeze the gas into half the volume'},
+      {at: 'gasThermo', t: 'Heat or cool it', d: 'Drag the thermometer up or down to change the temperature. The particles speed up and hit the walls harder.'},
+      {at: 'gasValve', t: 'Pump gas in or let it out', d: 'Hold + or − to change the amount of gas, n (Avogadro’s law and the ideal gas law).'},
+      {at: 'gasGraph', t: 'Read the graph', d: 'The law as a curve, with state 1 (ring) and now (dot). You can drag the dot along the curve.'},
+      {at: '#gasCtl', t: 'Or use the sliders', d: 'Each one is tagged: the one <b>you change</b>, the ones <b>held constant</b>, and the one that is <b>calculated</b>.'},
+      {at: '#gasCalc', t: 'Work it out', d: 'PV = nRT rearranged for the unknown, then the before-and-after form such as P₁V₁ = P₂V₂. <b>Set as state 1</b> picks the starting point.'}
     ]},
     imf: {hint: () => coarse.matches ? 'Drag a molecule to move it' : 'Drag either molecule to move it', steps: [
       {at: '#iMode', t: 'Pick a force', d: 'London dispersion, dipole–dipole or hydrogen bonding — or all of them together.'},

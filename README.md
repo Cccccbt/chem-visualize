@@ -19,6 +19,7 @@ Main actions can be done on the picture itself, not only from the side panel:
   the panel; in Unknown sample, *Record end point* is at the top of the viewer.
 - **Buffers** — click an HCl or NaOH dropper to add 1 mL to both beakers (hold to keep
   dripping); in the titration view, click the burette to start and stop.
+- **Ideal gas law** — drag the piston handle (V), drag the thermometer (T), hold the + / − buttons on the gas valve (n), or drag the point along the graph.
 - **Osmosis** — drag the piston down on the U-tube; it snaps to ΔΠ, where osmosis stops.
 - **Bomb calorimeter** — click the ignition unit to burn the sample.
 - **Dissolving** and **Acid–base theories** — ‹ › in the viewer step through the animation.
@@ -34,6 +35,7 @@ Main actions can be done on the picture itself, not only from the side panel:
 | Chemical bonding | VSEPR Model — 3D electron-domain geometry with lone pairs and bond angles; optional polarity view (bond dipoles, net dipole, δ+/δ−) | `#vsepr` |
 | Chemical bonding | Valence Bond Theory — hybrid orbitals forming σ bonds, with orbital diagrams; σ and π overlap (overlap and bonding-orbital views) with an energy curve | `#vbt` |
 | Chemical bonding | Molecular Orbital Theory — MO diagrams in two modes: General (two identical atoms, any number of valence electrons, 1s or 2s + 2p, with or without s–p mixing) and Molecules (H₂–Ne₂ and ions); bond order and magnetism; 3D bonding/antibonding orbitals | `#mo` |
+| Gases | Ideal Gas Law — a cylinder of gas with a piston, thermometer, pressure gauge and valve, beside a live graph. Boyle’s (P vs V), Charles’s (V vs T, extrapolated to 0 K), Gay-Lussac’s (P vs T) and Avogadro’s (V vs n) laws, each holding two variables constant, or set any three of P, V, n, T and solve PV = nRT for the fourth. Sliders tagged *you change* / *held constant* / *calculated*; state 1 → state 2 with the before-and-after (combined gas law) working; atm, kPa or mmHg; He, Ne, Ar, N₂, O₂, CO₂ with density and u<sub>rms</sub>; STP and 25 °C presets | `#gas` |
 | Solutions | Dissolving — the three steps (separate solute, separate solvent, mix) with ΔH₁, ΔH₂, ΔH₃ and ΔH<sub>soln</sub>; set solute–solute, solvent–solvent and solute–solvent strengths or pick a real pair | `#dissolve` |
 | Solutions | Solubility Curves — g per 100 g water against temperature; drag a point for unsaturated / saturated / supersaturated, beaker view, cool or heat to see how much crystallizes | `#solubility` |
 | Solutions | Osmosis — U-tube with a semipermeable membrane and a close-up of water molecules crossing it; osmotic pressure Π = iMRT worked out, a piston to stop osmosis or force reverse osmosis, molar mass from Π; red blood cells in hypotonic, isotonic and hypertonic solutions | `#osmosis` |
